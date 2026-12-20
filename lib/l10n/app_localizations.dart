@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// 分享备份文件时的文本
   ///
   /// In zh, this message translates to:
-  /// **'撸铁计时器数据备份'**
+  /// **'Veloce数据备份'**
   String get dataTransferShareText;
 
   /// Web 平台不支持导入时抛出的错误
@@ -1796,49 +1796,49 @@ abstract class AppLocalizations {
   /// No description provided for @oemInstructionHuawei.
   ///
   /// In zh, this message translates to:
-  /// **'在「应用启动管理」中找到撸铁计时器，关闭「自动管理」，手动开启全部三个开关'**
+  /// **'在「应用启动管理」中找到Veloce，关闭「自动管理」，手动开启全部三个开关'**
   String get oemInstructionHuawei;
 
   /// No description provided for @oemInstructionHonor.
   ///
   /// In zh, this message translates to:
-  /// **'在「应用启动管理」中找到撸铁计时器，关闭「自动管理」，手动开启全部三个开关'**
+  /// **'在「应用启动管理」中找到Veloce，关闭「自动管理」，手动开启全部三个开关'**
   String get oemInstructionHonor;
 
   /// No description provided for @oemInstructionXiaomi.
   ///
   /// In zh, this message translates to:
-  /// **'在「自启动管理」中找到撸铁计时器，开启自启动开关。然后在「省电策略」中选择「无限制」'**
+  /// **'在「自启动管理」中找到Veloce，开启自启动开关。然后在「省电策略」中选择「无限制」'**
   String get oemInstructionXiaomi;
 
   /// No description provided for @oemInstructionOppo.
   ///
   /// In zh, this message translates to:
-  /// **'在「自启动管理」中找到撸铁计时器，允许自启动'**
+  /// **'在「自启动管理」中找到Veloce，允许自启动'**
   String get oemInstructionOppo;
 
   /// No description provided for @oemInstructionVivo.
   ///
   /// In zh, this message translates to:
-  /// **'在「后台高耗电」或「自启动」中找到撸铁计时器，允许后台运行'**
+  /// **'在「后台高耗电」或「自启动」中找到Veloce，允许后台运行'**
   String get oemInstructionVivo;
 
   /// No description provided for @oemInstructionMeizu.
   ///
   /// In zh, this message translates to:
-  /// **'在「智能休眠」或「后台管理」中找到撸铁计时器，允许后台运行'**
+  /// **'在「智能休眠」或「后台管理」中找到Veloce，允许后台运行'**
   String get oemInstructionMeizu;
 
   /// No description provided for @oemInstructionSamsung.
   ///
   /// In zh, this message translates to:
-  /// **'在「电池」设置中找到撸铁计时器，选择「不受限制」'**
+  /// **'在「电池」设置中找到Veloce，选择「不受限制」'**
   String get oemInstructionSamsung;
 
   /// No description provided for @oemInstructionOneplus.
   ///
   /// In zh, this message translates to:
-  /// **'在「电池优化」高级设置中找到撸铁计时器，选择「不优化」'**
+  /// **'在「电池优化」高级设置中找到Veloce，选择「不优化」'**
   String get oemInstructionOneplus;
 
   /// No description provided for @prefTitle.
