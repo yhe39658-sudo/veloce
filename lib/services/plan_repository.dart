@@ -1,0 +1,413 @@
+import 'package:flutter/foundation.dart';
+import 'package:uuid/uuid.dart';
+import '../models/workout_plan.dart';
+import '../models/exercise.dart';
+import 'database_helper.dart';
+import 'package:sqflite/sqflite.dart';
+
+/// 训练计划数据仓库
+class PlanRepository {
+  final DatabaseHelper _db = DatabaseHelper.instance;
+  final Uuid _uuid = const Uuid();
+
+  /// Check if database is available (web has limited support)
+  bool get _isDatabaseAvailable => !kIsWeb;
+
+  /// 创建计划
+  Future<String> createPlan(WorkoutPlan plan) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint('Database not available on web - createPlan skipped');
+      return plan.id;
+    }
+    final database = await _db.database;
+
+    await database.transaction((txn) async {
+      // 插入计划主表
+      await txn.insert(DatabaseHelper.tableWorkoutPlans, plan.toMap());
+
+      // 插入计划动作关联表
+      for (var exercise in plan.exercises) {
+        await txn.insert(DatabaseHelper.tablePlanExercises, {
+          'id': _uuid.v4(),
+          ...exercise.toMap(plan.id),
+        });
+      }
+    });
+
+    debugPrint(
+      'Created plan: ${plan.name} with ${plan.exercises.length} exercises',
+    );
+    return plan.id;
+  }
+
+  /// 更新计划
+  Future<void> updatePlan(WorkoutPlan plan) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint('Database not available on web - updatePlan skipped');
+      return;
+    }
+    final database = await _db.database;
+
+    await database.transaction((txn) async {
+      // 更新计划主表
+      await txn.update(
+        DatabaseHelper.tableWorkoutPlans,
+        {...plan.toMap(), 'updated_at': DateTime.now().toIso8601String()},
+        where: 'id = ?',
+        whereArgs: [plan.id],
+      );
+
+      // 删除旧的关联动作
+      await txn.delete(
+        DatabaseHelper.tablePlanExercises,
+        where: 'plan_id = ?',
+        whereArgs: [plan.id],
+      );
+
+      // 插入新的关联动作
+      for (var exercise in plan.exercises) {
+        await txn.insert(DatabaseHelper.tablePlanExercises, {
+          'id': _uuid.v4(),
+          ...exercise.toMap(plan.id),
+        });
+      }
+    });
+
+    debugPrint('Updated plan: ${plan.name}');
+  }
+
+  /// 删除计划
+  Future<void> deletePlan(String planId) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint('Database not available on web - deletePlan skipped');
+      return;
+    }
+    final database = await _db.database;
+
+    // 由于有外键级联删除，删除计划会自动删除关联数据
+    await database.delete(
+      DatabaseHelper.tableWorkoutPlans,
+      where: 'id = ?',
+      whereArgs: [planId],
+    );
+
+    debugPrint('Deleted plan: $planId');
+  }
+
+  /// 获取所有计划
+  Future<List<WorkoutPlan>> getAllPlans({List<Exercise>? exercises}) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint('Database not available on web - returning empty plans list');
+      return [];
+    }
+    final database = await _db.database;
+
+    final maps = await database.query(
+      DatabaseHelper.tableWorkoutPlans,
+      orderBy: 'created_at DESC',
+    );
+
+    if (maps.isEmpty) return [];
+
+    final byPlan = await _loadPlanExercisesBatch(
+      database,
+      maps.map((m) => m['id'] as String).toList(),
+      exercises,
+    );
+
+    final plans = <WorkoutPlan>[];
+    for (var map in maps) {
+      plans.add(
+        WorkoutPlan.fromMap(
+          map,
+          exercises: byPlan[map['id'] as String] ?? const [],
+        ),
+      );
+    }
+
+    return plans;
+  }
+
+  /// 批量加载多个计划的动作列表（一次 IN 查询 + 内存分组，替代逐条
+  /// N+1 查询；getAllPlans/getPlansForDate 是计划页与日历页的主路径）。
+  /// 组内按 exercise_order 排序；分片防御 SQLite 变量数上限。
+  Future<Map<String, List<PlanExercise>>> _loadPlanExercisesBatch(
+    Database database,
+    List<String> planIds,
+    List<Exercise>? exercises,
+  ) async {
+    final result = <String, List<PlanExercise>>{};
+    if (planIds.isEmpty) return result;
+
+    final exerciseRows = <Map<String, dynamic>>[];
+    for (var i = 0; i < planIds.length; i += 500) {
+      final chunkEnd = i + 500 > planIds.length ? planIds.length : i + 500;
+      final chunk = planIds.sublist(i, chunkEnd);
+      final placeholders = List.filled(chunk.length, '?').join(',');
+      exerciseRows.addAll(
+        await database.query(
+          DatabaseHelper.tablePlanExercises,
+          where: 'plan_id IN ($placeholders)',
+          whereArgs: chunk,
+          orderBy: 'exercise_order ASC',
+        ),
+      );
+    }
+
+    for (final row in exerciseRows) {
+      final exerciseId = row['exercise_id'] as String;
+      final exercise = exercises?.where((e) => e.id == exerciseId).firstOrNull;
+      result
+          .putIfAbsent(row['plan_id'] as String, () => [])
+          .add(PlanExercise.fromMap(row, exercise: exercise));
+    }
+    return result;
+  }
+
+  // ========== 日历操作 ==========
+
+  /// 安排计划到日期
+  Future<void> assignPlanToDate(String planId, DateTime date) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint('Database not available on web - assignPlanToDate skipped');
+      return;
+    }
+    final database = await _db.database;
+
+    final dateStr = date.toIso8601String();
+
+    // 检查是否已存在
+    final existing = await database.query(
+      DatabaseHelper.tableCalendarPlans,
+      where: 'date = ? AND plan_id = ?',
+      whereArgs: [dateStr, planId],
+      limit: 1,
+    );
+
+    if (existing.isEmpty) {
+      await database.insert(DatabaseHelper.tableCalendarPlans, {
+        'id': _uuid.v4(),
+        'date': dateStr,
+        'plan_id': planId,
+        'created_at': DateTime.now().toIso8601String(),
+      });
+      debugPrint('Assigned plan $planId to ${date.toIso8601String()}');
+    }
+  }
+
+  /// 批量创建计划并分配到日历（用于AI周计划导入）
+  /// 返回创建的计划ID列表
+  Future<List<String>> batchCreatePlansWithCalendar(
+    List<WorkoutPlan> plans,
+    List<DateTime> dates, {
+    int repeatWeeks = 1,
+  }) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint(
+        'Database not available on web - batchCreatePlansWithCalendar skipped',
+      );
+      return [];
+    }
+
+    if (plans.length != dates.length) {
+      throw ArgumentError('Plans and dates lists must have equal length');
+    }
+
+    if (plans.isEmpty) {
+      return [];
+    }
+
+    final database = await _db.database;
+    final List<String> createdIds = [];
+
+    await database.transaction((txn) async {
+      for (int i = 0; i < plans.length; i++) {
+        final plan = plans[i];
+        final date = dates[i];
+
+        // 插入计划
+        await txn.insert(DatabaseHelper.tableWorkoutPlans, plan.toMap());
+
+        // 插入计划动作
+        for (var exercise in plan.exercises) {
+          await txn.insert(DatabaseHelper.tablePlanExercises, {
+            'id': _uuid.v4(),
+            ...exercise.toMap(plan.id),
+          });
+        }
+
+        // 分配到日历：周循环计划一次铺开 repeatWeeks 周（每周同一天、同一时刻）；
+        // 每一周都是独立的日历条目，用户单独改某一天不会影响别的周。
+        final weeks = repeatWeeks < 1 ? 1 : repeatWeeks;
+        for (var week = 0; week < weeks; week++) {
+          final occurrence = date.add(Duration(days: 7 * week));
+          await txn.insert(DatabaseHelper.tableCalendarPlans, {
+            'id': _uuid.v4(),
+            'date': occurrence.toIso8601String(),
+            'plan_id': plan.id,
+            'created_at': DateTime.now().toIso8601String(),
+          });
+        }
+
+        createdIds.add(plan.id);
+      }
+    });
+
+    debugPrint(
+      'Batch created ${createdIds.length} plans with calendar assignments',
+    );
+    return createdIds;
+  }
+
+  /// 给带 repeat_weekday 的周循环计划补齐未来 repeatWeeks 周的日历排期。
+  ///
+  /// 只在每个计划已有的最晚一次排期之后继续往后补，因此用户手动删掉某一天的
+  /// 排期不会被重新塞回来（同一天的其他周照旧）。返回新增条数。
+  Future<int> ensureRecurringOccurrences({int weeksAhead = 12}) async {
+    if (!_isDatabaseAvailable) return 0;
+    final database = await _db.database;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final horizonEnd = today.add(Duration(days: weeksAhead * 7));
+    final plans = await database.query(
+      DatabaseHelper.tableWorkoutPlans,
+      columns: ['id', 'repeat_weekday'],
+      where: 'repeat_weekday IS NOT NULL',
+    );
+    var inserted = 0;
+    for (final row in plans) {
+      final planId = row['id'] as String;
+      final weekday = row['repeat_weekday'] as int?;
+      if (weekday == null || weekday < 1 || weekday > 7) continue;
+
+      final maxRows = await database.rawQuery(
+        'SELECT MAX(date) AS max_date FROM ${DatabaseHelper.tableCalendarPlans} WHERE plan_id = ?',
+        [planId],
+      );
+      final maxDateStr = maxRows.first['max_date'] as String?;
+      DateTime cursor;
+      if (maxDateStr == null) {
+        final delta = (weekday - today.weekday + 7) % 7;
+        final firstOnOrAfterToday = today.add(Duration(days: delta));
+        cursor = firstOnOrAfterToday.subtract(const Duration(days: 7));
+      } else {
+        cursor = DateTime.parse(maxDateStr);
+      }
+
+      var next = cursor.add(const Duration(days: 7));
+      while (!next.isAfter(horizonEnd)) {
+        final nextStr = next.toIso8601String();
+        final existing = await database.query(
+          DatabaseHelper.tableCalendarPlans,
+          columns: ['id'],
+          where: 'plan_id = ? AND date = ?',
+          whereArgs: [planId, nextStr],
+          limit: 1,
+        );
+        if (existing.isEmpty) {
+          await database.insert(DatabaseHelper.tableCalendarPlans, {
+            'id': _uuid.v4(),
+            'date': nextStr,
+            'plan_id': planId,
+            'created_at': DateTime.now().toIso8601String(),
+          });
+          inserted++;
+        }
+        next = next.add(const Duration(days: 7));
+      }
+    }
+    if (inserted > 0) {
+      debugPrint('Extended recurring schedules by $inserted occurrences');
+    }
+    return inserted;
+  }
+
+  /// 从日期移除计划
+  Future<void> removePlanFromDate(String planId, DateTime date) async {
+    if (!_isDatabaseAvailable) {
+      debugPrint('Database not available on web - removePlanFromDate skipped');
+      return;
+    }
+    final database = await _db.database;
+
+    await database.delete(
+      DatabaseHelper.tableCalendarPlans,
+      where: 'date = ? AND plan_id = ?',
+      whereArgs: [date.toIso8601String(), planId],
+    );
+
+    debugPrint('Removed plan $planId from ${date.toIso8601String()}');
+  }
+
+  /// 获取某日期的计划列表
+  Future<List<WorkoutPlan>> getPlansForDate(
+    DateTime date, {
+    List<Exercise>? exercises,
+  }) async {
+    if (!_isDatabaseAvailable) {
+      return [];
+    }
+    final database = await _db.database;
+
+    final dateStr = date.toIso8601String();
+
+    final results = await database.rawQuery(
+      '''
+      SELECT p.* FROM ${DatabaseHelper.tableWorkoutPlans} p
+      INNER JOIN ${DatabaseHelper.tableCalendarPlans} c ON p.id = c.plan_id
+      WHERE c.date = ?
+      ORDER BY c.created_at ASC
+    ''',
+      [dateStr],
+    );
+
+    if (results.isEmpty) return [];
+
+    final byPlan = await _loadPlanExercisesBatch(
+      database,
+      results.map((m) => m['id'] as String).toList(),
+      exercises,
+    );
+
+    final plans = <WorkoutPlan>[];
+    for (var map in results) {
+      plans.add(
+        WorkoutPlan.fromMap(
+          map,
+          exercises: byPlan[map['id'] as String] ?? const [],
+        ),
+      );
+    }
+
+    return plans;
+  }
+
+  /// 获取某月的计划（返回日期->计划ID列表的映射）
+  Future<Map<DateTime, List<String>>> getPlansForMonth(DateTime month) async {
+    if (!_isDatabaseAvailable) {
+      return {};
+    }
+    final database = await _db.database;
+
+    final startDate = DateTime(month.year, month.month, 1);
+    final endDate = DateTime(month.year, month.month + 1, 0);
+
+    final results = await database.query(
+      DatabaseHelper.tableCalendarPlans,
+      where: 'date >= ? AND date <= ?',
+      whereArgs: [startDate.toIso8601String(), endDate.toIso8601String()],
+    );
+
+    final Map<DateTime, List<String>> planMap = {};
+    for (var row in results) {
+      final date = DateTime.parse(row['date'] as String);
+      final planId = row['plan_id'] as String;
+
+      // 标准化日期（去掉时间部分）
+      final normalizedDate = DateTime(date.year, date.month, date.day);
+      planMap.putIfAbsent(normalizedDate, () => []).add(planId);
+    }
+
+    return planMap;
+  }
+}

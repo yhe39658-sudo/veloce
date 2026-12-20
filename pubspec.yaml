@@ -1,0 +1,83 @@
+name: workout_timer
+description: "Veloce — 健身训练、有氧记录与跑步 GPS"
+publish_to: 'none'
+license: MIT
+
+version: 1.12.0
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 运行时读取版本号(设置页「关于」显示真实版本,避免硬编码滞后)
+  package_info_plus: ^8.1.2
+
+  provider: ^6.1.1
+
+  sqflite: ^2.3.0
+  sqflite_common_ffi: ^2.3.0
+
+  flutter_local_notifications: ^22.0.0
+
+  shared_preferences: ^2.2.2
+
+  intl: ^0.20.0
+
+  uuid: ^4.2.1
+
+  cached_network_image: ^3.4.0
+
+  path: any
+
+  fl_chart: ^1.0.0
+  fuzzy: ^0.5.1
+
+  path_provider: ^2.1.0
+  share_plus: ^10.0.0
+  file_picker: ^9.0.0
+  flutter_svg: ^2.0.10+1
+  geolocator: ^14.0.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+  integration_test:
+    sdk: flutter
+
+flutter:
+
+  uses-material-design: true
+  generate: true
+ 
+  assets:
+    - assets/icon.png
+    - assets/images/
+    - assets/images/muscles/
+    - assets/images/medal.svg
+    - assets/data/
+
+  fonts:
+    - family: Rajdhani
+      fonts:
+        - asset: fonts/Rajdhani-Light-6.ttf
+          weight: 300
+        - asset: fonts/Rajdhani-Regular-2.ttf
+          weight: 400
+        - asset: fonts/Rajdhani-Medium-3.ttf
+          weight: 500
+        - asset: fonts/Rajdhani-SemiBold-5.ttf
+          weight: 600
+        - asset: fonts/Rajdhani-Bold-4.ttf
+          weight: 700

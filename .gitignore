@@ -1,0 +1,99 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+__pycache__/
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Release signing (NEVER commit these)
+/android/key.properties
+*.jks
+*.keystore
+
+# Temporary files
+nul
+*.html
+!docs/**/*.html
+
+# App store submission materials (contains sensitive company/bank/ID info)
+/上架材料/
+
+# Generated copyright documents (large, auto-generated)
+*.docx
+
+# App screenshots (used for store listing only)
+/docs/shots/
+
+# Local-only docs (contains sensitive company/developer account info)
+/docs/上架操作指南.md
+
+# Local-only scripts (contains company registration info for 软著)
+/scripts/export_pdf.py
+/scripts/generate_copyright_source.py
+
+# OpenCode internal state
+.omo/
+
+# Local-only design artifacts
+.impeccable.md
+/docs/plans/
+/docs/references/
+
+# IDE / agent tool state (not project artifacts)
+.zcode/
+.playwright-mcp/
+.goal/
+.v2c/
+.video_agent/
+
+# Impeccable design critique snapshots (local review history)
+.impeccable/
+
+# Local-only promotion working files (launch post drafts, raw demo video)
+/docs/promotion/*.mp4
+/docs/promotion/*-post.md
+/docs/promotion/roadmap.md
+
+# Local-only Xiaohongshu assets (personal training-data screenshots) and CDP browser tools
+/docs/promotion/xhs/
+/docs/promotion/xhs-tools/

@@ -1,0 +1,3328 @@
+{
+  "@@locale": "zh",
+  "appTitle": "Veloce",
+  "@appTitle": {
+    "description": "应用名称"
+  },
+  "navPlans": "训练计划",
+  "@navPlans": {},
+  "navHistory": "历史记录",
+  "@navHistory": {},
+  "navStats": "训练统计",
+  "@navStats": {},
+  "navSettings": "设置",
+  "@navSettings": {},
+  "navTimer": "训练计时器",
+  "@navTimer": {},
+  "timerSecondsRemaining": "剩余 {seconds} 秒",
+  "@timerSecondsRemaining": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "timerInProgress": "进行中",
+  "@timerInProgress": {},
+  "timerReady": "准备就绪",
+  "@timerReady": {},
+  "timerCompletedSets": "完成组数",
+  "@timerCompletedSets": {},
+  "timerReset": "重置计时器",
+  "@timerReset": {},
+  "timerPause": "暂停",
+  "@timerPause": {},
+  "timerStart": "开始",
+  "@timerStart": {},
+  "timerSkipSet": "跳过当前组",
+  "@timerSkipSet": {},
+  "timerSecondsLabel": "{seconds}秒",
+  "@timerSecondsLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingNextExercise": "下一个：{name}",
+  "@trainingNextExercise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingNextDone": "下一个：训练完成",
+  "@trainingNextDone": {},
+  "trainingRestCountdown": "休息倒计时",
+  "@trainingRestCountdown": {},
+  "trainingExercising": "运动中",
+  "@trainingExercising": {},
+  "trainingRestDuration": "休息时长",
+  "@trainingRestDuration": {},
+  "trainingCheckIn": "签到",
+  "@trainingCheckIn": {},
+  "trainingCheckedIn": "已签到",
+  "@trainingCheckedIn": {},
+  "trainingCheckInSuccess": "签到成功 · 已连续 {days} 天",
+  "@trainingCheckInSuccess": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingCheckInAlready": "今天已签到 · 已连续 {days} 天",
+  "@trainingCheckInAlready": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingExerciseProgress": "{name} · 第{set}组 · 运动",
+  "@trainingExerciseProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSetExercising": "第 {set} 组 · 运动中",
+  "@trainingSetExercising": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingExerciseRest": "{name} · 已完成{set}组 · 休息中",
+  "@trainingExerciseRest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSetRest": "第 {set} 组 · 休息中",
+  "@trainingSetRest": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingCompleted": "训练完成",
+  "@trainingCompleted": {},
+  "trainingSetPaused": "第 {set} 组 · 已暂停",
+  "@trainingSetPaused": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingPlanReady": "{name} · 准备开始",
+  "@trainingPlanReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingReady": "准备开始",
+  "@trainingReady": {},
+  "trainingSetCount": "{set} 组",
+  "@trainingSetCount": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingStartExercise": "开始运动",
+  "@trainingStartExercise": {},
+  "trainingRest": "休息",
+  "@trainingRest": {},
+  "trainingContinue": "继续",
+  "@trainingContinue": {},
+  "trainingSkipRest": "跳过休息",
+  "@trainingSkipRest": {},
+  "trainingSave": "保存",
+  "@trainingSave": {},
+  "trainingNoPlan": "还没有计划，请先创建计划",
+  "@trainingNoPlan": {},
+  "trainingNoPlanAction": "去创建",
+  "@trainingNoPlanAction": {},
+  "trainingPlanAction": "选计划",
+  "@trainingPlanAction": {},
+  "trainingSelectPlan": "选择训练计划",
+  "@trainingSelectPlan": {},
+  "trainingCancelPlan": "取消计划",
+  "@trainingCancelPlan": {},
+  "trainingSwitchPlanTitle": "结束当前训练？",
+  "@trainingSwitchPlanTitle": {},
+  "trainingSwitchPlanBody": "正在训练中，开始新计划会结束并丢弃当前进度。",
+  "@trainingSwitchPlanBody": {},
+  "trainingSwitchPlanConfirm": "结束并开始新计划",
+  "@trainingSwitchPlanConfirm": {},
+  "trainingTodayPlan": "今日计划：{name}",
+  "@trainingTodayPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPrefsHint": "想让 AI 更懂你？先完善训练偏好",
+  "@aiPrefsHint": {},
+  "aiPrefsHintAction": "去设置",
+  "@aiPrefsHintAction": {},
+  "aiPrefsPrefilled": "已从你的训练偏好预填",
+  "@aiPrefsPrefilled": {},
+  "onboardingPage1Title": "组间休息，交给倒计时",
+  "@onboardingPage1Title": {},
+  "onboardingPage1Body": "30/60/90/120 秒预设，到点通知提醒，专心举铁",
+  "@onboardingPage1Body": {},
+  "onboardingPage2Title": "按计划训练，不乱练",
+  "@onboardingPage2Title": {},
+  "onboardingPage2Body": "AI 一分钟生成计划，或手动创建，跟着动作与组数走",
+  "@onboardingPage2Body": {},
+  "onboardingPage3Title": "每组都算数",
+  "@onboardingPage3Title": {},
+  "onboardingPage3Body": "记录次数与重量，历史与统计看见你的进步",
+  "@onboardingPage3Body": {},
+  "onboardingSkip": "跳过",
+  "@onboardingSkip": {},
+  "onboardingNext": "下一步",
+  "@onboardingNext": {},
+  "onboardingCta": "去创建第一个计划",
+  "@onboardingCta": {},
+  "trainingPlanSummary": "{exerciseCount}动作 · {totalSets}组",
+  "@trainingPlanSummary": {
+    "placeholders": {
+      "exerciseCount": {
+        "type": "int"
+      },
+      "totalSets": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingSavedDetail": "训练已保存：{sets}组，总时长 {duration}",
+  "@trainingSavedDetail": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSavedCompleted": "训练已保存：完成{sets}组，总时长 {duration}",
+  "@trainingSavedCompleted": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNextSet": "准备开始下一组！",
+  "@notifNextSet": {},
+  "notifRestDone": "休息结束！",
+  "@notifRestDone": {},
+  "soundDefault": "默认",
+  "@soundDefault": {},
+  "soundBeep": "哔声",
+  "@soundBeep": {},
+  "soundRing": "铃声",
+  "@soundRing": {},
+  "soundChime": "钟声",
+  "@soundChime": {},
+  "soundWhistle": "哨声",
+  "@soundWhistle": {},
+  "recReps": "次数",
+  "@recReps": {},
+  "recSkip": "跳过",
+  "@recSkip": {},
+  "recSave": "保存",
+  "@recSave": {},
+  "recWeightKg": "重量 (kg)",
+  "@recWeightKg": {},
+  "recAddedWeightKg": "附加重量 (kg)",
+  "@recAddedWeightKg": {},
+  "recBodyweightOnly": "0 = 纯自重",
+  "@recBodyweightOnly": {},
+  "recInvalidInput": "请输入有效的重量和次数",
+  "@recInvalidInput": {},
+  "recRecordData": "记录训练数据",
+  "@recRecordData": {},
+  "recScrollHint": "滚动选择次数，输入重量",
+  "@recScrollHint": {},
+  "recAdded": "附加",
+  "@recAdded": {},
+  "calPrevMonth": "上个月",
+  "@calPrevMonth": {},
+  "calNextMonth": "下个月",
+  "@calNextMonth": {},
+  "oemSectionTitle": "厂商后台管理",
+  "@oemSectionTitle": {},
+  "oemCardTitle": "{name}手机省电管理",
+  "@oemCardTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "oemExplanation": "您的{name}手机有独立的省电管理，标准电池优化白名单可能不够。请点击下方按钮，在打开的设置页面中允许本应用自启动/后台运行。",
+  "@oemExplanation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "oemFlowHint": "提示：请先完成上方「允许后台活动」（标准白名单），再进行下方的厂商专属设置，两者配合才能确保后台计时正常。",
+  "@oemFlowHint": {},
+  "oemGoButton": "前往{name}设置",
+  "@oemGoButton": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "oemDefaultInstruction": "请在系统设置中允许本应用自启动和后台运行",
+  "@oemDefaultInstruction": {},
+  "unitMinutes": "{m}分钟",
+  "@unitMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "unitMinutesSeconds": "{m}分{s}秒",
+  "@unitMinutesSeconds": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "unitSeconds": "{s}秒",
+  "@unitSeconds": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "unitRepsRange": "{min}-{max}次",
+  "@unitRepsRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "levelBeginner": "入门",
+  "@levelBeginner": {},
+  "levelIntermediate": "进阶",
+  "@levelIntermediate": {},
+  "levelExpert": "高级",
+  "@levelExpert": {},
+  "equipmentBarbell": "杠铃",
+  "@equipmentBarbell": {},
+  "equipmentDumbbell": "哑铃",
+  "@equipmentDumbbell": {},
+  "equipmentBodyweight": "自重",
+  "@equipmentBodyweight": {},
+  "equipmentCable": "绳索",
+  "@equipmentCable": {},
+  "equipmentMachine": "器械",
+  "@equipmentMachine": {},
+  "equipmentKettlebells": "壶铃",
+  "@equipmentKettlebells": {},
+  "equipmentBands": "弹力带",
+  "@equipmentBands": {},
+  "equipmentMedicineBall": "药球",
+  "@equipmentMedicineBall": {},
+  "equipmentEzBarbell": "曲杆杠铃",
+  "@equipmentEzBarbell": {},
+  "equipmentSmithMachine": "史密斯机",
+  "@equipmentSmithMachine": {},
+  "errorGeneric": "操作失败，请重试",
+  "@errorGeneric": {},
+  "dataTransferShareText": "Veloce数据备份",
+  "@dataTransferShareText": {
+    "description": "分享备份文件时的文本"
+  },
+  "dataTransferWebUnsupported": "Web 平台暂不支持文件导入",
+  "@dataTransferWebUnsupported": {
+    "description": "Web 平台不支持导入时抛出的错误"
+  },
+  "dataTransferInvalidFormat": "无效的备份文件格式",
+  "@dataTransferInvalidFormat": {
+    "description": "备份文件格式无效时抛出的错误"
+  },
+  "aiPromptOutputInstructions": "请按以下两部分输出你的回复：\n\n**第一部分：计划设计说明**\n\n详细说明你为什么这样设计这个训练计划，包括：\n- 分化方式的选择理由（如推/拉/腿、上下肢、全身等，结合我的训练频率 {frequency} 天/周）\n- 每个训练日的动作选择逻辑（为什么选这些动作，复合/孤立的搭配原则）\n- 容量分配依据（每个肌群每周的训练组数，如何匹配我的目标 {goal}）\n- 与我的经验水平 {experience} 和器材条件 {equipment} 的适配考虑\n\n**第二部分：训练计划 JSON**\n\n在分析之后，用 ```json 代码块提供结构化训练计划：",
+  "@aiPromptOutputInstructions": {
+    "description": "AI 提示词中的输出格式说明（第一部分设计思路 + 第二部分 JSON）",
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "String"
+      },
+      "experience": {
+        "type": "String"
+      },
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPromptClosing": "请根据以上信息（训练频率 {frequency} 天/周），先解释你的设计思路，然后生成训练计划。",
+  "@aiPromptClosing": {
+    "description": "AI 提示词的结尾指令",
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogSetTitle": "第{set}组",
+  "@dialogSetTitle": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogSetTitleWithName": "第{set}组 - {name}",
+  "@dialogSetTitleWithName": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repsWithValue": "{reps} 次",
+  "@repsWithValue": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "bodyweightReference": "体重 {bw}kg × {pct}% = {result}kg",
+  "@bodyweightReference": {
+    "placeholders": {
+      "bw": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSaveFailed": "保存失败: {error}",
+  "@trainingSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingSaveFailedDb": "数据库错误，请重启应用后重试",
+  "@trainingSaveFailedDb": {},
+  "trainingSaveFailedStorage": "存储空间不足，请清理后重试",
+  "@trainingSaveFailedStorage": {},
+  "trainingSaveFailedGeneric": "保存失败，请重试",
+  "@trainingSaveFailedGeneric": {},
+  "calDayHasPlan": "有训练计划",
+  "@calDayHasPlan": {},
+  "calDayToday": "今天",
+  "@calDayToday": {},
+  "calDaySelected": "已选中",
+  "@calDaySelected": {},
+  "calDaySemantics": "{date}，{plan}{today}{selected}",
+  "@calDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "today": {
+        "type": "String"
+      },
+      "selected": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetSearchExercise": "搜索动作",
+  "@widgetSearchExercise": {},
+  "widgetClearSearch": "清除搜索",
+  "@widgetClearSearch": {},
+  "widgetAll": "全部",
+  "@widgetAll": {},
+  "widgetNoExerciseFound": "没有找到动作",
+  "@widgetNoExerciseFound": {},
+  "widgetSelectedCount": "已选 {count} 个动作",
+  "@widgetSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetClearAll": "清空",
+  "@widgetClearAll": {},
+  "widgetSetsSuffix": "{n}组",
+  "@widgetSetsSuffix": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPlanExercisesCount": "{n} 个动作",
+  "@widgetPlanExercisesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPlanSetsCount": "{n} 组",
+  "@widgetPlanSetsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPlanDuration": "~{n} 分钟",
+  "@widgetPlanDuration": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetPlanSummaryShort": "{exerciseCount}动作 · {totalSets}组",
+  "@widgetPlanSummaryShort": {
+    "placeholders": {
+      "exerciseCount": {
+        "type": "int"
+      },
+      "totalSets": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetCurrentExercise": "当前：{name} 第{set}/{total}组",
+  "@widgetCurrentExercise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "set": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetExerciseProgressHeader": "{plan} · {exercise} 第{set}组",
+  "@widgetExerciseProgressHeader": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "exercise": {
+        "type": "String"
+      },
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetNoDetail": "{name} (无详情)",
+  "@widgetNoDetail": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetSwitchNextExercise": "切换下一动作",
+  "@widgetSwitchNextExercise": {},
+  "widgetEmptyPlanTitle": "还没有计划",
+  "@widgetEmptyPlanTitle": {},
+  "widgetEmptyPlanSubtitle": "点击创建你的第一个训练计划",
+  "@widgetEmptyPlanSubtitle": {},
+  "widgetProgressSummary": "{name} · {current}/{total}组",
+  "@widgetProgressSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetProgressSummaryReps": "{name} · {current}/{total}组 · {reps}次/组",
+  "@widgetProgressSummaryReps": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetSelectMuscleTitle": "选择训练部位",
+  "@widgetSelectMuscleTitle": {},
+  "widgetNoDailyData": "暂无每日训练量数据",
+  "@widgetNoDailyData": {},
+  "widgetTrainingComplete": "训练完成",
+  "@widgetTrainingComplete": {},
+  "widgetImageLoadFailed": "图片加载失败",
+  "@widgetImageLoadFailed": {},
+  "widgetTapToClose": "点击任意位置关闭",
+  "@widgetTapToClose": {},
+  "widgetClose": "关闭",
+  "@widgetClose": {},
+  "widgetSetRestDuration": "设置休息时长",
+  "@widgetSetRestDuration": {},
+  "widgetRestMinDuration": "休息时长至少需要10秒",
+  "@widgetRestMinDuration": {},
+  "widgetMinuteSuffix": "分",
+  "@widgetMinuteSuffix": {},
+  "widgetSecondSuffix": "秒",
+  "@widgetSecondSuffix": {},
+  "widgetCancel": "取消",
+  "@widgetCancel": {},
+  "widgetConfirm": "确定",
+  "@widgetConfirm": {},
+  "widgetSelectedDuration": "已选择: {duration}",
+  "@widgetSelectedDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetConfirmButton": "确认",
+  "@widgetConfirmButton": {},
+  "widgetSearchExerciseHint": "搜索动作...",
+  "@widgetSearchExerciseHint": {},
+  "widgetInvolvedMuscles": "涉及部位",
+  "@widgetInvolvedMuscles": {},
+  "widgetRemoveFromPlan": "从计划中移除",
+  "@widgetRemoveFromPlan": {},
+  "widgetAddToPlan": "添加到计划",
+  "@widgetAddToPlan": {},
+  "widgetImageStepIndicator": "第 {current} 步 / 共 {total} 步",
+  "@widgetImageStepIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetExerciseInstructions": "动作指导",
+  "@widgetExerciseInstructions": {},
+  "widgetRecommendedConfig": "推荐配置",
+  "@widgetRecommendedConfig": {},
+  "widgetRecommendedSets": "推荐组数",
+  "@widgetRecommendedSets": {},
+  "widgetRecommendedSetsValue": "{n} 组",
+  "@widgetRecommendedSetsValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetRepsRangeLabel": "次数范围",
+  "@widgetRepsRangeLabel": {},
+  "widgetRestLabel": "组间休息",
+  "@widgetRestLabel": {},
+  "settingsTitle": "设置",
+  "@settingsTitle": {},
+  "settingsAppearanceSection": "外观设置",
+  "@settingsAppearanceSection": {},
+  "settingsDarkMode": "深色模式",
+  "@settingsDarkMode": {},
+  "settingsTheme": "主题",
+  "@settingsTheme": {},
+  "settingsSelectTheme": "选择主题",
+  "@settingsSelectTheme": {},
+  "settingsNotificationSection": "通知设置",
+  "@settingsNotificationSection": {},
+  "settingsEnableSound": "启用声音",
+  "@settingsEnableSound": {},
+  "settingsNotificationRingtone": "通知铃声",
+  "@settingsNotificationRingtone": {},
+  "settingsEnableVibration": "启用振动",
+  "@settingsEnableVibration": {},
+  "settingsDetailedRecording": "详细记录模式",
+  "settingsDetailedRecordingDesc": "保存计划训练时，弹窗批量核对每组的次数与重量",
+  "@settingsDetailedRecordingDesc": {},
+  "@settingsDetailedRecording": {},
+  "settingsSelectRingtone": "选择铃声",
+  "@settingsSelectRingtone": {},
+  "settingsClose": "关闭",
+  "@settingsClose": {},
+  "settingsCancel": "取消",
+  "@settingsCancel": {},
+  "settingsClear": "清除",
+  "@settingsClear": {},
+  "settingsCustomMessageDefault": "准备开始下一组！",
+  "@settingsCustomMessageDefault": {},
+  "settingsCustomMessageSection": "自定义提醒消息",
+  "@settingsCustomMessageSection": {},
+  "settingsCustomMessageHint": "输入提醒消息",
+  "@settingsCustomMessageHint": {},
+  "settingsBackgroundSection": "后台运行",
+  "@settingsBackgroundSection": {},
+  "settingsAllowBackground": "允许后台活动",
+  "@settingsAllowBackground": {},
+  "settingsBackgroundAllowed": "已允许，计时器可在后台正常运行",
+  "@settingsBackgroundAllowed": {},
+  "settingsBackgroundNotAllowed": "未允许，后台计时器可能被系统暂停",
+  "@settingsBackgroundNotAllowed": {},
+  "settingsBackgroundHint": "点击上方选项，在弹出的系统对话框中选择\"允许\"，以确保计时器在后台正常运行",
+  "@settingsBackgroundHint": {},
+  "settingsDataSection": "数据管理",
+  "@settingsDataSection": {},
+  "settingsExportData": "导出数据",
+  "@settingsExportData": {},
+  "settingsExportSubtitle": "导出全部训练记录、计划等数据为文件",
+  "@settingsExportSubtitle": {},
+  "settingsImportData": "导入数据",
+  "@settingsImportData": {},
+  "settingsImportSubtitle": "从备份文件恢复全部数据（会覆盖现有数据）",
+  "@settingsImportSubtitle": {},
+  "settingsClearHistory": "清除所有历史记录",
+  "@settingsClearHistory": {},
+  "settingsClearHistoryConfirmTitle": "确认清除",
+  "@settingsClearHistoryConfirmTitle": {},
+  "settingsClearHistoryConfirmBody": "确定要清除所有历史记录吗？此操作不可撤销。",
+  "@settingsClearHistoryConfirmBody": {},
+  "settingsHistoryCleared": "历史记录已清除",
+  "@settingsHistoryCleared": {},
+  "settingsExport": "导出",
+  "@settingsExport": {},
+  "settingsExportConfirmBody": "将导出全部训练记录、计划、练习等数据。\n\n文件会保存到手机 Downloads 目录，同时弹出分享面板。",
+  "@settingsExportConfirmBody": {},
+  "settingsExportFailed": "导出失败: {error}",
+  "@settingsExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsImportConfirmTitle": "确认导入",
+  "@settingsImportConfirmTitle": {},
+  "settingsImportConfirmBody": "⚠️ 导入将覆盖现有全部数据！\n\n将恢复来自：\n{source}",
+  "@settingsImportConfirmBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsConfirmImport": "确认导入",
+  "@settingsConfirmImport": {},
+  "settingsImportSuccess": "导入成功，共恢复 {count} 条记录",
+  "@settingsImportSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsImportFailed": "导入失败: {error}",
+  "@settingsImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFoundLocalBackups": "发现本地备份",
+  "@settingsFoundLocalBackups": {},
+  "settingsSelectManually": "手动选择文件",
+  "@settingsSelectManually": {},
+  "settingsSelectManuallySubtitle": "从其他位置选择 JSON 备份文件",
+  "@settingsSelectManuallySubtitle": {},
+  "settingsAiPreferencesSection": "AI 训练偏好",
+  "@settingsAiPreferencesSection": {},
+  "settingsTrainingPreferences": "训练偏好",
+  "@settingsTrainingPreferences": {},
+  "settingsTrainingPreferencesSubtitle": "设置训练目标、经验水平等，AI功能将自动读取",
+  "@settingsTrainingPreferencesSubtitle": {},
+  "settingsAboutSection": "关于",
+  "@settingsAboutSection": {},
+  "settingsPrivacyPolicy": "隐私政策",
+  "@settingsPrivacyPolicy": {},
+  "settingsPrivacyPolicySubtitle": "查看本应用的隐私政策",
+  "@settingsPrivacyPolicySubtitle": {},
+  "settingsVersion": "版本",
+  "@settingsVersion": {},
+  "settingsBackupPrefix": "备份",
+  "@settingsBackupPrefix": {},
+  "settingsVersionLoading": "加载中…",
+  "@settingsVersionLoading": {},
+  "settingsDeveloper": "开发者",
+  "@settingsDeveloper": {},
+  "settingsDeveloperName": "Leo",
+  "@settingsDeveloperName": {},
+  "settingsContactEmail": "联系邮箱",
+  "@settingsContactEmail": {},
+  "settingsEmailCopied": "邮箱已复制",
+  "@settingsEmailCopied": {},
+  "settingsGitHub": "GitHub",
+  "@settingsGitHub": {},
+  "settingsGitHubName": "yhe39658-sudo\nhttps://github.com/yhe39658-sudo/veloce",
+  "@settingsGitHubName": {},
+  "settingsGitHubCopied": "GitHub 链接已复制",
+  "@settingsGitHubCopied": {},
+  "settingsBasedOn": "基于 Kaiji-Z/workout-timer 二次开发（MIT 许可）\n原仓库：https://github.com/Kaiji-Z/workout-timer",
+  "@settingsBasedOn": {},
+  "settingsOpenSourceCredit": "开源致谢",
+  "@settingsOpenSourceCredit": {},
+  "settingsPrivacyHeadline": "Veloce 不收集、不上传你的个人信息。你的健康资料、饮食记录、训练数据和 GPS 轨迹只保存在这台设备上。",
+  "@settingsPrivacyHeadline": {},
+  "settingsPrivacyDataStorage": "数据存储",
+  "@settingsPrivacyDataStorage": {},
+  "settingsPrivacyDataStorageBody": "你的训练记录、训练计划、日历安排、个人健康资料（年龄、身高、体重、伤病情况）、饮食记录、每日签到、跑步 GPS 轨迹以及应用设置都只保存在本机（SQLite 数据库与本地偏好存储），不上传到任何服务器，也不需要注册账号。清除应用数据或卸载应用将彻底删除这些本地数据。",
+  "@settingsPrivacyDataStorageBody": {},
+  "settingsPrivacyPermissions": "设备权限",
+  "@settingsPrivacyPermissions": {},
+  "settingsPrivacyPermNotifications": "• 通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时",
+  "@settingsPrivacyPermNotifications": {},
+  "settingsPrivacyPermVibration": "• 振动（VIBRATE）：用于休息结束时的振动提醒",
+  "@settingsPrivacyPermVibration": {},
+  "settingsPrivacyPermForegroundService": "• 前台服务（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE）：用于锁屏或后台运行时保持精确计时",
+  "@settingsPrivacyPermForegroundService": {},
+  "settingsPrivacyPermNetwork": "• 网络（INTERNET）：仅用于按需加载开源健身动作示例图（CC0）和 OpenStreetMap 开源地图瓦片，核心训练功能可离线使用",
+  "@settingsPrivacyPermNetwork": {},
+  "settingsPrivacyPermBoot": "• 开机启动（RECEIVE_BOOT_COMPLETED）：用于设备重启后恢复计时通知渠道，不用于后台静默拉活",
+  "@settingsPrivacyPermBoot": {},
+  "settingsPrivacyPermBatteryExempt": "• 电池优化豁免（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）：由您在设置页主动开启，防止系统省电策略中断计时器",
+  "@settingsPrivacyPermBatteryExempt": {},
+  "settingsPrivacyThirdParty": "第三方服务",
+  "@settingsPrivacyThirdParty": {},
+  "settingsPrivacyThirdPartyBody": "本应用不集成任何第三方数据分析、广告、推送或统计追踪 SDK。显示地图时会向 OpenStreetMap 瓦片服务器请求当前地图图块（不会发送你的健康资料、饮食记录或 GPS 轨迹）；加载动作示例图会请求托管于 Gitee 的开源图片。其余开源组件均在本地运行。",
+  "@settingsPrivacyThirdPartyBody": {},
+  "settingsPrivacyFullPolicy": "完整隐私政策与开源仓库：\nhttps://github.com/yhe39658-sudo/veloce",
+  "@settingsPrivacyFullPolicy": {},
+  "settingsPrivacyLinkCopied": "隐私政策链接已复制",
+  "@settingsPrivacyLinkCopied": {},
+  "settingsCopyLink": "复制链接",
+  "@settingsCopyLink": {},
+  "privacyPolicyEffectiveDate": "生效日期：2026年12月20日 · 版本：v1.3",
+  "@privacyPolicyEffectiveDate": {},
+  "privacyPolicyDataCollection": "数据收集",
+  "@privacyPolicyDataCollection": {},
+  "privacyPolicyDataCollectionBody": "Veloce 不收集、不上传你的个人信息，也无需注册账号。年龄、身高、体重、伤病备注等健康资料，以及饮食记录、训练记录、每日签到和跑步 GPS 轨迹，均由你在应用内填写或由设备生成，只保存在本机；我们不会把它们发送到任何服务器，也不用于广告或行为追踪。",
+  "@privacyPolicyDataCollectionBody": {},
+  "privacyPolicyChildren": "儿童隐私",
+  "@privacyPolicyChildren": {},
+  "privacyPolicyChildrenBody": "Veloce 适合所有年龄段使用。我们不收集、不上传任何用户（包括儿童与未成年人）的个人信息；健康资料、饮食记录与训练数据同样只保存在本机。",
+  "@privacyPolicyChildrenBody": {},
+  "privacyPolicyExport": "数据导出",
+  "@privacyPolicyExport": {},
+  "privacyPolicyExportBody": "你可以随时通过「设置 → 导出数据」导出本机的训练、饮食、跑步等数据（JSON 格式），也可在历史记录页导出 Markdown 格式训练记录，对数据拥有完全控制权。",
+  "@privacyPolicyExportBody": {},
+  "privacyPolicyRights": "您的权利",
+  "@privacyPolicyRights": {},
+  "privacyPolicyRightsBody": "您可随时在应用内查阅、编辑、导出或删除全部本地训练数据，卸载应用即可彻底清除（无账号系统，无需注销）。您也可随时在「设置 → 隐私政策」页面底部撤回同意，撤回不会删除已保存的本地数据。如通过联系邮箱提出咨询或投诉，我们将在 15 个工作日内核查回复。",
+  "@privacyPolicyRightsBody": {},
+  "privacyPolicyChanges": "隐私政策的变更",
+  "@privacyPolicyChanges": {},
+  "privacyPolicyChangesBody": "如本政策发生变更，我们将在应用内和线上页面同步更新并标注更新日期；若涉及权限或数据处理规则的重大变更，将在启动时重新征得您的明确同意。",
+  "@privacyPolicyChangesBody": {},
+  "privacyPolicyDeveloper": "开发者与联系方式",
+  "@privacyPolicyDeveloper": {},
+  "privacyPolicyDeveloperBody": "开发者：Leo\n联系邮箱：yhe39658@gmail.com\n开源仓库：https://github.com/yhe39658-sudo/veloce\n基于 Kaiji-Z/workout-timer 二次开发（MIT 许可），原仓库：https://github.com/Kaiji-Z/workout-timer",
+  "@privacyPolicyDeveloperBody": {},
+  "privacyConsentTitle": "隐私政策提示",
+  "@privacyConsentTitle": {},
+  "privacyConsentIntro": "欢迎使用 Veloce。使用前请先阅读以下要点：",
+  "@privacyConsentIntro": {},
+  "privacyConsentBulletOffline": "• 训练记录、健康资料（年龄/身高/体重/伤病）、饮食记录和 GPS 跑步轨迹都只保存在你的设备本机，不上传，也不收集到任何服务器。",
+  "@privacyConsentBulletOffline": {},
+  "privacyConsentBulletNoSdk": "• 不集成任何第三方统计、广告或追踪 SDK。",
+  "@privacyConsentBulletNoSdk": {},
+  "privacyConsentBulletPermissions": "• 通知、定位与后台保活权限仅在需要时由你触发申请（如开始跑步/设置提醒），拒绝不影响基础计时与本地数据。",
+  "@privacyConsentBulletPermissions": {},
+  "privacyConsentReadSentence": "请仔细阅读完整版《隐私政策》，点击「同意」即表示您已阅读并同意全部条款。",
+  "@privacyConsentReadSentence": {},
+  "privacyConsentReadButton": "查看隐私政策全文",
+  "@privacyConsentReadButton": {},
+  "privacyConsentAgree": "同意",
+  "@privacyConsentAgree": {},
+  "privacyConsentDecline": "不同意",
+  "@privacyConsentDecline": {},
+  "privacyPolicyWithdraw": "撤回同意",
+  "@privacyPolicyWithdraw": {},
+  "privacyPolicyWithdrawTitle": "撤回隐私政策同意",
+  "@privacyPolicyWithdrawTitle": {},
+  "privacyPolicyWithdrawBody": "撤回后将重新弹出隐私政策确认窗口，再次同意前无法继续使用本应用。您已保存在本地的训练数据不会被删除。",
+  "@privacyPolicyWithdrawBody": {},
+  "privacyPolicyWithdrawConfirm": "确认撤回",
+  "@privacyPolicyWithdrawConfirm": {},
+  "settingsLanguage": "语言",
+  "@settingsLanguage": {},
+  "settingsLanguageSystem": "跟随系统",
+  "@settingsLanguageSystem": {},
+  "settingsLanguageZh": "简体中文",
+  "@settingsLanguageZh": {},
+  "settingsLanguageEn": "English",
+  "@settingsLanguageEn": {},
+  "brandHuawei": "华为",
+  "@brandHuawei": {},
+  "brandHonor": "荣耀",
+  "@brandHonor": {},
+  "brandXiaomi": "小米",
+  "@brandXiaomi": {},
+  "brandOppo": "OPPO",
+  "@brandOppo": {},
+  "brandVivo": "vivo",
+  "@brandVivo": {},
+  "brandMeizu": "魅族",
+  "@brandMeizu": {},
+  "brandSamsung": "三星",
+  "@brandSamsung": {},
+  "brandOneplus": "一加",
+  "@brandOneplus": {},
+  "oemInstructionHuawei": "在「应用启动管理」中找到Veloce，关闭「自动管理」，手动开启全部三个开关",
+  "@oemInstructionHuawei": {},
+  "oemInstructionHonor": "在「应用启动管理」中找到Veloce，关闭「自动管理」，手动开启全部三个开关",
+  "@oemInstructionHonor": {},
+  "oemInstructionXiaomi": "在「自启动管理」中找到Veloce，开启自启动开关。然后在「省电策略」中选择「无限制」",
+  "@oemInstructionXiaomi": {},
+  "oemInstructionOppo": "在「自启动管理」中找到Veloce，允许自启动",
+  "@oemInstructionOppo": {},
+  "oemInstructionVivo": "在「后台高耗电」或「自启动」中找到Veloce，允许后台运行",
+  "@oemInstructionVivo": {},
+  "oemInstructionMeizu": "在「智能休眠」或「后台管理」中找到Veloce，允许后台运行",
+  "@oemInstructionMeizu": {},
+  "oemInstructionSamsung": "在「电池」设置中找到Veloce，选择「不受限制」",
+  "@oemInstructionSamsung": {},
+  "oemInstructionOneplus": "在「电池优化」高级设置中找到Veloce，选择「不优化」",
+  "@oemInstructionOneplus": {},
+  "prefTitle": "训练偏好",
+  "@prefTitle": {},
+  "prefCloseTooltip": "关闭",
+  "@prefCloseTooltip": {},
+  "prefSaveFailed": "偏好保存失败，请重试",
+  "@prefSaveFailed": {},
+  "prefBodyWeightSection": "体重",
+  "@prefBodyWeightSection": {},
+  "prefBodyWeightHint": "用于计算徒手动作的训练容量（如引体向上、俯卧撑等）",
+  "@prefBodyWeightHint": {},
+  "prefBodyWeightPlaceholder": "例如 70",
+  "@prefBodyWeightPlaceholder": {},
+  "prefGoalSection": "训练目标",
+  "@prefGoalSection": {},
+  "prefGoalMuscleBuilding": "增肌",
+  "@prefGoalMuscleBuilding": {},
+  "prefGoalFatLoss": "减脂",
+  "@prefGoalFatLoss": {},
+  "prefGoalStrength": "力量",
+  "@prefGoalStrength": {},
+  "prefGoalEndurance": "耐力",
+  "@prefGoalEndurance": {},
+  "prefExperienceSection": "经验水平",
+  "@prefExperienceSection": {},
+  "prefExperienceBeginner": "初学者",
+  "@prefExperienceBeginner": {},
+  "prefExperienceIntermediate": "中级",
+  "@prefExperienceIntermediate": {},
+  "prefExperienceAdvanced": "高级",
+  "@prefExperienceAdvanced": {},
+  "prefEquipmentSection": "可用设备",
+  "@prefEquipmentSection": {},
+  "prefEquipmentGym": "健身房",
+  "@prefEquipmentGym": {},
+  "prefEquipmentHomeDumbbell": "家用哑铃",
+  "@prefEquipmentHomeDumbbell": {},
+  "prefEquipmentBodyweight": "徒手",
+  "@prefEquipmentBodyweight": {},
+  "prefFrequencySection": "每周频率",
+  "@prefFrequencySection": {},
+  "prefFrequencyDays": "{count}天",
+  "@prefFrequencyDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefFocusAreaSection": "重点部位",
+  "@prefFocusAreaSection": {},
+  "prefFocusAreaChest": "胸部",
+  "@prefFocusAreaChest": {},
+  "prefFocusAreaBack": "背部",
+  "@prefFocusAreaBack": {},
+  "prefFocusAreaShoulders": "肩部",
+  "@prefFocusAreaShoulders": {},
+  "prefFocusAreaArms": "手臂",
+  "@prefFocusAreaArms": {},
+  "prefFocusAreaLegs": "腿部",
+  "@prefFocusAreaLegs": {},
+  "prefFocusAreaCore": "核心",
+  "@prefFocusAreaCore": {},
+  "historyTitle": "历史记录",
+  "@historyTitle": {},
+  "historyLoadFailed": "加载失败",
+  "@historyLoadFailed": {},
+  "historyEmpty": "暂无记录",
+  "@historyEmpty": {},
+  "historyEmptyHint": "完成一次训练后查看结果",
+  "@historyEmptyHint": {},
+  "historyClearConfirmTitle": "清除历史",
+  "@historyClearConfirmTitle": {},
+  "historyClearConfirmBody": "确定要清除所有历史记录吗？",
+  "@historyClearConfirmBody": {},
+  "historyPlanMode": "计划模式",
+  "@historyPlanMode": {},
+  "historyFreeWorkout": "自由训练",
+  "@historyFreeWorkout": {},
+  "historyCompletedSets": "已完成组数",
+  "@historyCompletedSets": {},
+  "historySetsSuffix": "{count}组",
+  "@historySetsSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyExercisesSuffix": "{count}动作",
+  "@historyExercisesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recDetailTitle": "训练详情",
+  "@recDetailTitle": {},
+  "recDetailBackTooltip": "返回",
+  "@recDetailBackTooltip": {},
+  "recDetailExercisesSection": "动作详情",
+  "@recDetailExercisesSection": {},
+  "recDetailStatTotalSets": "总组数",
+  "@recDetailStatTotalSets": {},
+  "recDetailStatExerciseCount": "动作数",
+  "@recDetailStatExerciseCount": {},
+  "recDetailStatMuscles": "训练部位",
+  "@recDetailStatMuscles": {},
+  "recDetailNone": "无",
+  "@recDetailNone": {},
+  "recDetailAddSet": "添加组",
+  "@recDetailAddSet": {},
+  "recDetailTotalVolume": "总容量",
+  "@recDetailTotalVolume": {},
+  "recDetailAddDataPrompt": "点击添加训练数据",
+  "@recDetailAddDataPrompt": {},
+  "recDetailSaved": "已保存",
+  "@recDetailSaved": {},
+  "recDetailSaveFailed": "保存失败: {error}",
+  "@recDetailSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recDetailUnsavedTitle": "保存更改？",
+  "@recDetailUnsavedTitle": {},
+  "recDetailUnsavedBody": "你有未保存的更改，是否保存？",
+  "@recDetailUnsavedBody": {},
+  "recDetailDontSave": "不保存",
+  "@recDetailDontSave": {},
+  "recDetailUnknownExercise": "未知动作",
+  "@recDetailUnknownExercise": {},
+  "recDetailUnspecifiedMuscle": "未指定",
+  "@recDetailUnspecifiedMuscle": {},
+  "recDetailDeleteButton": "删除此记录",
+  "@recDetailDeleteButton": {},
+  "recDetailDeleteTitle": "删除记录",
+  "@recDetailDeleteTitle": {},
+  "recDetailDeleteBody": "确定要删除这条训练记录吗？此操作无法撤销。",
+  "@recDetailDeleteBody": {},
+  "recDetailDeleted": "已删除",
+  "@recDetailDeleted": {},
+  "recDetailDeleteFailed": "删除失败: {error}",
+  "@recDetailDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recDetailDeleteAction": "删除",
+  "@recDetailDeleteAction": {},
+  "planTitle": "训练计划",
+  "@planTitle": {},
+  "planAiButton": "AI训练计划",
+  "@planAiButton": {},
+  "planTodayPlans": "今日计划",
+  "@planTodayPlans": {},
+  "plansForDate": "{date} 的计划",
+  "@plansForDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planAddButton": "+ 添加",
+  "@planAddButton": {},
+  "planRemoveTitle": "移除计划",
+  "@planRemoveTitle": {},
+  "planRemoveFromDateConfirm": "确定要从 {month}月{day}日 移除「{name}」吗？",
+  "@planRemoveFromDateConfirm": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planRemoveAction": "移除",
+  "@planRemoveAction": {},
+  "planRemovedToast": "已从{month}月{day}日移除「{name}」",
+  "@planRemovedToast": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planLibraryButton": "📚 我的计划库",
+  "@planLibraryButton": {},
+  "planEmptyAddToday": "添加今日计划",
+  "@planEmptyAddToday": {},
+  "planEmptyLibraryTitle": "还没有任何计划",
+  "@planEmptyLibraryTitle": {},
+  "planEmptyLibraryBody": "用 AI 一分钟生成，或自己动手创建",
+  "@planEmptyLibraryBody": {},
+  "planSelectToAddTitle": "选择计划添加到 {month}月{day}日",
+  "@planSelectToAddTitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "planCreateNew": "创建新计划",
+  "@planCreateNew": {},
+  "planLibraryTitle": "我的计划库",
+  "@planLibraryTitle": {},
+  "planEdit": "编辑",
+  "@planEdit": {},
+  "planDelete": "删除",
+  "@planDelete": {},
+  "planAddedToDateToast": "已将「{name}」添加到 {month}月{day}日",
+  "@planAddedToDateToast": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planAddFailed": "添加失败: {error}",
+  "@planAddFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeleteTitle": "删除计划",
+  "@planDeleteTitle": {},
+  "planDeleteConfirm": "确定要删除「{name}」吗？此操作无法撤销。",
+  "@planDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeletedToast": "已删除「{name}」",
+  "@planDeletedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeleteFailed": "删除失败: {error}",
+  "@planDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "planDetailTargetMuscles": "目标部位：{muscles}",
+  "@planDetailTargetMuscles": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "planDetailExerciseCountUnit": "个动作",
+  "@planDetailExerciseCountUnit": {},
+  "planDetailSetsUnit": "组",
+  "@planDetailSetsUnit": {},
+  "planDetailMinutesUnit": "分钟",
+  "@planDetailMinutesUnit": {},
+  "planDetailExerciseList": "动作列表",
+  "@planDetailExerciseList": {},
+  "planDetailNoDetailsSuffix": "(无详情)",
+  "@planDetailNoDetailsSuffix": {},
+  "planDetailEffectiveSets": "{count}组",
+  "@planDetailEffectiveSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planDetailSetsReps": "{sets}组 × {reps}次",
+  "@planDetailSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "planDetailWeeklyRepeat": "每周{weekday}循环",
+  "@planDetailWeeklyRepeat": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "planDetailAddToCalendar": "添加到日历",
+  "@planDetailAddToCalendar": {},
+  "planDetailStartTraining": "开始训练",
+  "@planDetailStartTraining": {},
+  "exSelectTitle": "选择训练动作",
+  "@exSelectTitle": {},
+  "exFavoritesChip": "收藏",
+  "@exFavoritesChip": {},
+  "exSelectHint": "点击动作卡片选择",
+  "@exSelectHint": {},
+  "equipmentAll": "全部",
+  "@equipmentAll": {},
+  "aiCloseTooltip": "关闭",
+  "@aiCloseTooltip": {},
+  "aiTitle": "AI 计划生成器",
+  "@aiTitle": {},
+  "aiPreviousStep": "上一步",
+  "@aiPreviousStep": {},
+  "aiStepImportAnalysis": "导入分析",
+  "@aiStepImportAnalysis": {},
+  "aiStepPreviewImport": "预览导入",
+  "@aiStepPreviewImport": {},
+  "aiStepProfile": "个人资料",
+  "@aiStepProfile": {},
+  "aiStepGeneratePrompt": "生成提示词",
+  "@aiStepGeneratePrompt": {},
+  "aiStepPasteJson": "粘贴计划",
+  "@aiStepPasteJson": {},
+  "aiStepStartWeek": "起始周",
+  "@aiStepStartWeek": {},
+  "aiTabNewPlan": "新建计划",
+  "@aiTabNewPlan": {},
+  "aiTabImportAnalysis": "导入分析",
+  "@aiTabImportAnalysis": {},
+  "aiNewPlanHeading": "个人训练资料",
+  "@aiNewPlanHeading": {},
+  "aiNewPlanSubheading": "请回答以下问题，帮助AI生成最适合您的训练计划",
+  "@aiNewPlanSubheading": {},
+  "aiQuestionFrequency": "每周训练频率",
+  "@aiQuestionFrequency": {},
+  "aiQuestionDuration": "训练时长",
+  "@aiQuestionDuration": {},
+  "aiQuestionEquipment": "设备可用性",
+  "@aiQuestionEquipment": {},
+  "aiDurationMinutes": "{count}分钟",
+  "@aiDurationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiImportHeading": "导入AI分析计划",
+  "@aiImportHeading": {},
+  "aiImportSubheading": "把 AI 返回的计划文字或 JSON 粘贴到下方，预览后直接导入",
+  "@aiImportSubheading": {},
+  "aiJsonLabel": "训练计划内容（文字或 JSON）",
+  "@aiJsonLabel": {},
+  "aiJsonHelper": "可直接粘贴按天写的文字计划，也支持 JSON；本来就是 JSON 会直接识别",
+  "@aiJsonHelper": {},
+  "aiParsing": "解析中...",
+  "@aiParsing": {},
+  "aiParseJson": "解析并预览",
+  "@aiParseJson": {},
+  "aiErrorEmptyJson": "请先粘贴训练计划文字或 JSON",
+  "@aiErrorEmptyJson": {},
+  "aiErrorInvalidJson": "未能识别训练计划。可以粘贴 JSON，或按天写清动作、组数和次数（如：周一：卧推 4组×10次）。",
+  "@aiErrorInvalidJson": {},
+  "aiErrorParseFailed": "计划解析失败: {error}",
+  "@aiErrorParseFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiGeneratePromptHeading": "生成AI提示词",
+  "@aiGeneratePromptHeading": {},
+  "aiGeneratePromptSubheading": "设置开始日期并生成提示词，复制到AI应用获取训练计划",
+  "@aiGeneratePromptSubheading": {},
+  "aiStartDateLabel": "开始日期",
+  "@aiStartDateLabel": {},
+  "aiDateDisplay": "{year}年{month}月{day}日",
+  "@aiDateDisplay": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "aiGeneratePromptButton": "生成提示词",
+  "@aiGeneratePromptButton": {},
+  "aiGeneratedPromptLabel": "生成的提示词",
+  "@aiGeneratedPromptLabel": {},
+  "aiCopyToClipboard": "复制到剪贴板",
+  "@aiCopyToClipboard": {},
+  "aiCopyHint": "将此提示词复制到豆包/千问等AI应用，获取JSON后返回粘贴",
+  "@aiCopyHint": {},
+  "aiCopiedToast": "已复制到剪贴板",
+  "@aiCopiedToast": {},
+  "aiPasteJsonHeading": "粘贴训练计划（文字或 JSON）",
+  "@aiPasteJsonHeading": {},
+  "aiPasteJsonSubheading": "直接粘贴文字计划，或 AI 返回的 JSON",
+  "@aiPasteJsonSubheading": {},
+  "aiPreviewEmpty": "请先解析JSON以预览训练计划",
+  "@aiPreviewEmpty": {},
+  "aiStartWeekHeading": "选择起始周",
+  "@aiStartWeekHeading": {},
+  "aiStartWeekSubheading": "计划将从你选的这周的周一开始，按 dayOfWeek 排程。",
+  "@aiStartWeekSubheading": {},
+  "aiStartWeekThisWeek": "本周",
+  "@aiStartWeekThisWeek": {},
+  "aiStartWeekThisWeekDesc": "从本周一开始（若今天不是周一，今天之前的动作会排到过去日期）",
+  "@aiStartWeekThisWeekDesc": {},
+  "aiStartWeekNextWeek": "下周",
+  "@aiStartWeekNextWeek": {},
+  "aiStartWeekNextWeekDesc": "从下周一开始",
+  "@aiStartWeekNextWeekDesc": {},
+  "aiPreviewHeading": "预览训练计划",
+  "@aiPreviewHeading": {},
+  "aiPlanNameLabel": "计划名称: {name}",
+  "@aiPlanNameLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiImporting": "导入中...",
+  "@aiImporting": {},
+  "aiConfirmImport": "确认导入",
+  "@aiConfirmImport": {},
+  "aiMatchSummary": "匹配：{matched}个 ✅ | 待选：{candidates}个 ⚠️ | 未匹配：{unmatched}个",
+  "@aiMatchSummary": {
+    "placeholders": {
+      "matched": {
+        "type": "int"
+      },
+      "candidates": {
+        "type": "int"
+      },
+      "unmatched": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDayNameMon": "周一",
+  "@aiDayNameMon": {},
+  "aiDayNameTue": "周二",
+  "@aiDayNameTue": {},
+  "aiDayNameWed": "周三",
+  "@aiDayNameWed": {},
+  "aiDayNameThu": "周四",
+  "@aiDayNameThu": {},
+  "aiDayNameFri": "周五",
+  "@aiDayNameFri": {},
+  "aiDayNameSat": "周六",
+  "@aiDayNameSat": {},
+  "aiDayNameSun": "周日",
+  "@aiDayNameSun": {},
+  "aiDayTitle": "第{n}天 - {name}",
+  "@aiDayTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRestDay": "休息日",
+  "@aiRestDay": {},
+  "aiExerciseCountSuffix": "{count}个动作",
+  "@aiExerciseCountSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiTargetMusclesLabel": "目标肌群: {muscles}",
+  "@aiTargetMusclesLabel": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "aiCandidatesBadge": "{count}个候选",
+  "@aiCandidatesBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiOriginalLabel": "原: {name}",
+  "@aiOriginalLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDecreaseSets": "减少",
+  "@aiDecreaseSets": {},
+  "aiIncreaseSets": "增加",
+  "@aiIncreaseSets": {},
+  "aiSetsUnit": "组",
+  "@aiSetsUnit": {},
+  "aiSelectMatchTitle": "选择匹配的动作",
+  "@aiSelectMatchTitle": {},
+  "aiSelectMatchSubtitle": "AI生成的\"{name}\"有{count}个候选",
+  "@aiSelectMatchSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiKeepUnmatched": "保持为\"无详情\"",
+  "@aiKeepUnmatched": {},
+  "aiImportConfirmTitle": "确认导入",
+  "@aiImportConfirmTitle": {},
+  "aiImportConfirmBody": "确定要导入这个训练计划吗？计划将被添加到日历中。",
+  "@aiImportConfirmBody": {},
+  "aiImportSuccessToast": "训练计划导入成功！",
+  "@aiImportSuccessToast": {},
+  "aiImportFailedToast": "导入失败: {error}",
+  "@aiImportFailedToast": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiNextPreviewImport": "下一步：预览导入",
+  "@aiNextPreviewImport": {},
+  "aiNextStartWeek": "下一步：起始周",
+  "@aiNextStartWeek": {},
+  "aiComplete": "完成",
+  "@aiComplete": {},
+  "aiNextGeneratePrompt": "下一步：生成提示词",
+  "@aiNextGeneratePrompt": {},
+  "aiNextPasteJson": "下一步：粘贴计划",
+  "@aiNextPasteJson": {},
+  "pfCloseTooltip": "关闭",
+  "@pfCloseTooltip": {},
+  "pfCreateTitle": "创建计划",
+  "@pfCreateTitle": {},
+  "pfEditTitle": "编辑计划",
+  "@pfEditTitle": {},
+  "pfStepSelectMuscle": "选择部位",
+  "@pfStepSelectMuscle": {},
+  "pfStepSelectExercise": "选择动作",
+  "@pfStepSelectExercise": {},
+  "pfStepConfirm": "确认计划",
+  "@pfStepConfirm": {},
+  "pfSelectMuscleHeading": "选择训练部位",
+  "@pfSelectMuscleHeading": {},
+  "pfSelectMuscleSubheading": "选择计划要覆盖的肌肉部位（可多选）",
+  "@pfSelectMuscleSubheading": {},
+  "pfQuickSelect": "快速选择",
+  "@pfQuickSelect": {},
+  "pfQuickUpper": "上肢",
+  "@pfQuickUpper": {},
+  "pfQuickLower": "下肢",
+  "@pfQuickLower": {},
+  "pfQuickFull": "全身",
+  "@pfQuickFull": {},
+  "pfQuickRemovedToast": "已移除：{muscles}",
+  "@pfQuickRemovedToast": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "pfQuickAddedToast": "已添加：{muscles}",
+  "@pfQuickAddedToast": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "pfSelectExerciseHeading": "选择训练动作",
+  "@pfSelectExerciseHeading": {},
+  "pfSelectedMusclesLine": "已选部位：{muscles}",
+  "@pfSelectedMusclesLine": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "pfNotSelected": "未选择",
+  "@pfNotSelected": {},
+  "pfSelectedExercisesHeading": "已选动作",
+  "@pfSelectedExercisesHeading": {},
+  "pfClearSelectedTitle": "清空已选动作？",
+  "@pfClearSelectedTitle": {},
+  "pfClearSelectedBody": "确定要清空所有已选动作吗？此操作无法撤销。",
+  "@pfClearSelectedBody": {},
+  "pfNoDetailsSuffix": "(无详情)",
+  "@pfNoDetailsSuffix": {},
+  "pfSetsSuffix": "({count}组)",
+  "@pfSetsSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pfContinueAdding": "继续添加动作",
+  "@pfContinueAdding": {},
+  "pfSelectedCountLine": "已选 {count} 个动作",
+  "@pfSelectedCountLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pfConfirmHeading": "确认计划",
+  "@pfConfirmHeading": {},
+  "pfPlanNameLabel": "计划名称",
+  "@pfPlanNameLabel": {},
+  "pfPlanNameHint": "例如：上肢训练日",
+  "@pfPlanNameHint": {},
+  "pfSummaryHeading": "计划摘要",
+  "@pfSummaryHeading": {},
+  "pfSummaryMuscles": "训练部位",
+  "@pfSummaryMuscles": {},
+  "pfSummaryExerciseCount": "动作数量",
+  "@pfSummaryExerciseCount": {},
+  "pfExerciseCountValue": "{count} 个",
+  "@pfExerciseCountValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pfSummaryTotalSets": "总组数",
+  "@pfSummaryTotalSets": {},
+  "pfTotalSetsValue": "{count} 组",
+  "@pfTotalSetsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pfSummaryDuration": "预估时长",
+  "@pfSummaryDuration": {},
+  "pfDurationValue": "~{count} 分钟",
+  "@pfDurationValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pfDurationFootnote": "※ 预估时长 = 总组数 × 2.5分钟（含休息）",
+  "@pfDurationFootnote": {},
+  "pfDefaultRestLabel": "计划默认休息",
+  "@pfDefaultRestLabel": {},
+  "pfDefaultRestHint": "未单独设置的动作沿用此值",
+  "@pfDefaultRestHint": {},
+  "pfDefaultRestPickerTitle": "计划默认休息时长",
+  "@pfDefaultRestPickerTitle": {},
+  "pfExerciseRestPickerTitle": "设置动作休息时长",
+  "@pfExerciseRestPickerTitle": {},
+  "pfRestFollowDefaultValue": "默认休息 {duration}",
+  "@pfRestFollowDefaultValue": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pfRestCustomValue": "自定义休息 {duration}",
+  "@pfRestCustomValue": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pfResetExerciseRest": "恢复默认休息",
+  "@pfResetExerciseRest": {},
+  "pfAdjustSetsHeading": "调整组数（可拖拽排序）",
+  "@pfAdjustSetsHeading": {},
+  "pfDecreaseSets": "减少组数",
+  "@pfDecreaseSets": {},
+  "pfIncreaseSets": "增加组数",
+  "@pfIncreaseSets": {},
+  "pfTargetRepsLabel": "每组次数",
+  "@pfTargetRepsLabel": {},
+  "pfDecreaseReps": "减少次数",
+  "@pfDecreaseReps": {},
+  "pfIncreaseReps": "增加次数",
+  "@pfIncreaseReps": {},
+  "pfDeleteExercise": "删除动作",
+  "@pfDeleteExercise": {},
+  "pfNextSelectExercise": "下一步：选择动作",
+  "@pfNextSelectExercise": {},
+  "pfNextConfirm": "下一步：确认计划",
+  "@pfNextConfirm": {},
+  "pfSaveChanges": "保存修改",
+  "@pfSaveChanges": {},
+  "pfPreviousStep": "上一步",
+  "@pfPreviousStep": {},
+  "pfDefaultPlanName": "训练计划",
+  "@pfDefaultPlanName": {},
+  "pfSaveFailed": "保存失败: {error}",
+  "@pfSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pfDiscardTitle": "放弃编辑？",
+  "@pfDiscardTitle": {},
+  "pfDiscardBody": "您有未保存的更改，确定要退出吗？",
+  "@pfDiscardBody": {},
+  "pfKeepEditing": "继续编辑",
+  "@pfKeepEditing": {},
+  "pfDiscard": "放弃",
+  "@pfDiscard": {},
+  "anTitle": "AI 训练分析",
+  "@anTitle": {},
+  "anInstructionsHeading": "使用说明",
+  "@anInstructionsHeading": {},
+  "anInstruction1": "1. 查看下方的训练数据报告",
+  "@anInstruction1": {},
+  "anInstruction2": "2. 复制生成的提示词",
+  "@anInstruction2": {},
+  "anInstruction3": "3. 粘贴给 ChatGPT / 豆包 / 千问 等 AI",
+  "@anInstruction3": {},
+  "anInstruction4": "4. AI 会返回分析建议和 JSON 计划",
+  "@anInstruction4": {},
+  "anInstruction5": "5. 前往「计划」页面 →「导入分析」导入计划",
+  "@anInstruction5": {},
+  "anReportHeading": "训练数据报告",
+  "@anReportHeading": {},
+  "anPromptHeading": "生成的提示词",
+  "@anPromptHeading": {},
+  "anGeneratingPrompt": "正在生成提示词...",
+  "@anGeneratingPrompt": {},
+  "anCopiedToast": "提示词已复制到剪贴板",
+  "@anCopiedToast": {},
+  "anCopiedLabel": "已复制",
+  "@anCopiedLabel": {},
+  "anCopyPrompt": "复制提示词",
+  "@anCopyPrompt": {},
+  "anCloseTooltip": "关闭",
+  "@anCloseTooltip": {},
+  "anBasicInfo": "基本信息",
+  "@anBasicInfo": {},
+  "anSessionsAndDays": "{sessions} 次 / {days} 天",
+  "@anSessionsAndDays": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anSessionCount": "训练次数",
+  "@anSessionCount": {},
+  "anTotalVolume": "总训练量",
+  "@anTotalVolume": {},
+  "anDensity": "训练密度",
+  "@anDensity": {},
+  "anDensityValue": "{value} 组/分钟",
+  "@anDensityValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "anAvgPerSession": "平均每次",
+  "@anAvgPerSession": {},
+  "anAvgPerSessionValue": "{volume} kg / {minutes} 分钟",
+  "@anAvgPerSessionValue": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "anMuscleDistribution": "肌肉容量分布",
+  "@anMuscleDistribution": {},
+  "anEstimated1rm": "估算1RM (Mayhew公式)",
+  "@anEstimated1rm": {},
+  "an1rmProgression": "估算1RM进步趋势",
+  "@an1rmProgression": {},
+  "anRecovery": "恢复状态",
+  "@anRecovery": {},
+  "anNoMuscleData": "- 暂无肌肉训练数据",
+  "@anNoMuscleData": {},
+  "anNoTrendData": "- 暂无趋势数据",
+  "@anNoTrendData": {},
+  "anNoSetsData": "- 暂无组数数据",
+  "@anNoSetsData": {},
+  "anNo1rmData": "- 暂无1RM数据（需要每组重量和次数记录）",
+  "@anNo1rmData": {},
+  "anNo1rmTrendData": "- 暂无1RM趋势数据",
+  "@anNo1rmTrendData": {},
+  "anNoProgressData": "- 本周期内各动作仅训练1次，无法计算进步趋势",
+  "@anNoProgressData": {},
+  "anNoRecoveryData": "- 暂无恢复数据",
+  "@anNoRecoveryData": {},
+  "anNoMuscleRecoveryData": "- 暂无肌肉恢复数据",
+  "@anNoMuscleRecoveryData": {},
+  "anStatusSufficient": "✅ 充足",
+  "@anStatusSufficient": {},
+  "anStatusLow": "⚠️ 偏低",
+  "@anStatusLow": {},
+  "anStatusInsufficient": "🔴 不足",
+  "@anStatusInsufficient": {},
+  "anMayhewNote": "  (基于 Mayhew 公式估算，±5-8kg 误差)",
+  "@anMayhewNote": {},
+  "anRecoveryTrainable": "✅ 可训练",
+  "@anRecoveryTrainable": {},
+  "anRecoveryRestMore": "⚠️ 建议再休息{days}天",
+  "@anRecoveryRestMore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anRecoveryJustTrained": "🔴 今日刚训练",
+  "@anRecoveryJustTrained": {},
+  "anGoalMuscleBuilding": "增肌",
+  "@anGoalMuscleBuilding": {},
+  "anGoalFatLoss": "减脂",
+  "@anGoalFatLoss": {},
+  "anGoalStrength": "力量提升",
+  "@anGoalStrength": {},
+  "anGoalEndurance": "耐力增强",
+  "@anGoalEndurance": {},
+  "anDateRange": "{startMonth}月{startDay}日 - {endMonth}月{endDay}日",
+  "@anDateRange": {
+    "placeholders": {
+      "startMonth": {
+        "type": "int"
+      },
+      "startDay": {
+        "type": "int"
+      },
+      "endMonth": {
+        "type": "int"
+      },
+      "endDay": {
+        "type": "int"
+      }
+    }
+  },
+  "anPromptOpening": "你是一位专业的健身教练。请根据我的训练数据报告，分析我的训练状态。",
+  "@anPromptOpening": {},
+  "anPromptReportHeader": "## 训练数据报告",
+  "@anPromptReportHeader": {},
+  "anPromptBasicInfoHeader": "### 基本信息",
+  "@anPromptBasicInfoHeader": {},
+  "anPromptPeriod": "- 分析周期: {period} ({range})",
+  "@anPromptPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptSessions": "- 训练次数: {sessions} 次 / {days} 天",
+  "@anPromptSessions": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anPromptTotalVolume": "- 总训练量: {volume} kg (组×次×重量)",
+  "@anPromptTotalVolume": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptDensity": "- 训练密度: {value} 组/分钟",
+  "@anPromptDensity": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptTrendHeader": "### 趋势变化（vs 上一个同长窗口）",
+  "@anPromptTrendHeader": {},
+  "anPromptMuscleDistHeader": "### 肌肉容量分布",
+  "@anPromptMuscleDistHeader": {},
+  "anPromptSetsPerMuscleHeader": "### 每肌群组数",
+  "@anPromptSetsPerMuscleHeader": {},
+  "anPrompt1rmHeader": "### 估算1RM（本周期最佳，TOP 10）",
+  "@anPrompt1rmHeader": {},
+  "anPrompt1rmProgressionHeader": "### 估算1RM进步趋势",
+  "@anPrompt1rmProgressionHeader": {},
+  "anPromptRecoveryHeader": "### 恢复状态（截至今天，全局数据）",
+  "@anPromptRecoveryHeader": {},
+  "anPromptProfileHeader": "## 用户画像",
+  "@anPromptProfileHeader": {},
+  "anPromptGoal": "- 训练目标: {goal}",
+  "@anPromptGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptExperience": "- 经验水平: {experience}",
+  "@anPromptExperience": {
+    "placeholders": {
+      "experience": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptFrequency": "- 每周频率: {frequency} 天",
+  "@anPromptFrequency": {
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "anPromptEquipment": "- 可用设备: {equipment}",
+  "@anPromptEquipment": {
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptFocusAreas": "- 重点加强: {areas}",
+  "@anPromptFocusAreas": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptOutputHeader": "## 输出格式",
+  "@anPromptOutputHeader": {},
+  "anPromptOutputIntro": "请按以下两部分输出你的回复：",
+  "@anPromptOutputIntro": {},
+  "anPromptOutputPart1": "**第一部分：计划设计说明**",
+  "@anPromptOutputPart1": {},
+  "anPromptOutputPart1Detail": "根据我的训练数据报告，详细说明你为什么这样设计下个周期的训练计划，包括：",
+  "@anPromptOutputPart1Detail": {},
+  "anPromptOutputSplit": "- 分化方式的选择理由（结合我每周 {days} 天的训练频率）",
+  "@anPromptOutputSplit": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anPromptOutputComparison": "- 与本周期数据的对比分析（哪些肌群训练不足需要加强，哪些已经过度需要恢复）",
+  "@anPromptOutputComparison": {},
+  "anPromptOutputSelection": "- 每个训练日的动作选择逻辑和容量分配依据",
+  "@anPromptOutputSelection": {},
+  "anPromptOutputOverload": "- 渐进超负荷的具体建议（重量、组数、频率的调整方向）",
+  "@anPromptOutputOverload": {},
+  "anPromptOutputPart2": "**第二部分：训练计划 JSON**",
+  "@anPromptOutputPart2": {},
+  "anPromptOutputJson": "在分析之后，用 ```json 代码块提供结构化训练计划：",
+  "@anPromptOutputJson": {},
+  "anPromptNamingHeader": "## 动作命名规范",
+  "@anPromptNamingHeader": {},
+  "anPromptNamingIntro": "使用标准英文动作名：",
+  "@anPromptNamingIntro": {},
+  "anPromptNamingClosing": "如果不确定确切名称，使用标准术语即可。",
+  "@anPromptNamingClosing": {},
+  "anPromptClosing": "请先解释你的设计思路和分析，然后生成训练计划。",
+  "@anPromptClosing": {},
+  "anPromptVolumeTrendWithChange": "  - 总训练量: {volume} ({sign}{change}% {arrow})",
+  "@anPromptVolumeTrendWithChange": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "change": {
+        "type": "int"
+      },
+      "arrow": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptVolumeTrendNew": "  - 总训练量: {volume} (新周期)",
+  "@anPromptVolumeTrendNew": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptFreqTrend": "  - 训练频率: {days} 天 ({diff}{arrow})",
+  "@anPromptFreqTrend": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "diff": {
+        "type": "int"
+      },
+      "arrow": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptMuscleTrend": "  - {muscle}: {sign}{change}% {arrow}",
+  "@anPromptMuscleTrend": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "change": {
+        "type": "int"
+      },
+      "arrow": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptMuscleDistLine": "  {index}. {muscle}: {volume} kg ({pct}%)",
+  "@anPromptMuscleDistLine": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "muscle": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptSetsLine": "  - {muscle}: {sets} 组 {status}",
+  "@anPromptSetsLine": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "anPrompt1rmLine": "  - {name}: ~{e1rm} kg (基于 {weight}kg×{reps})",
+  "@anPrompt1rmLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "e1rm": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "anPrompt1rmProgressLine": "  - {name}: {from} → {to} kg ({sign}{change}% {arrow}{weeks})",
+  "@anPrompt1rmProgressLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "sign": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      },
+      "arrow": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "anPrompt1rmWeeksSuffix": " / {weeks}周",
+  "@anPrompt1rmWeeksSuffix": {
+    "placeholders": {
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptRecoveryLine": "  - {muscle}: 已休息{days}天 {status}",
+  "@anPromptRecoveryLine": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAiAnalysis": "AI 分析",
+  "@statsAiAnalysis": {},
+  "statsWeekView": "周视图",
+  "@statsWeekView": {},
+  "statsMonthView": "月视图",
+  "@statsMonthView": {},
+  "statsOverview": "概览",
+  "@statsOverview": {},
+  "statsOverviewMonth": "概览 ({month}月)",
+  "@statsOverviewMonth": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDailyDurationTitle": "每日训练时长",
+  "@statsDailyDurationTitle": {},
+  "statsVolumeTrendTitle": "训练量趋势",
+  "@statsVolumeTrendTitle": {},
+  "statsProgressTracking": "进步追踪",
+  "@statsProgressTracking": {},
+  "statsBodyAnalysis": "身体分析",
+  "@statsBodyAnalysis": {},
+  "statsSessionCount": "训练次数",
+  "@statsSessionCount": {},
+  "statsSessionCountUnit": "次",
+  "@statsSessionCountUnit": {},
+  "statsWorkoutDays": "训练天数",
+  "@statsWorkoutDays": {},
+  "statsDaysUnit": "天",
+  "@statsDaysUnit": {},
+  "statsAvgPerWeek": "周均训练",
+  "@statsAvgPerWeek": {},
+  "statsTotalVolume": "总训练量",
+  "@statsTotalVolume": {},
+  "statsNoPrevComparison": "暂无上期数据对比",
+  "@statsNoPrevComparison": {},
+  "statsVolumeChangeVsPrev": "{sign}{percent}% vs 上期",
+  "@statsVolumeChangeVsPrev": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statsTotalSets": "总组数",
+  "@statsTotalSets": {},
+  "statsSetsUnit": "组",
+  "@statsSetsUnit": {},
+  "statsTotalDuration": "总时长",
+  "@statsTotalDuration": {},
+  "statsAvgSetsPerSession": "平均组数/次",
+  "@statsAvgSetsPerSession": {},
+  "statsAvgDurationPerSession": "平均时长/次",
+  "@statsAvgDurationPerSession": {},
+  "statsPrevWeek": "上一周",
+  "@statsPrevWeek": {},
+  "statsNextWeek": "下一周",
+  "@statsNextWeek": {},
+  "statsPrevYear": "上一年",
+  "@statsPrevYear": {},
+  "statsNextYear": "下一年",
+  "@statsNextYear": {},
+  "statsToday": "今天",
+  "@statsToday": {},
+  "statsYearLabel": "{year}年",
+  "@statsYearLabel": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsWeekRange": "{sm}月{sd}日 - {em}月{ed}日",
+  "@statsWeekRange": {
+    "placeholders": {
+      "sm": {
+        "type": "int"
+      },
+      "sd": {
+        "type": "int"
+      },
+      "em": {
+        "type": "int"
+      },
+      "ed": {
+        "type": "int"
+      }
+    }
+  },
+  "statsNoData": "暂无训练数据",
+  "@statsNoData": {},
+  "statsEmptyHint": "完成几次训练后这里会显示统计信息",
+  "@statsEmptyHint": {},
+  "statsDurationPerSetsLegend": "时长/组数",
+  "@statsDurationPerSetsLegend": {},
+  "statsNoExerciseData": "暂无动作数据",
+  "@statsNoExerciseData": {},
+  "statsTotalCapacity": "总容量",
+  "@statsTotalCapacity": {},
+  "statsOtherPercent": "其他 {value}%",
+  "@statsOtherPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNoRecoveryData": "暂无恢复数据",
+  "@statsNoRecoveryData": {},
+  "statsRecoveryStatus": "恢复状态",
+  "@statsRecoveryStatus": {},
+  "statsDensity": "训练密度",
+  "@statsDensity": {},
+  "statsDensityRange7d": "近7天",
+  "@statsDensityRange7d": {},
+  "statsDensityRange30d": "近30天",
+  "@statsDensityRange30d": {},
+  "statsDensityRangeAll": "全部",
+  "@statsDensityRangeAll": {},
+  "tooltipDensity": "口径内平均每次训练的组/分钟",
+  "@tooltipDensity": {},
+  "statsSetsPerMinute": "{value} 组/分钟",
+  "@statsSetsPerMinute": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statsSetsOverMinutes": "{sets}组 / {minutes}分钟",
+  "@statsSetsOverMinutes": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNo1rmData": "暂无1RM数据",
+  "@statsNo1rmData": {},
+  "statsEstimated1rmTrend": "估算1RM趋势",
+  "@statsEstimated1rmTrend": {},
+  "statsNoMuscleSetsData": "暂无肌群组数数据",
+  "@statsNoMuscleSetsData": {},
+  "statsSetsPerMuscleTitle": "每肌群组数",
+  "@statsSetsPerMuscleTitle": {},
+  "statsMevReference": "参考线: MEV 10组/周 (Schoenfeld 2017)",
+  "@statsMevReference": {},
+  "statsWeekdayMon": "一",
+  "@statsWeekdayMon": {},
+  "statsWeekdayTue": "二",
+  "@statsWeekdayTue": {},
+  "statsWeekdayWed": "三",
+  "@statsWeekdayWed": {},
+  "statsWeekdayThu": "四",
+  "@statsWeekdayThu": {},
+  "statsWeekdayFri": "五",
+  "@statsWeekdayFri": {},
+  "statsWeekdaySat": "六",
+  "@statsWeekdaySat": {},
+  "statsWeekdaySun": "日",
+  "@statsWeekdaySun": {},
+  "statsMonthLabel": "{n}月",
+  "@statsMonthLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statsSetsCount": "{count} 组",
+  "@statsSetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsExerciseCount": "{count}次",
+  "@statsExerciseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsRecoveryDays": "{muscle} {days}天",
+  "@statsRecoveryDays": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "statsRecordsCount": "{count}次记录",
+  "@statsRecordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyExportAction": "导出档案",
+  "@historyExportAction": {},
+  "exportHistorySheetTitle": "导出训练历史",
+  "@exportHistorySheetTitle": {},
+  "exportHistorySheetDescription": "选择时间范围，导出训练记录档案供 AI agent 分析。",
+  "@exportHistorySheetDescription": {},
+  "exportHistoryRange4w": "近 4 周",
+  "@exportHistoryRange4w": {},
+  "exportHistoryRange3m": "近 3 月",
+  "@exportHistoryRange3m": {},
+  "exportHistoryRange6m": "近 6 月",
+  "@exportHistoryRange6m": {},
+  "exportHistoryRange12m": "近 12 月",
+  "@exportHistoryRange12m": {},
+  "exportHistoryRangeAll": "全部",
+  "@exportHistoryRangeAll": {},
+  "exportHistoryRangeCustom": "自定义",
+  "@exportHistoryRangeCustom": {},
+  "exportHistoryRangeFromTo": "{from} 至 {to}",
+  "@exportHistoryRangeFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "exportHistoryButtonLabel": "导出 {count} 条训练记录",
+  "@exportHistoryButtonLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportHistoryNoRecords": "该范围内无训练记录",
+  "@exportHistoryNoRecords": {},
+  "exportHistorySuccess": "已导出到 Downloads 并弹出分享面板",
+  "@exportHistorySuccess": {},
+  "exportHistoryFailed": "导出失败：{error}",
+  "@exportHistoryFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportHistoryCustomRangeTitle": "选择日期范围",
+  "@exportHistoryCustomRangeTitle": {},
+  "exportHistoryLoading": "正在生成训练档案…",
+  "@exportHistoryLoading": {},
+  "exportMarkdownH1": "训练档案 / Training History Archive",
+  "@exportMarkdownH1": {},
+  "exportMarkdownProfile": "用户档案 / Profile",
+  "@exportMarkdownProfile": {},
+  "exportMarkdownRecords": "训练记录 / Training Sessions",
+  "@exportMarkdownRecords": {},
+  "exportMarkdownSessionDuration": "时长",
+  "@exportMarkdownSessionDuration": {},
+  "exportMarkdownSessionSets": "总组数",
+  "@exportMarkdownSessionSets": {},
+  "exportMarkdownSessionPlan": "计划",
+  "@exportMarkdownSessionPlan": {},
+  "exportMarkdownSessionMuscles": "训练部位",
+  "@exportMarkdownSessionMuscles": {},
+  "exportMarkdownSet": "第 {n} 组",
+  "@exportMarkdownSet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "exportMarkdownVolumeNote": "训练量",
+  "@exportMarkdownVolumeNote": {},
+  "exportMarkdownLegacyNote": "简化记录（无动作级数据）",
+  "@exportMarkdownLegacyNote": {},
+  "exportMarkdownStructured": "结构化数据 / Structured Data (for AI ingestion)",
+  "@exportMarkdownStructured": {},
+  "exportMarkdownGeneratedAt": "生成时间",
+  "@exportMarkdownGeneratedAt": {},
+  "exportMarkdownRange": "时间范围",
+  "@exportMarkdownRange": {},
+  "exportMarkdownSessions": "训练次数",
+  "@exportMarkdownSessions": {},
+  "exportMarkdownGoal": "目标",
+  "@exportMarkdownGoal": {},
+  "exportMarkdownExperience": "经验等级",
+  "@exportMarkdownExperience": {},
+  "exportMarkdownFrequency": "每周频率",
+  "@exportMarkdownFrequency": {},
+  "exportMarkdownEquipment": "器械",
+  "@exportMarkdownEquipment": {},
+  "exportMarkdownFocusAreas": "重点肌群",
+  "@exportMarkdownFocusAreas": {},
+  "notifIdleReminderTitle": "训练还在进行中",
+  "@notifIdleReminderTitle": {},
+  "notifIdleReminderBody": "已经运动超过{minutes}分钟没有休息了。如果训练已结束，请回到应用停止计时。",
+  "@notifIdleReminderBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingDurationCorrectionTitle": "训练时长可能过长",
+  "@trainingDurationCorrectionTitle": {},
+  "trainingDurationCorrectionMessage": "本次训练计时 {duration}（共 {sets} 组）。如果计时包含了忘记停止的时间，请修正为实际时长（分钟）：",
+  "@trainingDurationCorrectionMessage": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingDurationCorrectionKeep": "保持原时长",
+  "@trainingDurationCorrectionKeep": {},
+  "trainingDurationCorrectionApply": "修正并保存",
+  "@trainingDurationCorrectionApply": {},
+  "settingsIdleReminder": "空闲提醒",
+  "@settingsIdleReminder": {},
+  "settingsIdleReminderDesc": "运动中长时间无操作时发送通知提醒",
+  "@settingsIdleReminderDesc": {},
+  "settingsIdleReminderAfter": "提醒阈值",
+  "@settingsIdleReminderAfter": {},
+  "settingsMinutes": "{minutes} 分钟",
+  "@settingsMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "statsTodayTitle": "今日状态",
+  "@statsTodayTitle": {},
+  "statsLoadRatioLabel": "负荷比值",
+  "@statsLoadRatioLabel": {},
+  "statsLoadRatioHint": "近7天容量 ÷ 28天基线",
+  "@statsLoadRatioHint": {},
+  "statsLoadRatioLow": "偏低 · 掉量或假期回归",
+  "@statsLoadRatioLow": {},
+  "statsLoadRatioNormal": "正常区间",
+  "@statsLoadRatioNormal": {},
+  "statsLoadRatioHigh": "偏高 · 连续冲量",
+  "@statsLoadRatioHigh": {},
+  "statsLoadRatioNoData": "基线不足，需要急性期之外的记录",
+  "@statsLoadRatioNoData": {},
+  "statsLoadRatioDisclaimer": "护栏参考，非伤病预测",
+  "@statsLoadRatioDisclaimer": {},
+  "statsChipToday": "今天",
+  "@statsChipToday": {},
+  "statsChipDaysAgo": "{days}天前",
+  "@statsChipDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "statsChipNever": "无数据",
+  "@statsChipNever": {},
+  "statsMuscleChip": "{muscle} · {when}",
+  "@statsMuscleChip": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "statsDoseTitle": "剂量 · 滚动7天",
+  "@statsDoseTitle": {},
+  "statsDoseVolumeLabel": "近7天容量",
+  "@statsDoseVolumeLabel": {},
+  "statsDoseMevLine": "MEV {mev}",
+  "@statsDoseMevLine": {
+    "placeholders": {
+      "mev": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDoseMrvLine": "MRV {mrv}",
+  "@statsDoseMrvLine": {
+    "placeholders": {
+      "mrv": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDoseBelow": "不足",
+  "@statsDoseBelow": {},
+  "statsDoseIn": "带内",
+  "@statsDoseIn": {},
+  "statsDoseAbove": "过量",
+  "@statsDoseAbove": {},
+  "statsDoseDisclaimer": "MEV/MRV 为实践参考线，非医学标准",
+  "@statsDoseDisclaimer": {},
+  "statsProgressAll": "全部",
+  "@statsProgressAll": {},
+  "statsProgress90d": "近90天",
+  "@statsProgress90d": {},
+  "statsProgressTrendTitle": "近6周滚动容量",
+  "@statsProgressTrendTitle": {},
+  "statsTrendRising": "递进中，注意安排减载",
+  "@statsTrendRising": {},
+  "statsTrendFalling": "回落中",
+  "@statsTrendFalling": {},
+  "statsTrendFlat": "平稳",
+  "@statsTrendFlat": {},
+  "statsLatestPr": "最近PR",
+  "@statsLatestPr": {},
+  "statsPrLine": "{name}：{weight}kg × {reps}",
+  "@statsPrLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "statsProgressEmpty": "暂无带组数据的动作（需要每组重量×次数）",
+  "@statsProgressEmpty": {},
+  "statsHabitTitle": "习惯",
+  "@statsHabitTitle": {},
+  "statsHabitStreak": "连续 {weeks} 周达标",
+  "@statsHabitStreak": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "statsHabitNoStreak": "还没有完整达标周",
+  "@statsHabitNoStreak": {},
+  "statsHabitThisWeek": "本周 {count}/{target} 次",
+  "@statsHabitThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "statsHabitHeatmapTitle": "全年训练",
+  "@statsHabitHeatmapTitle": {},
+  "anRangeDays": "最近 {days} 天",
+  "@anRangeDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anTrendRolling": "趋势变化（近 {days} 天）",
+  "@anTrendRolling": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anSetsPerMuscleRolling": "每肌群组数（近 {days} 天）",
+  "@anSetsPerMuscleRolling": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "anMevRangeLabel": "MEV 参考：本周期折合 {mev} 组",
+  "@anMevRangeLabel": {
+    "placeholders": {
+      "mev": {
+        "type": "int"
+      }
+    }
+  },
+  "anPromptRollingNote": "本周期数据较充分，重点关注渐进超负荷趋势和肌群容量分配是否均衡。",
+  "@anPromptRollingNote": {},
+  "anPromptRollingNoteSparse": "本周期数据量较少，重点关注恢复状态和肌群轮换安排。",
+  "@anPromptRollingNoteSparse": {},
+  "anPromptLoadRatio": "- 急慢性负荷比(近7天÷28天基线): {ratio}（护栏参考，非伤病预测）",
+  "@anPromptLoadRatio": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "anPromptLoadRatioNoData": "- 急慢性负荷比: 基线不足（急性期之外无记录）",
+  "@anPromptLoadRatioNoData": {},
+  "anOutputModeLabel": "输出内容",
+  "@anOutputModeLabel": {},
+  "anOutputModeReview": "纯复盘",
+  "@anOutputModeReview": {},
+  "anOutputModeReviewPlan": "复盘 + 下周计划",
+  "@anOutputModeReviewPlan": {},
+  "anPromptOutputReviewPart1": "**第一部分：数据解读与下阶段建议**",
+  "@anPromptOutputReviewPart1": {},
+  "anPromptOutputReviewDetail": "请包含：\n- 数据解读（容量 / 频率 / 肌群均衡 / 恢复状态）\n- 问题清单（失衡、恢复不足、平台期信号）\n- 下阶段 2-3 条可执行调整（含减载时机建议）",
+  "@anPromptOutputReviewDetail": {},
+  "anPromptClosingReview": "请先解读数据，再给出下阶段调整建议。",
+  "@anPromptClosingReview": {},
+  "anPromptJsonHardRules": "JSON 硬性约束：`days` 数组最多 7 项；`dayOfWeek` 只能是 1-7 的整数；禁止输出多周/多月结构。",
+  "@anPromptJsonHardRules": {},
+  "anRangeCustom": "自定义",
+  "@anRangeCustom": {},
+  "statsAiReviewSubtitle": "选择滚动复盘范围（锚定今天），生成提示词交给 AI",
+  "@statsAiReviewSubtitle": {},
+  "aiImportWarnOutOfRange": "AI 返回 {count} 个越界日期（如 dayOfWeek > 7），已丢弃——AI 可能输出了多周结构，请核对",
+  "@aiImportWarnOutOfRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiImportWarnDuplicate": "存在重复的训练日（{days}）——同一天会导入多个计划",
+  "@aiImportWarnDuplicate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "historySearchTooltip": "搜索动作",
+  "@historySearchTooltip": {},
+  "historySearchHint": "搜索动作名（卧推 / bench）",
+  "@historySearchHint": {},
+  "historySearchNoResults": "没有找到练过该动作的训练",
+  "@historySearchNoResults": {},
+  "historySearchBestSet": "最佳 {weight}kg × {reps}",
+  "@historySearchBestSet": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "historySearch1rm": "1RM {value}",
+  "@historySearch1rm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "historySearchNoSetData": "无每组数据",
+  "@historySearchNoSetData": {},
+  "historyYearAll": "全部",
+  "@historyYearAll": {},
+  "historyMonthHeader": "{year}年{month}月",
+  "@historyMonthHeader": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "historyMonthCount": "{count} 次训练",
+  "@historyMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsHeatmapWdMon": "一",
+  "@statsHeatmapWdMon": {},
+  "statsHeatmapWdWed": "三",
+  "@statsHeatmapWdWed": {},
+  "statsHeatmapWdFri": "五",
+  "@statsHeatmapWdFri": {},
+  "historyDeleteConfirmTitle": "删除这条记录？",
+  "@historyDeleteConfirmTitle": {},
+  "historyDeletedSnack": "已删除",
+  "@historyDeletedSnack": {},
+  "historyUndo": "撤销",
+  "@historyUndo": {},
+  "exportHistoryFailedGeneric": "导出失败，请重试",
+  "@exportHistoryFailedGeneric": {},
+  "trainingDiscardTitle": "放弃这次训练？",
+  "@trainingDiscardTitle": {},
+  "trainingDiscardBody": "未保存的组数与时长将全部丢失。",
+  "@trainingDiscardBody": {},
+  "semanticPause": "暂停",
+  "@semanticPause": {},
+  "semanticEndWorkout": "结束训练",
+  "@semanticEndWorkout": {},
+  "semanticDeleteWorkout": "删除本次训练",
+  "@semanticDeleteWorkout": {},
+  "semanticRestSecondsLeft": "剩余{seconds}秒",
+  "@semanticRestSecondsLeft": {},
+  "tooltipAcwr": "近7天与28天平均训练量之比。0.8–1.3 表示负荷平稳，明显偏高提示应减量。",
+  "@tooltipAcwr": {},
+  "tooltipMayhew": "估算单次极限重量（Mayhew 公式）",
+  "@tooltipMayhew": {},
+  "heatmapLegendLess": "少",
+  "@heatmapLegendLess": {},
+  "heatmapLegendMore": "多",
+  "@heatmapLegendMore": {},
+  "statsHabitFuture": "还没到",
+  "@statsHabitFuture": {},
+  "histDateToday": "今天",
+  "@histDateToday": {},
+  "histDateYesterday": "昨天",
+  "@histDateYesterday": {},
+  "histDateShort": "{m}月{d}日",
+  "@histDateShort": {
+    "placeholders": {
+      "m": { "type": "int" },
+      "d": { "type": "int" }
+    }
+  },
+  "histDateFull": "{y}年{m}月{d}日 {weekday}",
+  "@histDateFull": {
+    "placeholders": {
+      "y": { "type": "int" },
+      "m": { "type": "int" },
+      "d": { "type": "int" },
+      "weekday": { "type": "String" }
+    }
+  },
+  "histWeekdayMon": "周一",
+  "@histWeekdayMon": {},
+  "histWeekdayTue": "周二",
+  "@histWeekdayTue": {},
+  "histWeekdayWed": "周三",
+  "@histWeekdayWed": {},
+  "histWeekdayThu": "周四",
+  "@histWeekdayThu": {},
+  "histWeekdayFri": "周五",
+  "@histWeekdayFri": {},
+  "histWeekdaySat": "周六",
+  "@histWeekdaySat": {},
+  "histWeekdaySun": "周日",
+  "@histWeekdaySun": {},
+  "profileTitle": "个人资料",
+  "@profileTitle": {},
+  "profileFirstRunHeading": "先认识一下你",
+  "@profileFirstRunHeading": {},
+  "profileEditHeading": "完善个人资料",
+  "@profileEditHeading": {},
+  "profileSubheading": "这些资料用于计算消耗和个性化训练建议，可随时在设置里修改。",
+  "@profileSubheading": {},
+  "profileAgeLabel": "年龄",
+  "@profileAgeLabel": {},
+  "profileAgeHint": "例如 28",
+  "@profileAgeHint": {},
+  "profileAgeUnit": "岁",
+  "@profileAgeUnit": {},
+  "profileHeightLabel": "身高",
+  "@profileHeightLabel": {},
+  "profileHeightHint": "例如 175",
+  "@profileHeightHint": {},
+  "profileHeightUnit": "cm",
+  "@profileHeightUnit": {},
+  "profileWeightLabel": "体重",
+  "@profileWeightLabel": {},
+  "profileWeightHint": "例如 70.5",
+  "@profileWeightHint": {},
+  "profileWeightUnit": "kg",
+  "@profileWeightUnit": {},
+  "profileInjuryQuestion": "有没有受伤或不适？",
+  "@profileInjuryQuestion": {},
+  "profileNoInjury": "没有",
+  "@profileNoInjury": {},
+  "profileHasInjury": "有",
+  "@profileHasInjury": {},
+  "profileInjuryNotesHint": "简单说说哪里不舒服（选填）",
+  "@profileInjuryNotesHint": {},
+  "profileSave": "保存",
+  "@profileSave": {},
+  "profileSkip": "跳过",
+  "@profileSkip": {},
+  "profileSkipForNow": "暂时跳过，以后在设置里补填",
+  "@profileSkipForNow": {},
+  "profileInvalidAge": "年龄请填 10–120 之间的整数（也可以留空）",
+  "@profileInvalidAge": {},
+  "profileInvalidHeight": "身高请填 100–250 cm 之间（也可以留空）",
+  "@profileInvalidHeight": {},
+  "profileInvalidWeight": "体重请填 20–300 kg 之间（也可以留空）",
+  "@profileInvalidWeight": {},
+  "settingsProfileSection": "个人资料",
+  "@settingsProfileSection": {},
+  "settingsProfileTitle": "个人资料",
+  "@settingsProfileTitle": {},
+  "settingsProfileSubtitle": "年龄、身高、体重、伤病情况",
+  "@settingsProfileSubtitle": {},
+  "reminderTitle": "健身提醒",
+  "@reminderTitle": {},
+  "reminderAdd": "添加提醒",
+  "@reminderAdd": {},
+  "reminderEmptyTitle": "还没有健身提醒",
+  "@reminderEmptyTitle": {},
+  "reminderEmptyBody": "设个时间，到点用本地通知提醒你训练。",
+  "@reminderEmptyBody": {},
+  "reminderDaily": "每天",
+  "@reminderDaily": {},
+  "reminderOnce": "仅一次",
+  "@reminderOnce": {},
+  "reminderOnceOn": "指定日期：{date}",
+  "@reminderOnceOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDeleteTooltip": "删除提醒",
+  "@reminderDeleteTooltip": {},
+  "reminderNewTitle": "新建提醒",
+  "@reminderNewTitle": {},
+  "reminderEditTitle": "编辑提醒",
+  "@reminderEditTitle": {},
+  "reminderTimeLabel": "提醒时间",
+  "@reminderTimeLabel": {},
+  "reminderRepeatLabel": "重复",
+  "@reminderRepeatLabel": {},
+  "reminderDateLabel": "日期",
+  "@reminderDateLabel": {},
+  "reminderSave": "保存",
+  "@reminderSave": {},
+  "reminderCancel": "取消",
+  "@reminderCancel": {},
+  "reminderSaved": "已设置提醒：{summary}",
+  "@reminderSaved": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDeleted": "已删除提醒",
+  "@reminderDeleted": {},
+  "reminderTimePast": "这个时间已经过了，请选择将来的时间",
+  "@reminderTimePast": {},
+  "reminderSaveFailed": "保存提醒失败，请重试",
+  "@reminderSaveFailed": {},
+  "settingsReminderTitle": "健身提醒",
+  "@settingsReminderTitle": {},
+  "settingsReminderSubtitle": "设时间，到点本地通知你训练",
+  "@settingsReminderSubtitle": {},
+  "notifWorkoutReminderTitle": "该训练啦",
+  "@notifWorkoutReminderTitle": {},
+  "notifWorkoutReminderBody": "到点啦，打开 Veloce 开始今天的训练吧。",
+  "@notifWorkoutReminderBody": {},
+  "dietTitle": "饮食计划",
+  "@dietTitle": {},
+  "dietAddFood": "手动添加",
+  "@dietAddFood": {},
+  "dietAiImport": "AI 导入",
+  "@dietAiImport": {},
+  "dietEmptyBody": "手动添加食物，或者用 AI 导入一份饮食计划。",
+  "@dietEmptyBody": {},
+  "dietTotalCalories": "总热量",
+  "@dietTotalCalories": {},
+  "dietCaloriesUnit": "{value} 千卡",
+  "@dietCaloriesUnit": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dietProtein": "蛋白质",
+  "@dietProtein": {},
+  "dietCarbs": "碳水",
+  "@dietCarbs": {},
+  "dietFat": "脂肪",
+  "@dietFat": {},
+  "dietMealBreakfast": "早餐",
+  "@dietMealBreakfast": {},
+  "dietMealLunch": "午餐",
+  "@dietMealLunch": {},
+  "dietMealDinner": "晚餐",
+  "@dietMealDinner": {},
+  "dietMealSnack": "加餐",
+  "@dietMealSnack": {},
+  "dietDeleteFood": "删除食物",
+  "@dietDeleteFood": {},
+  "dietAddFoodTitle": "添加食物",
+  "@dietAddFoodTitle": {},
+  "dietEditFoodTitle": "编辑食物",
+  "@dietEditFoodTitle": {},
+  "dietMealLabel": "哪一餐",
+  "@dietMealLabel": {},
+  "dietFoodName": "食物名称",
+  "@dietFoodName": {},
+  "dietFoodNameHint": "例如：燕麦粥",
+  "@dietFoodNameHint": {},
+  "dietCaloriesLabel": "热量（千卡）",
+  "@dietCaloriesLabel": {},
+  "dietCaloriesInvalid": "请填写食物名称和大于 0 的热量",
+  "@dietCaloriesInvalid": {},
+  "dietProteinLabel": "蛋白质（克，选填）",
+  "@dietProteinLabel": {},
+  "dietCarbsLabel": "碳水（克，选填）",
+  "@dietCarbsLabel": {},
+  "dietFatLabel": "脂肪（克，选填）",
+  "@dietFatLabel": {},
+  "dietSave": "保存",
+  "@dietSave": {},
+  "dietCancel": "取消",
+  "@dietCancel": {},
+  "dietNoFoodsInMeal": "还没有添加食物",
+  "@dietNoFoodsInMeal": {},
+  "dietAiTitle": "AI 导入饮食计划",
+  "@dietAiTitle": {},
+  "dietAiPromptHeading": "第 1 步：复制提示词给 AI",
+  "@dietAiPromptHeading": {},
+  "dietAiCopyPrompt": "复制提示词",
+  "@dietAiCopyPrompt": {},
+  "dietAiPromptCopied": "提示词已复制",
+  "@dietAiPromptCopied": {},
+  "dietAiPasteHeading": "第 2 步：粘贴 AI 回复",
+  "@dietAiPasteHeading": {},
+  "dietAiPasteHint": "粘贴 JSON 或文字，例如：早餐：燕麦粥 300千卡 蛋白质12g",
+  "@dietAiPasteHint": {},
+  "dietAiParse": "解析预览",
+  "@dietAiParse": {},
+  "dietAiParseError": "没能识别出饮食内容，请确认回复里写有每样食物的热量（千卡）",
+  "@dietAiParseError": {},
+  "dietAiEmptyInput": "请先粘贴 AI 回复内容",
+  "@dietAiEmptyInput": {},
+  "dietAiPreviewHeading": "将导入 {count} 条食物",
+  "@dietAiPreviewHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dietAiImportConfirm": "确认导入",
+  "@dietAiImportConfirm": {},
+  "dietAiImportSuccess": "已导入 {count} 条食物",
+  "@dietAiImportSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dietImportFailed": "导入失败，请重试",
+  "@dietImportFailed": {},
+  "prefFocusAreaCardio": "有氧",
+  "@prefFocusAreaCardio": {},
+  "prefFocusAreaOther": "其他",
+  "@prefFocusAreaOther": {},
+  "movementPatternPush": "推",
+  "@movementPatternPush": {},
+  "movementPatternPull": "拉",
+  "@movementPatternPull": {},
+  "movementPatternSquat": "蹲",
+  "@movementPatternSquat": {},
+  "movementPatternHinge": "髋铰链",
+  "@movementPatternHinge": {},
+  "movementPatternCore": "核心",
+  "@movementPatternCore": {},
+  "exerciseTagStrength": "力量",
+  "@exerciseTagStrength": {},
+  "exerciseTagStretch": "拉伸",
+  "@exerciseTagStretch": {},
+  "exerciseTagPlyometrics": "跳跃",
+  "@exerciseTagPlyometrics": {},
+  "exerciseTagWeightlifting": "举重",
+  "@exerciseTagWeightlifting": {},
+  "exerciseTagStrongman": "大力士",
+  "@exerciseTagStrongman": {},
+  "exerciseTagCardio": "有氧",
+  "@exerciseTagCardio": {},
+  "exFilterDifficulty": "难度",
+  "@exFilterDifficulty": {},
+  "exFilterPattern": "动作模式",
+  "@exFilterPattern": {},
+  "exFilterEquipment": "器械",
+  "@exFilterEquipment": {},
+  "equipmentBodyweightFilter": "徒手",
+  "@equipmentBodyweightFilter": {},
+  "exBeginnerRecommendations": "新手推荐",
+  "@exBeginnerRecommendations": {},
+  "exAllExercises": "全部动作",
+  "@exAllExercises": {},
+  "runningTitle": "跑步",
+  "@runningTitle": {},
+  "runningEntryTitle": "跑步模式",
+  "@runningEntryTitle": {},
+  "runningEntrySubtitle": "GPS 记录轨迹、距离和配速",
+  "@runningEntrySubtitle": {},
+  "runningStart": "开始跑步",
+  "@runningStart": {},
+  "runningPause": "暂停",
+  "@runningPause": {},
+  "runningResume": "继续",
+  "@runningResume": {},
+  "runningFinish": "结束并保存",
+  "@runningFinish": {},
+  "runningDone": "完成",
+  "@runningDone": {},
+  "runningDiscard": "放弃",
+  "@runningDiscard": {},
+  "runningCancel": "取消",
+  "@runningCancel": {},
+  "runningDiscardConfirmTitle": "放弃本次跑步？",
+  "@runningDiscardConfirmTitle": {},
+  "runningDiscardConfirmBody": "本次计时和轨迹不会保存。",
+  "@runningDiscardConfirmBody": {},
+  "runningFinishConfirmTitle": "结束并保存跑步？",
+  "@runningFinishConfirmTitle": {},
+  "runningFinishConfirmBody": "确认后将保存本次计时、距离和 GPS 轨迹。",
+  "@runningFinishConfirmBody": {},
+  "runningDistance": "距离",
+  "@runningDistance": {},
+  "runningDuration": "时长",
+  "@runningDuration": {},
+  "runningPace": "平均配速",
+  "@runningPace": {},
+  "runningPaceUnit": "{pace} /公里",
+  "@runningPaceUnit": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "runningGpsWaiting": "正在等待 GPS 信号…",
+  "@runningGpsWaiting": {},
+  "runningMapAttribution": "地图数据 © OpenStreetMap 贡献者",
+  "@runningMapAttribution": {},
+  "runningSetupTitle": "开跑前设置",
+  "@runningSetupTitle": {},
+  "runningSetupHint": "建议允许定位「始终允许」，并把 Veloce 加入电池优化白名单，锁屏或切到后台也能持续记录轨迹。",
+  "@runningSetupHint": {},
+  "runningRequestPermission": "开启定位权限",
+  "@runningRequestPermission": {},
+  "runningRequestBackgroundPermission": "允许始终定位",
+  "@runningRequestBackgroundPermission": {},
+  "runningBatteryWhitelist": "电池优化白名单",
+  "@runningBatteryWhitelist": {},
+  "runningOpenSettings": "打开系统设置",
+  "@runningOpenSettings": {},
+  "runningOpenLocationSettings": "打开定位开关",
+  "@runningOpenLocationSettings": {},
+  "runningPermissionWhileInUse": "定位权限：使用期间允许（切后台可能停止记录）",
+  "@runningPermissionWhileInUse": {},
+  "runningPermissionAlways": "定位权限：始终允许",
+  "@runningPermissionAlways": {},
+  "runningPermissionDenied": "定位权限：未允许",
+  "@runningPermissionDenied": {},
+  "runningPermissionChecking": "定位权限检查中…",
+  "@runningPermissionChecking": {},
+  "runningStartErrorLocationDisabled": "请先打开手机定位（GPS）。",
+  "@runningStartErrorLocationDisabled": {},
+  "runningStartErrorPermissionDenied": "没有定位权限，无法记录轨迹。请点上方「开启定位权限」。",
+  "@runningStartErrorPermissionDenied": {},
+  "runningStartErrorPermissionDeniedForever": "定位权限被永久拒绝，请点「打开系统设置」手动允许定位。",
+  "@runningStartErrorPermissionDeniedForever": {},
+  "runningSaveError": "保存失败，记录还在；请再点一次「结束并保存」重试。",
+  "@runningSaveError": {},
+  "runningSaved": "已保存",
+  "@runningSaved": {},
+  "runningSavedSummary": "本次跑步已计入历史",
+  "@runningSavedSummary": {},
+  "runningHistoryTitle": "最近跑步",
+  "@runningHistoryTitle": {},
+  "runningHistoryEmpty": "还没有跑步记录",
+  "@runningHistoryEmpty": {},
+  "runningNoMapPoints": "还没有 GPS 轨迹点",
+  "@runningNoMapPoints": {},
+  "runningNotificationTitle": "Veloce 正在记录跑步",
+  "@runningNotificationTitle": {},
+  "runningNotificationText": "正在记录 GPS 轨迹",
+  "@runningNotificationText": {},
+  "settingsPrivacyPermLocation": "• 定位与跑步轨迹（ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION / ACCESS_BACKGROUND_LOCATION / FOREGROUND_SERVICE_LOCATION / WAKE_LOCK）：仅在您主动开始跑步时使用，用于记录 GPS 轨迹、距离和配速；选择「始终允许」后可在锁屏或后台继续记录，轨迹只保存在本机，不用于广告或跟踪",
+  "@settingsPrivacyPermLocation": {},
+  "pfCardioDurationLabel": "目标时长",
+  "@pfCardioDurationLabel": {},
+  "pfCardioDistanceLabel": "目标距离",
+  "@pfCardioDistanceLabel": {},
+  "pfDecreaseCardioDuration": "减少一分钟",
+  "@pfDecreaseCardioDuration": {},
+  "pfIncreaseCardioDuration": "增加一分钟",
+  "@pfIncreaseCardioDuration": {},
+  "pfDecreaseCardioDistance": "减少 100 米",
+  "@pfDecreaseCardioDistance": {},
+  "pfIncreaseCardioDistance": "增加 100 米",
+  "@pfIncreaseCardioDistance": {},
+  "cardioMinutesShort": "分钟",
+  "@cardioMinutesShort": {},
+  "cardioKilometersShort": "公里",
+  "@cardioKilometersShort": {},
+  "cardioMetersShort": "米",
+  "@cardioMetersShort": {},
+  "cardioTargetDuration": "目标 {minutes} 分钟",
+  "@cardioTargetDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "cardioTargetDistanceKm": "目标 {km} 公里",
+  "@cardioTargetDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cardioDistanceKmValue": "{km} 公里",
+  "@cardioDistanceKmValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cardioDistanceMetersValue": "{meters} 米",
+  "@cardioDistanceMetersValue": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingCardioTarget": "有氧目标",
+  "@trainingCardioTarget": {},
+  "trainingCardioInProgress": "有氧 · 进行中",
+  "@trainingCardioInProgress": {},
+  "trainingCardioPaused": "有氧 · 已暂停",
+  "@trainingCardioPaused": {},
+  "trainingFinishCardio": "结束有氧",
+  "@trainingFinishCardio": {},
+  "trainingCardioDistanceTitle": "记录本次距离",
+  "@trainingCardioDistanceTitle": {},
+  "trainingCardioDurationLabel": "本次时长",
+  "@trainingCardioDurationLabel": {},
+  "trainingCardioDistanceFieldLabel": "完成距离",
+  "@trainingCardioDistanceFieldLabel": {},
+  "trainingCardioUnitLabel": "单位",
+  "@trainingCardioUnitLabel": {},
+  "trainingCardioDistanceInvalid": "请输入大于 0 的距离",
+  "@trainingCardioDistanceInvalid": {},
+  "trainingCardioDistanceSave": "保存",
+  "@trainingCardioDistanceSave": {},
+  "trainingSavedCardio": "有氧已保存 · {summary}",
+  "@trainingSavedCardio": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetProgressSummaryCardio": "{name} · {target}",
+  "@widgetProgressSummaryCardio": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "planDetailCardioDuration": "目标时长 {minutes} 分钟",
+  "@planDetailCardioDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planDetailCardioDistance": "目标距离 {distance}",
+  "@planDetailCardioDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "recDetailStatCardioTime": "有氧时长",
+  "@recDetailStatCardioTime": {},
+  "recDetailStatCardioDistance": "有氧距离",
+  "@recDetailStatCardioDistance": {},
+  "recDetailStatCardioPace": "平均配速",
+  "@recDetailStatCardioPace": {},
+  "statsCardioSection": "有氧统计",
+  "@statsCardioSection": {},
+  "statsCardioTotalDuration": "总有氧时长",
+  "@statsCardioTotalDuration": {},
+  "statsCardioTotalDistance": "总距离",
+  "@statsCardioTotalDistance": {},
+  "statsCardioAvgPace": "平均配速",
+  "@statsCardioAvgPace": {},
+  "runningGo": "GO",
+  "@runningGo": {},
+  "runningPrepTitle": "准备好，去跑一段",
+  "@runningPrepTitle": {},
+  "runningPrepSubtitle": "定位就绪后，Veloce 会记录你的路线、距离和配速。",
+  "@runningPrepSubtitle": {},
+  "cardioModeRunning": "跑步模式",
+  "@cardioModeRunning": {},
+  "cardioModeWalking": "快走模式",
+  "@cardioModeWalking": {},
+  "cardioModeSwimming": "游泳模式",
+  "@cardioModeSwimming": {},
+  "runningStartWalking": "开始快走",
+  "@runningStartWalking": {},
+  "runningStartSwimming": "开始游泳",
+  "@runningStartSwimming": {},
+  "walkingPrepTitle": "准备好，出去快走",
+  "@walkingPrepTitle": {},
+  "swimmingPrepTitle": "准备好，下水游一趟",
+  "@swimmingPrepTitle": {},
+  "swimmingPrepSubtitle": "点击开始计时，结束时录入本次游泳距离。",
+  "@swimmingPrepSubtitle": {},
+  "swimmingPrepHint": "室内泳池同样可以计时；结束时输入距离，帮你记下这一趟。",
+  "@swimmingPrepHint": {},
+  "swimmingActiveHint": "保持节奏，结束时录入本次距离。",
+  "@swimmingActiveHint": {},
+  "runningHistoryTitleWalking": "最近快走",
+  "@runningHistoryTitleWalking": {},
+  "runningHistoryTitleSwimming": "最近游泳",
+  "@runningHistoryTitleSwimming": {},
+  "runningHistoryEmptyWalking": "还没有快走记录",
+  "@runningHistoryEmptyWalking": {},
+  "runningHistoryEmptySwimming": "还没有游泳记录",
+  "@runningHistoryEmptySwimming": {},
+  "runningGpsSearching": "正在搜索 GPS…",
+  "@runningGpsSearching": {},
+  "runningGpsLocked": "GPS 已定位",
+  "@runningGpsLocked": {},
+  "runningGpsAccuracy": "当前精度 ±{accuracy} 米",
+  "@runningGpsAccuracy": {
+    "placeholders": { "accuracy": { "type": "int" } }
+  },
+  "runningGpsLocating": "定位中…",
+  "@runningGpsLocating": {},
+  "runningGpsUnavailable": "GPS 暂不可用，请检查定位开关/权限",
+  "@runningGpsUnavailable": {},
+  "runningGuidePrecise": "精确位置：定位权限里打开「精确位置」",
+  "@runningGuidePrecise": {},
+  "runningGuideBackground": "始终允许：锁屏或切到后台也能继续记录",
+  "@runningGuideBackground": {},
+  "runningGuideBattery": "电池优化白名单：点下方按钮，把 Veloce 加进白名单",
+  "@runningGuideBattery": {}
+}

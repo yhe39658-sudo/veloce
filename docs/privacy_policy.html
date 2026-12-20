@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veloce - 隐私政策</title>
+  <style>
+    :root { --accent: #FF6B00; --text: #F5F3EE; --secondary: #A7A39C; --bg: #080808; --card: #151515; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.8; padding: 24px; max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 26px; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: 18px; color: var(--accent); margin-top: 32px; margin-bottom: 12px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); }
+    p { margin-bottom: 12px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    .summary { background: var(--card); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; margin: 16px 0; }
+    .summary strong { color: var(--accent); }
+    .update-date { color: var(--secondary); font-size: 14px; margin-bottom: 24px; }
+    a { color: var(--accent); }
+    footer { text-align: center; color: var(--secondary); font-size: 13px; margin-top: 48px; padding-top: 16px; border-top: 1px solid #262626; }
+  </style>
+</head>
+<body>
+
+<!-- 本页各章节措辞与应用内隐私政策全文（lib/l10n/app_zh.arb 的 privacyPolicy* 与
+     settingsPrivacy* 键）逐段保持一致：应用商店审核会比对线上政策与应用内政策，
+     改任何一边都必须同步另一边（一致性由 test/i18n/privacy_policy_guard_test.dart 守护）。 -->
+
+<h1>Veloce 隐私政策</h1>
+<p class="update-date">生效日期：2026年12月20日 · 版本：v1.3</p>
+
+<div class="summary">
+  <strong>Veloce 不收集、不上传你的个人信息。你的健康资料、饮食记录、训练数据和 GPS 轨迹只保存在这台设备上。</strong>
+</div>
+
+<h2>1. 数据收集</h2>
+<p>Veloce 不收集、不上传你的个人信息，也无需注册账号。年龄、身高、体重、伤病备注等健康资料，以及饮食记录、训练记录、每日签到和跑步 GPS 轨迹，均由你在应用内填写或由设备生成，只保存在本机；我们不会把它们发送到任何服务器，也不用于广告或行为追踪。</p>
+
+<h2>2. 数据存储</h2>
+<p>你的训练记录、训练计划、日历安排、个人健康资料（年龄、身高、体重、伤病情况）、饮食记录、每日签到、跑步 GPS 轨迹以及应用设置都只保存在本机（SQLite 数据库与本地偏好存储），不上传到任何服务器，也不需要注册账号。清除应用数据或卸载应用将彻底删除这些本地数据。</p>
+
+<h2>3. 设备权限</h2>
+<p>应用仅在需要时申请以下设备权限：</p>
+<ul>
+  <li>通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时</li>
+  <li>振动（VIBRATE）：用于休息结束时的振动提醒</li>
+  <li>前台服务（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE）：用于锁屏或后台运行时保持精确计时</li>
+  <li>网络（INTERNET）：仅用于按需加载开源健身动作示例图（CC0）和 OpenStreetMap 开源地图瓦片，核心训练功能可离线使用</li>
+  <li>开机启动（RECEIVE_BOOT_COMPLETED）：用于设备重启后恢复计时通知渠道，不用于后台静默拉活</li>
+  <li>电池优化豁免（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）：由您在设置页主动开启，防止系统省电策略中断计时器</li>
+  <li>定位与跑步轨迹（ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION / ACCESS_BACKGROUND_LOCATION / FOREGROUND_SERVICE_LOCATION / WAKE_LOCK）：仅在您主动开始跑步时使用，用于记录 GPS 轨迹、距离和配速；选择「始终允许」后可在锁屏或后台继续记录，轨迹只保存在本机，不用于广告或跟踪</li>
+</ul>
+
+<h2>4. 第三方服务</h2>
+<p>本应用不集成任何第三方数据分析、广告、推送或统计追踪 SDK。显示地图时会向 OpenStreetMap 瓦片服务器请求当前地图图块（不会发送你的健康资料、饮食记录或 GPS 轨迹）；加载动作示例图会请求托管于 Gitee 的开源图片。其余开源组件均在本地运行。</p>
+
+<h2>5. 儿童隐私</h2>
+<p>Veloce 适合所有年龄段使用。我们不收集、不上传任何用户（包括儿童与未成年人）的个人信息；健康资料、饮食记录与训练数据同样只保存在本机。</p>
+
+<h2>6. 数据导出</h2>
+<p>你可以随时通过「设置 → 导出数据」导出本机的训练、饮食、跑步等数据（JSON 格式），也可在历史记录页导出 Markdown 格式训练记录，对数据拥有完全控制权。</p>
+
+<h2>7. 您的权利</h2>
+<p>您可随时在应用内查阅、编辑、导出或删除全部本地训练数据，卸载应用即可彻底清除（无账号系统，无需注销）。您也可随时在「设置 → 隐私政策」页面底部撤回同意，撤回不会删除已保存的本地数据。如通过联系邮箱提出咨询或投诉，我们将在 15 个工作日内核查回复。</p>
+
+<h2>8. 隐私政策的变更</h2>
+<p>如本政策发生变更，我们将在应用内和线上页面同步更新并标注更新日期；若涉及权限或数据处理规则的重大变更，将在启动时重新征得您的明确同意。</p>
+
+<h2>9. 开发者与联系方式</h2>
+<p>
+  开发者：Leo<br>
+  联系邮箱：<a href="mailto:yhe39658@gmail.com">yhe39658@gmail.com</a><br>
+  开源仓库：<a href="https://github.com/yhe39658-sudo/veloce" target="_blank" rel="noopener">https://github.com/yhe39658-sudo/veloce</a><br>
+  基于 Kaiji-Z/workout-timer 二次开发（MIT 许可），原仓库：<a href="https://github.com/Kaiji-Z/workout-timer" target="_blank" rel="noopener">https://github.com/Kaiji-Z/workout-timer</a>
+</p>
+
+<footer>
+  &copy; 2026 Leo · Veloce &nbsp;|&nbsp; 基于 Kaiji-Z/workout-timer（MIT License）
+</footer>
+
+</body>
+</html>
