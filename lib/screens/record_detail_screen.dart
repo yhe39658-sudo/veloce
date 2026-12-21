@@ -13,6 +13,8 @@ import '../theme/app_theme.dart';
 import '../utils/dimensions.dart';
 import '../utils/cardio_format.dart';
 import '../theme/build_context_text_styles.dart';
+import '../services/calorie_calculator_service.dart';
+import '../services/user_preferences_service.dart';
 
 /// 训练记录详情页面 - Flat Vitality 设计
 ///
@@ -29,12 +31,23 @@ class RecordDetailScreen extends StatefulWidget {
 class _RecordDetailScreenState extends State<RecordDetailScreen> {
   late List<RecordedExercise> _exercises;
   bool _hasChanges = false;
+  double _weightKg = 0;
   final Map<int, Map<int, TextEditingController>> _weightControllers = {};
+
+  Future<void> _loadCaloriesProfile() async {
+    try {
+      final prefs = await UserPreferencesService().loadPreferences();
+      if (mounted) setState(() => _weightKg = prefs.bodyWeight);
+    } catch (e) {
+      debugPrint('Failed to load body weight for calories: $e');
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     _exercises = List.from(widget.record.exercises);
+    _loadCaloriesProfile();
 
     // 初始化重量控制器
     for (int i = 0; i < _exercises.length; i++) {
@@ -663,7 +676,48 @@ class _RecordDetailScreenState extends State<RecordDetailScreen> {
                 ),
               ),
             ),
+            _buildExerciseCalorie(index, theme),
           ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildExerciseCalorie(int index, AppThemeData theme) {
+    final l10n = context.l10n;
+    if (_weightKg <= 0) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Text(
+          l10n.caloriesNeedWeight,
+          style: context.bodySmall.copyWith(color: theme.secondaryTextColor),
+        ),
+      );
+    }
+    final list = CalorieCalculatorService.estimateRecordExercises(
+      widget.record.copyWith(exercises: _exercises),
+      _weightKg,
+    );
+    final kcal = (list != null && index < list.length) ? list[index] : 0;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Row(
+        children: [
+          Icon(
+            Icons.local_fire_department_outlined,
+            size: 16,
+            color: theme.accentColor,
+          ),
+          const SizedBox(width: 5),
+          Expanded(
+            child: Text(
+              l10n.caloriesExerciseEstimate(kcal),
+              key: Key('record-exercise-calories-$index'),
+              style: context.bodySmall.copyWith(
+                color: theme.secondaryTextColor,
+              ),
+            ),
+          ),
         ],
       ),
     );

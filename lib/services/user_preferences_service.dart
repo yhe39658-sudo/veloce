@@ -11,6 +11,8 @@ class UserPreferences {
   final double bodyWeight;
   final int age; // 0 = 未填
   final double heightCm; // 0 = 未填
+  /// 'male' / 'female' / ''（未填）。热量 BMR 估算需要。
+  final String gender;
   final bool hasInjury;
   final String injuryNotes;
 
@@ -23,6 +25,7 @@ class UserPreferences {
     this.bodyWeight = 0.0,
     this.age = 0,
     this.heightCm = 0.0,
+    this.gender = '',
     this.hasInjury = false,
     this.injuryNotes = '',
   });
@@ -42,6 +45,7 @@ class UserPreferences {
     double? bodyWeight,
     int? age,
     double? heightCm,
+    String? gender,
     bool? hasInjury,
     String? injuryNotes,
   }) {
@@ -54,6 +58,7 @@ class UserPreferences {
       bodyWeight: bodyWeight ?? this.bodyWeight,
       age: age ?? this.age,
       heightCm: heightCm ?? this.heightCm,
+      gender: gender ?? this.gender,
       hasInjury: hasInjury ?? this.hasInjury,
       injuryNotes: injuryNotes ?? this.injuryNotes,
     );
@@ -61,7 +66,7 @@ class UserPreferences {
 
   @override
   String toString() {
-    return 'UserPreferences(goal: $goal, experience: $experience, equipment: $equipment, frequency: $frequency, focusAreas: $focusAreas, bodyWeight: $bodyWeight, age: $age, heightCm: $heightCm, hasInjury: $hasInjury, injuryNotes: $injuryNotes)';
+    return 'UserPreferences(goal: $goal, experience: $experience, equipment: $equipment, frequency: $frequency, focusAreas: $focusAreas, bodyWeight: $bodyWeight, age: $age, heightCm: $heightCm, gender: $gender, hasInjury: $hasInjury, injuryNotes: $injuryNotes)';
   }
 }
 
@@ -78,6 +83,7 @@ class UserPreferencesService {
   static const String _keyBodyWeight = 'pref_body_weight';
   static const String _keyAge = 'pref_age';
   static const String _keyHeightCm = 'pref_height_cm';
+  static const String _keyGender = 'pref_gender';
   static const String _keyHasInjury = 'pref_has_injury';
   static const String _keyInjuryNotes = 'pref_injury_notes';
 
@@ -95,6 +101,7 @@ class UserPreferencesService {
         bodyWeight: prefs.getDouble(_keyBodyWeight) ?? 0.0,
         age: prefs.getInt(_keyAge) ?? 0,
         heightCm: prefs.getDouble(_keyHeightCm) ?? 0.0,
+        gender: prefs.getString(_keyGender) ?? '',
         hasInjury: prefs.getBool(_keyHasInjury) ?? false,
         injuryNotes: prefs.getString(_keyInjuryNotes) ?? '',
       );
@@ -121,6 +128,7 @@ class UserPreferencesService {
       await sharedPreferences.setDouble(_keyBodyWeight, prefs.bodyWeight);
       await sharedPreferences.setInt(_keyAge, prefs.age);
       await sharedPreferences.setDouble(_keyHeightCm, prefs.heightCm);
+      await sharedPreferences.setString(_keyGender, prefs.gender);
       await sharedPreferences.setBool(_keyHasInjury, prefs.hasInjury);
       await sharedPreferences.setString(_keyInjuryNotes, prefs.injuryNotes);
     } catch (e) {

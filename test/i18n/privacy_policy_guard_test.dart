@@ -19,6 +19,7 @@ void main() {
   /// 清单权限 → 应用内隐私政策里说明它的文案键。
   const coveredBy = <String, String>{
     'android.permission.POST_NOTIFICATIONS': 'settingsPrivacyPermNotifications',
+    'android.permission.SCHEDULE_EXACT_ALARM': 'settingsPrivacyPermExactAlarm',
     'android.permission.VIBRATE': 'settingsPrivacyPermVibration',
     'android.permission.FOREGROUND_SERVICE':
         'settingsPrivacyPermForegroundService',

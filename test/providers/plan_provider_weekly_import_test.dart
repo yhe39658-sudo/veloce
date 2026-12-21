@@ -56,6 +56,47 @@ void main() {
       isEmpty,
     );
   });
+
+  test('有氧动作导入目标时间/距离；只今天不设循环星期、只排一次', () async {
+    final repo = _CapturingRepository();
+    final provider = PlanProvider(repository: repo);
+    final plan = WeeklyPlanImport(
+      name: '有氧日',
+      days: [
+        DailyPlanImport(
+          dayOfWeek: 1,
+          targetMuscles: const ['cardio'],
+          exercises: const [
+            ExerciseEntryImport(
+              exerciseName: '无法匹配的测试动作A',
+              targetDurationMinutes: 30,
+            ),
+            ExerciseEntryImport(
+              exerciseName: '无法匹配的测试动作B',
+              targetDistanceMeters: 3000,
+            ),
+          ],
+        ),
+      ],
+    );
+    final today = DateTime(2026, 12, 21);
+    await provider.importWeeklyPlanWithMatches(
+      plan,
+      today,
+      {},
+      repeatWeekly: false,
+    );
+    expect(repo.capturedRepeatWeeks, 1);
+    final saved = repo.capturedPlans.single;
+    expect(saved.repeatWeekday, isNull);
+    expect(saved.exercises[0].targetDurationMinutes, 30);
+    expect(saved.exercises[1].targetDistanceMeters, 3000);
+    expect(provider.getPlansForDate(today), hasLength(1));
+    expect(
+      provider.getPlansForDate(today.add(const Duration(days: 7))),
+      isEmpty,
+    );
+  });
 }
 
 class _CapturingRepository extends PlanRepository {

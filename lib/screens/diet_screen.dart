@@ -6,6 +6,9 @@ import '../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
 import '../models/diet_entry.dart';
 import '../providers/diet_provider.dart';
+import '../providers/record_provider.dart';
+import '../services/calorie_calculator_service.dart';
+import '../services/user_preferences_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/build_context_text_styles.dart';
 import '../theme/theme_provider.dart';
@@ -22,6 +25,22 @@ class DietScreen extends StatefulWidget {
 
 class _DietScreenState extends State<DietScreen> {
   bool _didEnsureLoad = false;
+  UserPreferences _preferences = const UserPreferences();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPreferences();
+  }
+
+  Future<void> _loadPreferences() async {
+    try {
+      final prefs = await UserPreferencesService().loadPreferences();
+      if (mounted) setState(() => _preferences = prefs);
+    } catch (e) {
+      debugPrint('Failed to load preferences for energy balance: $e');
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -116,6 +135,18 @@ class _DietScreenState extends State<DietScreen> {
     final theme = context.watch<ThemeProvider>().currentTheme;
     final l10n = context.l10n;
     final provider = context.watch<DietProvider>();
+    RecordProvider? recordProvider;
+    try {
+      recordProvider = context.watch<RecordProvider>();
+    } catch (_) {
+      recordProvider = null;
+    }
+    final balance = CalorieCalculatorService.dailyBalance(
+      preferences: _preferences,
+      records: recordProvider?.records ?? const [],
+      date: DateTime.now(),
+      intakeKcal: provider.totalCalories,
+    );
     const meals = ['breakfast', 'lunch', 'dinner', 'snack'];
 
     return Scaffold(
@@ -152,6 +183,8 @@ class _DietScreenState extends State<DietScreen> {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
               children: [
                 _buildSummary(theme, l10n, provider),
+                const SizedBox(height: 14),
+                _buildEnergyCard(theme, l10n, balance),
                 const SizedBox(height: 20),
                 if (provider.entries.isEmpty)
                   Padding(
@@ -224,6 +257,111 @@ class _DietScreenState extends State<DietScreen> {
             '${l10n.dietProtein} ${_fmt(provider.totalProtein)}g · ${l10n.dietCarbs} ${_fmt(provider.totalCarbs)}g · ${l10n.dietFat} ${_fmt(provider.totalFat)}g',
             style: context.bodySmall.copyWith(color: theme.secondaryTextColor),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEnergyCard(
+    AppThemeData theme,
+    AppLocalizations l10n,
+    DailyEnergyBalance balance,
+  ) {
+    final total = balance.totalExpenditureKcal;
+    final deficit = balance.deficitKcal;
+    Widget metric(String label, String value, Key key) => Expanded(
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: context.bodySmall.copyWith(color: theme.secondaryTextColor),
+          ),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              key: key,
+              style: context.titleLarge.copyWith(
+                fontWeight: FontWeight.w700,
+                color: theme.textColor,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Container(
+      key: const Key('diet-energy-card'),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: theme.surfaceColorRaised,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusXl),
+        boxShadow: AppElevation.resting(theme.shadowColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.caloriesTitle,
+                  style: context.titleLarge.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                l10n.caloriesEstimateDisclaimer,
+                style: context.bodySmall.copyWith(
+                  color: theme.secondaryTextColor,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              metric(
+                l10n.caloriesIntake,
+                l10n.dietCaloriesUnit(balance.intakeKcal),
+                const Key('diet-intake-value'),
+              ),
+              metric(
+                l10n.caloriesExpenditure,
+                total == null ? '—' : l10n.dietCaloriesUnit(total.round()),
+                const Key('diet-burn-value'),
+              ),
+              metric(
+                l10n.caloriesDeficit,
+                deficit == null
+                    ? '—'
+                    : (deficit >= 0
+                          ? l10n.dietCaloriesUnit(deficit)
+                          : l10n.caloriesSurplus(-deficit)),
+                const Key('diet-deficit-value'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (total == null)
+            Text(
+              l10n.caloriesProfileIncomplete,
+              style: context.bodySmall.copyWith(
+                color: theme.secondaryTextColor,
+              ),
+            )
+          else
+            Text(
+              '${l10n.caloriesBmr} ${l10n.dietCaloriesUnit(balance.bmrKcal!.round())} · '
+              '${l10n.caloriesDailyActivity} ${l10n.dietCaloriesUnit((balance.dailyActivityKcal ?? 0).round())} · '
+              '${l10n.caloriesWorkout} ${l10n.dietCaloriesUnit(balance.workoutKcal)}',
+              style: context.bodySmall.copyWith(
+                color: theme.secondaryTextColor,
+              ),
+            ),
         ],
       ),
     );

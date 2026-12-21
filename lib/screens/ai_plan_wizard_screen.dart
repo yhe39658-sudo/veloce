@@ -57,6 +57,7 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
   WeeklyPlanImport? _parsedPlan;
   bool _isImporting = false;
   final Map<String, int> _editableSets = {};
+  bool _syncWeekly = true;
 
   // Start-week selection (import flow): null = not chosen, true = this week,
   // false = next week. Drives _startDate at import time.
@@ -975,6 +976,29 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
         ),
 
         Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.pfScheduleHeading,
+                style: context.labelLarge.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: theme.accentColor,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _buildSyncChoice(true, theme, l10n),
+                  const SizedBox(width: 10),
+                  _buildSyncChoice(false, theme, l10n),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Padding(
           padding: const EdgeInsets.all(20),
           child: PrimaryActionButton(
             label: _isImporting ? l10n.aiImporting : l10n.aiConfirmImport,
@@ -986,12 +1010,73 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
     );
   }
 
+  Widget _buildSyncChoice(
+    bool weekly,
+    AppThemeData theme,
+    AppLocalizations l10n,
+  ) {
+    final selected = _syncWeekly == weekly;
+    return Expanded(
+      child: GestureDetector(
+        key: Key(weekly ? 'ai-sync-weekly' : 'ai-sync-today'),
+        onTap: () => setState(() => _syncWeekly = weekly),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: selected
+                ? theme.accentColor.withValues(alpha: 0.16)
+                : theme.surfaceColorRaised,
+            borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+            border: Border.all(
+              color: selected ? theme.accentColor : theme.dividerColor,
+              width: selected ? 1.5 : 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    selected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                    size: 16,
+                    color: selected
+                        ? theme.accentColor
+                        : theme.secondaryTextColor,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    weekly ? l10n.pfScheduleWeekly : l10n.pfScheduleToday,
+                    style: context.labelLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: selected ? theme.accentColor : theme.textColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                weekly ? l10n.pfScheduleWeeklyHint : l10n.pfScheduleTodayHint,
+                style: context.bodySmall.copyWith(
+                  color: theme.secondaryTextColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _importPlan() async {
     final parsedPlan = _parsedPlan;
     if (parsedPlan == null) return;
 
     final theme = context.read<ThemeProvider>().currentTheme;
     final l10n = context.l10n;
+    final now = DateTime.now();
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -1026,11 +1111,32 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
 
     try {
       final planProvider = context.read<PlanProvider>();
-      await planProvider.importWeeklyPlanWithMatches(
-        parsedPlan,
-        _startDate,
-        _manualSelections,
-      );
+      if (_syncWeekly || parsedPlan.days.isEmpty) {
+        await planProvider.importWeeklyPlanWithMatches(
+          parsedPlan,
+          _startDate,
+          _manualSelections,
+          repeatWeekly: true,
+        );
+      } else {
+        final today = DateTime(now.year, now.month, now.day);
+        final todayPlan =
+            parsedPlan.days
+                .where((day) => day.dayOfWeek == now.weekday)
+                .firstOrNull ??
+            parsedPlan.days.first;
+        final singleDay = DailyPlanImport(
+          dayOfWeek: 1,
+          targetMuscles: todayPlan.targetMuscles,
+          exercises: todayPlan.exercises,
+        );
+        await planProvider.importWeeklyPlanWithMatches(
+          WeeklyPlanImport(name: parsedPlan.name, days: [singleDay]),
+          today,
+          _manualSelections,
+          repeatWeekly: false,
+        );
+      }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

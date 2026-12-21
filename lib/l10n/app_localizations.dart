@@ -1118,7 +1118,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceSection.
   ///
   /// In zh, this message translates to:
-  /// **'外观设置'**
+  /// **'外观'**
   String get settingsAppearanceSection;
 
   /// No description provided for @settingsDarkMode.
@@ -1142,7 +1142,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotificationSection.
   ///
   /// In zh, this message translates to:
-  /// **'通知设置'**
+  /// **'提醒与通知'**
   String get settingsNotificationSection;
 
   /// No description provided for @settingsEnableSound.
@@ -1250,7 +1250,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDataSection.
   ///
   /// In zh, this message translates to:
-  /// **'数据管理'**
+  /// **'数据与后台'**
   String get settingsDataSection;
 
   /// No description provided for @settingsExportData.
@@ -1504,6 +1504,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'• 通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时'**
   String get settingsPrivacyPermNotifications;
+
+  /// No description provided for @settingsPrivacyPermExactAlarm.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 精确闹钟（SCHEDULE_EXACT_ALARM）：用于让健身提醒尽量准点触发；可在系统设置中授权，拒绝时提醒会以不精确时间送达'**
+  String get settingsPrivacyPermExactAlarm;
 
   /// No description provided for @settingsPrivacyPermVibration.
   ///
@@ -5149,7 +5155,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsProfileSection.
   ///
   /// In zh, this message translates to:
-  /// **'个人资料'**
+  /// **'我的资料'**
   String get settingsProfileSection;
 
   /// No description provided for @settingsProfileTitle.
@@ -6267,6 +6273,264 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'电池优化白名单：点下方按钮，把 Veloce 加进白名单'**
   String get runningGuideBattery;
+
+  /// No description provided for @settingsMyProfileTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的资料'**
+  String get settingsMyProfileTitle;
+
+  /// No description provided for @settingsMyProfileSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'个人资料与 AI 训练偏好，一页管理'**
+  String get settingsMyProfileSubtitle;
+
+  /// No description provided for @settingsTrainingSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练'**
+  String get settingsTrainingSection;
+
+  /// No description provided for @settingsRestReminderGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'休息提醒'**
+  String get settingsRestReminderGroup;
+
+  /// No description provided for @settingsAboutVeloce.
+  ///
+  /// In zh, this message translates to:
+  /// **'关于 Veloce'**
+  String get settingsAboutVeloce;
+
+  /// No description provided for @settingsAboutVeloceSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本、更新、隐私政策、开源许可与致谢'**
+  String get settingsAboutVeloceSubtitle;
+
+  /// No description provided for @profileGenderLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'性别'**
+  String get profileGenderLabel;
+
+  /// No description provided for @profileGenderMale.
+  ///
+  /// In zh, this message translates to:
+  /// **'男'**
+  String get profileGenderMale;
+
+  /// No description provided for @profileGenderFemale.
+  ///
+  /// In zh, this message translates to:
+  /// **'女'**
+  String get profileGenderFemale;
+
+  /// No description provided for @aboutCheckUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新'**
+  String get aboutCheckUpdate;
+
+  /// No description provided for @aboutCheckingUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在检查更新…'**
+  String get aboutCheckingUpdate;
+
+  /// No description provided for @aboutUpToDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'已是最新版本'**
+  String get aboutUpToDate;
+
+  /// No description provided for @aboutUpdateAvailableTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发现新版本 v{version}'**
+  String aboutUpdateAvailableTitle(String version);
+
+  /// No description provided for @aboutUpdateAvailableBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前版本 {current}，最新版本 {latest}。前往 GitHub 查看并下载更新？'**
+  String aboutUpdateAvailableBody(String current, String latest);
+
+  /// No description provided for @aboutDownloadUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'前往下载'**
+  String get aboutDownloadUpdate;
+
+  /// No description provided for @aboutUpdateCheckFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新失败，请检查网络后重试'**
+  String get aboutUpdateCheckFailed;
+
+  /// No description provided for @aboutOpenSourceLicenses.
+  ///
+  /// In zh, this message translates to:
+  /// **'开源许可'**
+  String get aboutOpenSourceLicenses;
+
+  /// No description provided for @aboutAcknowledgements.
+  ///
+  /// In zh, this message translates to:
+  /// **'致谢'**
+  String get aboutAcknowledgements;
+
+  /// No description provided for @aboutLinkOpenFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法打开链接，已复制到剪贴板'**
+  String get aboutLinkOpenFailed;
+
+  /// No description provided for @aboutOpenGitHub.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开 GitHub 仓库'**
+  String get aboutOpenGitHub;
+
+  /// No description provided for @pfScheduleHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'排期方式'**
+  String get pfScheduleHeading;
+
+  /// No description provided for @pfScheduleToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'只今天'**
+  String get pfScheduleToday;
+
+  /// No description provided for @pfScheduleTodayHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只安排今天，不自动重复'**
+  String get pfScheduleTodayHint;
+
+  /// No description provided for @pfScheduleWeekly.
+  ///
+  /// In zh, this message translates to:
+  /// **'每周同步'**
+  String get pfScheduleWeekly;
+
+  /// No description provided for @pfScheduleWeeklyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'以后每周的今天都按这个计划练'**
+  String get pfScheduleWeeklyHint;
+
+  /// No description provided for @pfTransitionRestHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'动作之间的休息'**
+  String get pfTransitionRestHeading;
+
+  /// No description provided for @pfTransitionRestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'每个动作衔接可单独设置，没设的沿用计划默认休息'**
+  String get pfTransitionRestHint;
+
+  /// No description provided for @pfTransitionRestPickTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置过渡休息时长'**
+  String get pfTransitionRestPickTitle;
+
+  /// No description provided for @aiCardioTargetMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'未填有氧目标（时长或距离）'**
+  String get aiCardioTargetMissing;
+
+  /// No description provided for @caloriesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日热量'**
+  String get caloriesTitle;
+
+  /// No description provided for @caloriesIntake.
+  ///
+  /// In zh, this message translates to:
+  /// **'摄入'**
+  String get caloriesIntake;
+
+  /// No description provided for @caloriesExpenditure.
+  ///
+  /// In zh, this message translates to:
+  /// **'消耗'**
+  String get caloriesExpenditure;
+
+  /// No description provided for @caloriesDeficit.
+  ///
+  /// In zh, this message translates to:
+  /// **'缺口'**
+  String get caloriesDeficit;
+
+  /// No description provided for @caloriesSurplus.
+  ///
+  /// In zh, this message translates to:
+  /// **'盈余 {kcal} 千卡'**
+  String caloriesSurplus(int kcal);
+
+  /// No description provided for @caloriesEstimateDisclaimer.
+  ///
+  /// In zh, this message translates to:
+  /// **'估算，仅供参考'**
+  String get caloriesEstimateDisclaimer;
+
+  /// No description provided for @caloriesExerciseEstimate.
+  ///
+  /// In zh, this message translates to:
+  /// **'约 {kcal} 千卡 · 估算，仅供参考'**
+  String caloriesExerciseEstimate(int kcal);
+
+  /// No description provided for @caloriesProfileIncomplete.
+  ///
+  /// In zh, this message translates to:
+  /// **'完善性别、年龄、身高、体重后估算'**
+  String get caloriesProfileIncomplete;
+
+  /// No description provided for @caloriesBmr.
+  ///
+  /// In zh, this message translates to:
+  /// **'基础代谢'**
+  String get caloriesBmr;
+
+  /// No description provided for @caloriesDailyActivity.
+  ///
+  /// In zh, this message translates to:
+  /// **'日常活动'**
+  String get caloriesDailyActivity;
+
+  /// No description provided for @caloriesWorkout.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练消耗'**
+  String get caloriesWorkout;
+
+  /// No description provided for @caloriesDailyTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'每日总消耗'**
+  String get caloriesDailyTotal;
+
+  /// No description provided for @historyCaloriesEstimate.
+  ///
+  /// In zh, this message translates to:
+  /// **'约 {kcal} 千卡'**
+  String historyCaloriesEstimate(int kcal);
+
+  /// No description provided for @caloriesNeedWeight.
+  ///
+  /// In zh, this message translates to:
+  /// **'完善体重后估算'**
+  String get caloriesNeedWeight;
 }
 
 class _AppLocalizationsDelegate

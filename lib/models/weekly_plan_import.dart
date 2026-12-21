@@ -160,19 +160,38 @@ class ExerciseEntryImport {
   final String exerciseName; // English name for matching
   final int targetSets;
   final int targetReps; // 每组计划次数
+  /// 有氧按时长：目标分钟数（如 30）；力量动作为 null。
+  final int? targetDurationMinutes;
+
+  /// 有氧按距离：目标米数（如 3000）；力量动作为 null。
+  final double? targetDistanceMeters;
 
   const ExerciseEntryImport({
     required this.exerciseName,
     this.targetSets = 3,
     this.targetReps = 12,
+    this.targetDurationMinutes,
+    this.targetDistanceMeters,
   });
 
   /// Parse from JSON with graceful handling of missing fields
   factory ExerciseEntryImport.fromJson(Map<String, dynamic> json) {
+    final durationRaw =
+        json['targetDurationMinutes'] ?? json['durationMinutes'];
+    final distanceMetersRaw =
+        json['targetDistanceMeters'] ?? json['distanceMeters'];
+    final distanceKmRaw = json['targetDistanceKm'] ?? json['distanceKm'];
     return ExerciseEntryImport(
       exerciseName: json['exerciseName'] as String? ?? '',
-      targetSets: json['targetSets'] as int? ?? 3,
-      targetReps: json['targetReps'] as int? ?? json['reps'] as int? ?? 12,
+      targetSets: (json['targetSets'] as num?)?.toInt() ?? 3,
+      targetReps:
+          (json['targetReps'] as num?)?.toInt() ??
+          (json['reps'] as num?)?.toInt() ??
+          12,
+      targetDurationMinutes: durationRaw is num ? durationRaw.toInt() : null,
+      targetDistanceMeters: distanceMetersRaw is num
+          ? distanceMetersRaw.toDouble()
+          : (distanceKmRaw is num ? distanceKmRaw.toDouble() * 1000 : null),
     );
   }
 
@@ -182,6 +201,8 @@ class ExerciseEntryImport {
       'exerciseName': exerciseName,
       'targetSets': targetSets,
       'targetReps': targetReps,
+      'targetDurationMinutes': targetDurationMinutes,
+      'targetDistanceMeters': targetDistanceMeters,
     };
   }
 
@@ -191,11 +212,19 @@ class ExerciseEntryImport {
     return other is ExerciseEntryImport &&
         other.exerciseName == exerciseName &&
         other.targetSets == targetSets &&
-        other.targetReps == targetReps;
+        other.targetReps == targetReps &&
+        other.targetDurationMinutes == targetDurationMinutes &&
+        other.targetDistanceMeters == targetDistanceMeters;
   }
 
   @override
-  int get hashCode => Object.hash(exerciseName, targetSets, targetReps);
+  int get hashCode => Object.hash(
+    exerciseName,
+    targetSets,
+    targetReps,
+    targetDurationMinutes,
+    targetDistanceMeters,
+  );
 
   @override
   String toString() =>

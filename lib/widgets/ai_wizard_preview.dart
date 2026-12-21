@@ -68,6 +68,29 @@ Widget aiWizardMatchSummary(
   );
 }
 
+bool _looksLikeCardioName(String name) {
+  final lower = name.toLowerCase();
+  const keywords = [
+    'run',
+    'jog',
+    'walk',
+    'swim',
+    'cycl',
+    'bik',
+    'jump rope',
+    'rope jump',
+    'rowing',
+    'stair',
+    'elliptical',
+    'aerobics',
+    'burpee',
+    'high knee',
+    'mountain climber',
+    'jumping jack',
+  ];
+  return keywords.any(lower.contains);
+}
+
 /// Locale-aware weekday name (1=Mon..7=Sun).
 String _dayName(int dayOfWeek, AppLocalizations l10n) {
   switch (dayOfWeek) {
@@ -195,6 +218,33 @@ Widget _buildExerciseRow(
   // Display name: manual selection > auto-match > original
   final manualSelection = manualSelections[exerciseKey];
   final matchedExercise = matchResult?.exercise;
+  final resolvedCardio =
+      manualSelection ??
+      (matchResult?.isSuccess == true ? matchedExercise : null);
+  final isCardio =
+      (resolvedCardio?.isCardio ?? false) ||
+      exercise.targetDurationMinutes != null ||
+      exercise.targetDistanceMeters != null ||
+      _looksLikeCardioName(exercise.exerciseName);
+  String cardioTargetText = '';
+  if (isCardio) {
+    final distanceMeters =
+        exercise.targetDistanceMeters ??
+        (resolvedCardio?.isDistanceCardio == true ? 3000 : null);
+    if (distanceMeters != null) {
+      final km = distanceMeters / 1000;
+      final text = km == km.roundToDouble()
+          ? '${km.round()}'
+          : km.toStringAsFixed(1);
+      cardioTargetText = l10n.cardioTargetDistanceKm(text);
+    } else if (exercise.targetDurationMinutes != null) {
+      cardioTargetText = l10n.cardioTargetDuration(
+        exercise.targetDurationMinutes!,
+      );
+    } else {
+      cardioTargetText = l10n.aiCardioTargetMissing;
+    }
+  }
   final displayName = manualSelection != null
       ? manualSelection.name
       : (matchResult?.isSuccess == true && matchedExercise != null
@@ -283,54 +333,73 @@ Widget _buildExerciseRow(
             ],
           ),
         ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              tooltip: l10n.aiDecreaseSets,
-              icon: Icon(
-                Icons.remove_circle_outline,
-                color: theme.accentColor,
-                size: 20,
-              ),
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              padding: EdgeInsets.zero,
-              onPressed: () {
-                setState(() {
-                  final newSets = currentSets - 1;
-                  if (newSets >= 1) {
-                    editableSets[exerciseKey] = newSets;
-                  }
-                });
-              },
-            ),
-            Container(
-              width: 32,
-              alignment: Alignment.center,
-              child: Text(
-                '$currentSets',
-                style: context.labelLarge.copyWith(fontWeight: FontWeight.w600),
+        if (isCardio)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: theme.accentColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+              border: Border.all(
+                color: theme.accentColor.withValues(alpha: 0.28),
               ),
             ),
-            IconButton(
-              tooltip: l10n.aiIncreaseSets,
-              icon: Icon(
-                Icons.add_circle_outline,
-                color: theme.accentColor,
-                size: 20,
-              ),
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              padding: EdgeInsets.zero,
-              onPressed: () {
-                setState(() {
-                  editableSets[exerciseKey] = currentSets + 1;
-                });
-              },
+            child: Text(
+              cardioTargetText,
+              key: Key('ai-cardio-target-$exerciseKey'),
+              style: context.labelLarge.copyWith(color: theme.accentColor),
             ),
-            const SizedBox(width: 4),
-            Text(l10n.aiSetsUnit, style: context.bodySmall),
-          ],
-        ),
+          )
+        else
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                tooltip: l10n.aiDecreaseSets,
+                icon: Icon(
+                  Icons.remove_circle_outline,
+                  color: theme.accentColor,
+                  size: 20,
+                ),
+                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                padding: EdgeInsets.zero,
+                onPressed: () {
+                  setState(() {
+                    final newSets = currentSets - 1;
+                    if (newSets >= 1) {
+                      editableSets[exerciseKey] = newSets;
+                    }
+                  });
+                },
+              ),
+              Container(
+                width: 32,
+                alignment: Alignment.center,
+                child: Text(
+                  '$currentSets',
+                  style: context.labelLarge.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.aiIncreaseSets,
+                icon: Icon(
+                  Icons.add_circle_outline,
+                  color: theme.accentColor,
+                  size: 20,
+                ),
+                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                padding: EdgeInsets.zero,
+                onPressed: () {
+                  setState(() {
+                    editableSets[exerciseKey] = currentSets + 1;
+                  });
+                },
+              ),
+              const SizedBox(width: 4),
+              Text(l10n.aiSetsUnit, style: context.bodySmall),
+            ],
+          ),
       ],
     ),
   );

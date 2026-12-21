@@ -222,9 +222,15 @@ void main() {
 
     MainNavigation.switchToTab(4);
     await pumpFrames(tester);
-    await tester.ensureVisible(find.text('隐私政策'));
+    await tester.ensureVisible(
+      find.byKey(const Key('settings-about-veloce-entry')),
+    );
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('隐私政策'));
+    await tester.tap(find.byKey(const Key('settings-about-veloce-entry')));
+    await pumpFrames(tester);
+    await tester.ensureVisible(find.byKey(const Key('about-privacy-tile')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(const Key('about-privacy-tile')));
     await tester.pump();
     await pumpFrames(tester);
 

@@ -40,6 +40,7 @@ void main() {
       name: '推举日',
       targetMuscles: const [PrimaryMuscleGroup.chest],
       defaultRestSeconds: 75,
+      transitionRestSeconds: const [45],
       exercises: const [
         PlanExercise(
           exerciseId: 'e1',
@@ -120,14 +121,14 @@ void main() {
     expect(training.isExercising, isTrue);
     expect(training.restDuration, 60, reason: '休息结束后回到自由训练默认值');
 
-    // e1 第 2 组（最后一组）：仍按刚完成的 e1 取 30 秒，
-    // 即使 completeSet 已把进度推到下一个动作 e2。
+    // e1 第 2 组（最后一组）：动作已切到 e2，此后再休息属于
+    // e1 → e2 的动作过渡，没单独设过渡就用计划默认 75 秒。
     await tester.tap(find.text('休息'));
     await tester.pump();
     expect(progress.currentExercise?.exerciseId, 'e2');
     expect(training.isResting, isTrue);
-    expect(training.restDuration, 30);
-    expect(training.restRemaining, 30);
+    expect(training.restDuration, 45, reason: 'e1 → e2 单独设置的过渡休息');
+    expect(training.restRemaining, 45);
     expect(progress.getExerciseSetsData('e1').length, 2);
     expect(progress.getExerciseSetsData('e1').last.reps, 10);
     expect(find.textContaining('8次/组'), findsOneWidget);

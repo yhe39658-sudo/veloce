@@ -64,7 +64,7 @@ Chest · Back · Shoulders · Arms · Legs & Glutes · Core · Cardio · Other
 
 Grab the latest APK from **[Releases](../../releases)** (Android 7.0+).
 
-- The current trial build is signed with a **debug key**; a proper release signing will come later.
+- Public releases are signed with the release keystore; install updates signed with the same key.
 
 ## Build from source
 

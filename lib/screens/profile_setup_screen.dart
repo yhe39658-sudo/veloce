@@ -17,7 +17,14 @@ class ProfileSetupScreen extends StatefulWidget {
   /// true = 首次启动的资料引导（显示「跳过」）；false = 从设置进入编辑。
   final bool isFirstRun;
 
-  const ProfileSetupScreen({super.key, this.isFirstRun = false});
+  /// true = 嵌入「我的资料」合并页，不画自己的 AppBar。
+  final bool embedded;
+
+  const ProfileSetupScreen({
+    super.key,
+    this.isFirstRun = false,
+    this.embedded = false,
+  });
 
   @override
   State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
@@ -33,6 +40,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   UserPreferences _preferences = const UserPreferences();
   bool _isLoading = true;
   bool _hasInjury = false;
+  String _gender = '';
   bool _isSaving = false;
 
   @override
@@ -47,6 +55,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     setState(() {
       _preferences = prefs;
       _hasInjury = prefs.hasInjury;
+      _gender = prefs.gender;
       if (prefs.age > 0) _ageController.text = '${prefs.age}';
       if (prefs.heightCm > 0) {
         _heightController.text = _trimNumber(prefs.heightCm);
@@ -113,6 +122,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         heightCm: height,
         bodyWeight: weight,
         hasInjury: _hasInjury,
+        gender: _gender,
         injuryNotes: _hasInjury ? _injuryNotesController.text.trim() : '',
       );
       await _preferencesService.savePreferences(updated);
@@ -139,32 +149,34 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
     final scaffold = Scaffold(
       backgroundColor: theme.primaryColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        automaticallyImplyLeading: !widget.isFirstRun,
-        iconTheme: IconThemeData(color: theme.textColor),
-        actions: [
-          if (widget.isFirstRun)
-            TextButton(
-              key: const Key('profile-skip-button'),
-              onPressed: _skip,
-              child: Text(
-                l10n.profileSkip,
-                style: context.labelLarge.copyWith(
-                  color: theme.secondaryTextColor,
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              automaticallyImplyLeading: !widget.isFirstRun,
+              iconTheme: IconThemeData(color: theme.textColor),
+              actions: [
+                if (widget.isFirstRun)
+                  TextButton(
+                    key: const Key('profile-skip-button'),
+                    onPressed: _skip,
+                    child: Text(
+                      l10n.profileSkip,
+                      style: context.labelLarge.copyWith(
+                        color: theme.secondaryTextColor,
+                      ),
+                    ),
+                  ),
+              ],
+              title: Text(
+                l10n.profileTitle,
+                style: context.headlineMedium.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: theme.textColor,
                 ),
               ),
             ),
-        ],
-        title: Text(
-          l10n.profileTitle,
-          style: context.headlineMedium.copyWith(
-            fontWeight: FontWeight.w700,
-            color: theme.textColor,
-          ),
-        ),
-      ),
       body: _isLoading
           ? Center(child: CircularProgressIndicator(color: theme.accentColor))
           : SingleChildScrollView(
@@ -193,6 +205,37 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Text(
+                          l10n.profileGenderLabel,
+                          style: context.labelLarge.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildInjuryChoice(
+                                key: const Key('profile-gender-male'),
+                                label: l10n.profileGenderMale,
+                                selected: _gender == 'male',
+                                theme: theme,
+                                onTap: () => setState(() => _gender = 'male'),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _buildInjuryChoice(
+                                key: const Key('profile-gender-female'),
+                                label: l10n.profileGenderFemale,
+                                selected: _gender == 'female',
+                                theme: theme,
+                                onTap: () => setState(() => _gender = 'female'),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

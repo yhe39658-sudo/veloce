@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,8 +9,6 @@ import '../services/battery_optimization_service.dart';
 import '../services/workout_repository.dart';
 import '../services/notification_sound_service.dart';
 import '../services/data_transfer_service.dart';
-import '../services/privacy_consent_service.dart';
-import '../widgets/privacy_consent_dialog.dart';
 import '../widgets/settings_widgets.dart';
 import '../theme/theme_provider.dart';
 import '../theme/app_theme.dart';
@@ -21,10 +18,9 @@ import '../providers/locale_provider.dart';
 import '../providers/plan_provider.dart';
 import '../utils/dimensions.dart';
 import '../animations/page_transitions.dart';
-import 'privacy_policy_screen.dart';
-import 'user_preferences_screen.dart';
-import 'profile_setup_screen.dart';
 import 'reminder_screen.dart';
+import 'my_profile_screen.dart';
+import 'about_veloce_screen.dart';
 import '../theme/build_context_text_styles.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -310,19 +306,74 @@ class _SettingsScreenState extends State<SettingsScreen>
         ),
       ),
       // SingleChildScrollView + Column（非惰性）而非 ListView：设置页区块数量
-      // 有限，一次性构建开销可忽略；换成惰性列表会把首屏外的区块（如语言区）
-      // 推出构建范围，widget 测试里 find.text/ensureVisible 就找不到了。
+      // 有限，一次性构建开销可忽略；换成惰性列表会把首屏外的区块推出构建范围，
+      // widget 测试里 find.text/ensureVisible 就找不到了。
       body: SingleChildScrollView(
         padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
-          top: 16,
-          bottom: MediaQuery.of(context).padding.bottom + 86,
+          left: 20,
+          right: 20,
+          top: 12,
+          bottom: MediaQuery.of(context).padding.bottom + 96,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Notification Settings
+            // 1) 我的资料：个人资料 + AI 训练偏好，合并成一页。
+            buildSettingsSectionHeader(
+              context,
+              l10n.settingsMyProfileTitle,
+              theme,
+            ),
+            buildSettingsCard(
+              theme: theme,
+              child: ListTile(
+                key: const Key('settings-profile-entry'),
+                leading: Icon(Icons.person_outline, color: theme.accentColor),
+                title: Text(
+                  l10n.settingsProfileTitle,
+                  style: TextStyle(color: theme.textColor),
+                ),
+                subtitle: Text(
+                  l10n.settingsMyProfileSubtitle,
+                  style: context.bodySmall,
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: theme.secondaryTextColor,
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    FadeUpPageRoute(page: const MyProfileScreen()),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 22),
+
+            // 2) 训练：详细记录模式等训练开关。
+            buildSettingsSectionHeader(
+              context,
+              l10n.settingsTrainingSection,
+              theme,
+            ),
+            buildSettingsCard(
+              theme: theme,
+              child: buildSettingsSwitch(
+                l10n.settingsDetailedRecording,
+                _detailedRecordingEnabled,
+                (value) {
+                  setState(() => _detailedRecordingEnabled = value);
+                  _saveSettings();
+                },
+                theme,
+                subtitle: l10n.settingsDetailedRecordingDesc,
+              ),
+            ),
+            const SizedBox(height: 22),
+
+            // 3) 提醒与通知：健身提醒（含自定义消息，已并进 ReminderScreen）、
+            // 休息提醒三件套、空闲提醒。
             buildSettingsSectionHeader(
               context,
               l10n.settingsNotificationSection,
@@ -334,6 +385,10 @@ class _SettingsScreenState extends State<SettingsScreen>
                 children: [
                   ListTile(
                     key: const Key('settings-reminder-entry'),
+                    leading: Icon(
+                      Icons.notifications_active_outlined,
+                      color: theme.accentColor,
+                    ),
                     title: Text(
                       l10n.settingsReminderTitle,
                       style: TextStyle(color: theme.textColor),
@@ -353,9 +408,26 @@ class _SettingsScreenState extends State<SettingsScreen>
                       );
                     },
                   ),
-                  Divider(
-                    color: theme.surfaceColor.withValues(alpha: 0.1),
-                    height: 1,
+                  Divider(color: theme.dividerColor, height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.timer_outlined,
+                          size: 16,
+                          color: theme.accentColor,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.settingsRestReminderGroup,
+                          style: context.labelLarge.copyWith(
+                            color: theme.accentColor,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   buildSettingsSwitch(l10n.settingsEnableSound, _soundEnabled, (
                     value,
@@ -364,10 +436,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     _saveSettings();
                   }, theme),
                   if (_soundEnabled) ...[
-                    Divider(
-                      color: theme.surfaceColor.withValues(alpha: 0.1),
-                      height: 1,
-                    ),
+                    Divider(color: theme.dividerColor, height: 1),
                     ListTile(
                       title: Text(
                         l10n.settingsNotificationRingtone,
@@ -384,10 +453,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       onTap: () => _showSoundPicker(context, theme),
                     ),
                   ],
-                  Divider(
-                    color: theme.surfaceColor.withValues(alpha: 0.1),
-                    height: 1,
-                  ),
+                  Divider(color: theme.dividerColor, height: 1),
                   buildSettingsSwitch(
                     l10n.settingsEnableVibration,
                     _vibrationEnabled,
@@ -397,25 +463,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     },
                     theme,
                   ),
-                  Divider(
-                    color: theme.surfaceColor.withValues(alpha: 0.1),
-                    height: 1,
-                  ),
-                  buildSettingsSwitch(
-                    l10n.settingsDetailedRecording,
-                    _detailedRecordingEnabled,
-                    (value) {
-                      setState(() => _detailedRecordingEnabled = value);
-                      _saveSettings();
-                    },
-                    theme,
-                    subtitle: l10n.settingsDetailedRecordingDesc,
-                  ),
-                  Divider(
-                    color: theme.surfaceColor.withValues(alpha: 0.1),
-                    height: 1,
-                  ),
-                  // 空闲提醒（方案 A）：运动中长时间无操作时通知提醒
+                  Divider(color: theme.dividerColor, height: 1),
                   buildSettingsSwitch(
                     l10n.settingsIdleReminder,
                     _idleReminderEnabled,
@@ -427,10 +475,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     subtitle: l10n.settingsIdleReminderDesc,
                   ),
                   if (_idleReminderEnabled) ...[
-                    Divider(
-                      color: theme.surfaceColor.withValues(alpha: 0.1),
-                      height: 1,
-                    ),
+                    Divider(color: theme.dividerColor, height: 1),
                     ListTile(
                       title: Text(
                         l10n.settingsIdleReminderAfter,
@@ -446,88 +491,9 @@ class _SettingsScreenState extends State<SettingsScreen>
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 22),
 
-            // Background Running Settings (Android only)
-            if (!kIsWeb && Platform.isAndroid) ...[
-              buildSettingsSectionHeader(
-                context,
-                l10n.settingsBackgroundSection,
-                theme,
-              ),
-              buildSettingsCard(
-                theme: theme,
-                child: Column(
-                  children: [
-                    ListTile(
-                      title: Text(
-                        l10n.settingsAllowBackground,
-                        style: TextStyle(color: theme.textColor),
-                      ),
-                      subtitle: Text(
-                        _isBatteryOptimizationIgnored
-                            ? l10n.settingsBackgroundAllowed
-                            : l10n.settingsBackgroundNotAllowed,
-                        style: TextStyle(
-                          color: _isBatteryOptimizationIgnored
-                              ? theme.secondaryTextColor
-                              : theme.errorColor,
-                        ),
-                      ),
-                      trailing: Icon(
-                        _isBatteryOptimizationIgnored
-                            ? Icons.check_circle
-                            : Icons.warning_amber_rounded,
-                        color: _isBatteryOptimizationIgnored
-                            ? theme.successColor
-                            : theme.warningColor,
-                      ),
-                      onTap: () async {
-                        if (!_isBatteryOptimizationIgnored) {
-                          await BatteryOptimizationService.requestIgnoreBatteryOptimizations();
-                        }
-                      },
-                    ),
-                    if (!_isBatteryOptimizationIgnored) ...[
-                      Divider(
-                        color: theme.surfaceColor.withValues(alpha: 0.1),
-                        height: 1,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.info_outline,
-                              size: 16,
-                              color: theme.warningColor,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                l10n.settingsBackgroundHint,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: theme.secondaryTextColor,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              if (_oemManufacturer != null && _oemAutoStartAvailable)
-                ..._buildOemSection(_oemManufacturer, theme),
-            ],
-
-            // Appearance Settings
+            // 4) 外观：主题、语言。
             buildSettingsSectionHeader(
               context,
               l10n.settingsAppearanceSection,
@@ -554,17 +520,27 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                     onTap: () => _showThemeSelector(context, themeProvider),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Language
-            buildSettingsSectionHeader(context, l10n.settingsLanguage, theme),
-            buildSettingsCard(
-              theme: theme,
-              child: Column(
-                children: [
+                  Divider(color: theme.dividerColor, height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.translate_rounded,
+                          size: 16,
+                          color: theme.accentColor,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.settingsLanguage,
+                          style: context.labelLarge.copyWith(
+                            color: theme.accentColor,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   Consumer<LocaleProvider>(
                     builder: (context, lp, _) => RadioGroup<String>(
                       groupValue: lp.localeCode,
@@ -594,45 +570,9 @@ class _SettingsScreenState extends State<SettingsScreen>
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 22),
 
-            // Custom Message
-            buildSettingsSectionHeader(
-              context,
-              l10n.settingsCustomMessageSection,
-              theme,
-            ),
-            buildSettingsCard(
-              theme: theme,
-              padding: const EdgeInsets.all(AppDimensions.screenPadding),
-              child: TextField(
-                controller: _messageController,
-                style: TextStyle(color: theme.textColor),
-                onChanged: (value) => _customMessage = value,
-                onSubmitted: (_) => _saveSettings(),
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                    borderSide: BorderSide(color: theme.borderColor),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                    borderSide: BorderSide(color: theme.borderColor),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                    borderSide: BorderSide(color: theme.primaryColor),
-                  ),
-                  hintText: l10n.settingsCustomMessageHint,
-                  hintStyle: TextStyle(color: theme.secondaryTextColor),
-                  filled: true,
-                  fillColor: theme.surfaceColor.withValues(alpha: 0.3),
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Data Management
+            // 5) 数据与后台：导出/导入/清空、后台运行（含 OEM 引导）。
             buildSettingsSectionHeader(
               context,
               l10n.settingsDataSection,
@@ -669,85 +609,89 @@ class _SettingsScreenState extends State<SettingsScreen>
                   ),
                   Divider(color: theme.dividerColor, height: 1),
                   ListTile(
+                    leading: Icon(
+                      Icons.delete_outline,
+                      color: theme.accentColor,
+                    ),
                     title: Text(
                       l10n.settingsClearHistory,
                       style: TextStyle(color: theme.accentColor),
                     ),
-                    trailing: Icon(
-                      Icons.delete_outline,
-                      color: theme.accentColor,
-                    ),
                     onTap: () => _clearHistory(theme),
                   ),
+                  if (!kIsWeb && Platform.isAndroid) ...[
+                    Divider(color: theme.dividerColor, height: 1),
+                    ListTile(
+                      key: const Key('settings-background-tile'),
+                      leading: Icon(
+                        Icons.battery_saver_rounded,
+                        color: theme.accentColor,
+                      ),
+                      title: Text(
+                        l10n.settingsAllowBackground,
+                        style: TextStyle(color: theme.textColor),
+                      ),
+                      subtitle: Text(
+                        _isBatteryOptimizationIgnored
+                            ? l10n.settingsBackgroundAllowed
+                            : l10n.settingsBackgroundNotAllowed,
+                        style: TextStyle(
+                          color: _isBatteryOptimizationIgnored
+                              ? theme.secondaryTextColor
+                              : theme.errorColor,
+                        ),
+                      ),
+                      trailing: Icon(
+                        _isBatteryOptimizationIgnored
+                            ? Icons.check_circle
+                            : Icons.warning_amber_rounded,
+                        color: _isBatteryOptimizationIgnored
+                            ? theme.successColor
+                            : theme.warningColor,
+                      ),
+                      onTap: () async {
+                        if (!_isBatteryOptimizationIgnored) {
+                          await BatteryOptimizationService.requestIgnoreBatteryOptimizations();
+                        }
+                      },
+                    ),
+                    if (!_isBatteryOptimizationIgnored)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.info_outline,
+                              size: 16,
+                              color: theme.warningColor,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                l10n.settingsBackgroundHint,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: theme.secondaryTextColor,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            if (!kIsWeb &&
+                Platform.isAndroid &&
+                _oemManufacturer != null &&
+                _oemAutoStartAvailable) ...[
+              const SizedBox(height: 12),
+              ..._buildOemSection(_oemManufacturer, theme),
+            ],
+            const SizedBox(height: 22),
 
-            // 个人资料（年龄/身高/体重/伤病，可随时补填修改）
-            buildSettingsSectionHeader(
-              context,
-              l10n.settingsProfileSection,
-              theme,
-            ),
-            buildSettingsCard(
-              theme: theme,
-              child: ListTile(
-                key: const Key('settings-profile-entry'),
-                title: Text(
-                  l10n.settingsProfileTitle,
-                  style: TextStyle(color: theme.textColor),
-                ),
-                subtitle: Text(
-                  l10n.settingsProfileSubtitle,
-                  style: context.bodySmall,
-                ),
-                trailing: Icon(
-                  Icons.chevron_right,
-                  color: theme.secondaryTextColor,
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    FadeUpPageRoute(page: const ProfileSetupScreen()),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // AI Preferences
-            buildSettingsSectionHeader(
-              context,
-              l10n.settingsAiPreferencesSection,
-              theme,
-            ),
-            buildSettingsCard(
-              theme: theme,
-              child: ListTile(
-                title: Text(
-                  l10n.settingsTrainingPreferences,
-                  style: TextStyle(color: theme.textColor),
-                ),
-                subtitle: Text(
-                  l10n.settingsTrainingPreferencesSubtitle,
-                  style: context.bodySmall,
-                ),
-                trailing: Icon(
-                  Icons.chevron_right,
-                  color: theme.secondaryTextColor,
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    FadeUpPageRoute(page: const UserPreferencesScreen()),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // About
+            // 6) 关于：所有条目合并为一栏「关于 Veloce」页面。
             buildSettingsSectionHeader(
               context,
               l10n.settingsAboutSection,
@@ -755,122 +699,38 @@ class _SettingsScreenState extends State<SettingsScreen>
             ),
             buildSettingsCard(
               theme: theme,
-              child: Column(
-                children: [
-                  ListTile(
-                    title: Text(
-                      l10n.settingsPrivacyPolicy,
-                      style: TextStyle(color: theme.textColor),
-                    ),
-                    subtitle: Text(
-                      l10n.settingsPrivacyPolicySubtitle,
-                      style: context.bodySmall,
-                    ),
-                    trailing: Icon(
-                      Icons.chevron_right,
-                      color: theme.secondaryTextColor,
-                    ),
-                    onTap: () => _openPrivacyPolicy(context),
-                  ),
-                  Divider(color: theme.dividerColor, height: 1),
-                  ListTile(
-                    title: Text(
-                      l10n.settingsVersion,
-                      style: TextStyle(color: theme.textColor),
-                    ),
-                    trailing: Text(
-                      // Dynamic, read from pubspec at runtime (see _loadSettings).
-                      _appVersion.isEmpty
-                          ? l10n.settingsVersionLoading
-                          : _appVersion,
-                      style: TextStyle(color: theme.secondaryTextColor),
-                    ),
-                  ),
-                  Divider(color: theme.dividerColor, height: 1),
-                  ListTile(
-                    title: Text(
-                      l10n.settingsDeveloper,
-                      style: TextStyle(color: theme.textColor),
-                    ),
-                    subtitle: Text(
-                      l10n.settingsDeveloperName,
-                      style: context.bodySmall,
-                    ),
-                  ),
-                  Divider(color: theme.dividerColor, height: 1),
-                  ListTile(
-                    title: Text(
-                      l10n.settingsContactEmail,
-                      style: TextStyle(color: theme.textColor),
-                    ),
-                    subtitle: Text(
-                      PrivacyConsent.developerContactEmail,
-                      style: context.bodySmall,
-                    ),
-                    trailing: Icon(
-                      Icons.content_copy,
-                      color: theme.secondaryTextColor,
-                      size: 20,
-                    ),
-                    onTap: () {
-                      Clipboard.setData(
-                        const ClipboardData(
-                          text: PrivacyConsent.developerContactEmail,
-                        ),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(context.l10n.settingsEmailCopied),
-                          duration: const Duration(seconds: 2),
-                        ),
-                      );
-                    },
-                  ),
-                  Divider(color: theme.dividerColor, height: 1),
-                  ListTile(
-                    key: const Key('settings-github-tile'),
-                    isThreeLine: true,
-                    leading: Icon(Icons.code, color: theme.accentColor),
-                    title: Text(
-                      l10n.settingsGitHub,
-                      style: TextStyle(color: theme.textColor),
-                    ),
-                    subtitle: Text(
-                      l10n.settingsGitHubName,
-                      style: context.bodySmall,
-                    ),
-                    trailing: Icon(
-                      Icons.content_copy,
-                      color: theme.secondaryTextColor,
-                      size: 20,
-                    ),
-                    onTap: () {
-                      Clipboard.setData(
-                        const ClipboardData(
-                          text: 'https://github.com/yhe39658-sudo/veloce',
-                        ),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(context.l10n.settingsGitHubCopied),
-                          duration: const Duration(seconds: 2),
-                        ),
-                      );
-                    },
-                  ),
-                  Divider(color: theme.dividerColor, height: 1),
-                  ListTile(
-                    key: const Key('settings-open-source-credit'),
-                    title: Text(
-                      l10n.settingsOpenSourceCredit,
-                      style: TextStyle(color: theme.textColor),
-                    ),
-                    subtitle: Text(
-                      l10n.settingsBasedOn,
-                      style: context.bodySmall,
-                    ),
-                  ),
-                ],
+              child: ListTile(
+                key: const Key('settings-about-veloce-entry'),
+                leading: Icon(
+                  Icons.info_outline_rounded,
+                  color: theme.accentColor,
+                ),
+                title: Text(
+                  l10n.settingsAboutVeloce,
+                  style: TextStyle(color: theme.textColor),
+                ),
+                subtitle: Text(
+                  l10n.settingsAboutVeloceSubtitle,
+                  style: context.bodySmall,
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_appVersion.isNotEmpty)
+                      Text(
+                        'v$_appVersion',
+                        style: TextStyle(color: theme.secondaryTextColor),
+                      ),
+                    const SizedBox(width: 2),
+                    Icon(Icons.chevron_right, color: theme.secondaryTextColor),
+                  ],
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    FadeUpPageRoute(page: const AboutVeloceScreen()),
+                  );
+                },
               ),
             ),
             const SizedBox(height: 32),
@@ -878,15 +738,6 @@ class _SettingsScreenState extends State<SettingsScreen>
         ),
       ),
     );
-  }
-
-  Future<void> _openPrivacyPolicy(BuildContext context) async {
-    final withdrawn = await Navigator.of(context).push<bool>(
-      FadeUpPageRoute(page: const PrivacyPolicyScreen(allowWithdraw: true)),
-    );
-    if (withdrawn == true && context.mounted) {
-      await showPrivacyConsentDialog(context);
-    }
   }
 
   Future<void> _exportData(AppThemeData theme) async {
@@ -1089,7 +940,6 @@ class _SettingsScreenState extends State<SettingsScreen>
     final instruction = _oemInstruction(manufacturer, l10n);
 
     return [
-      buildSettingsSectionHeader(context, l10n.oemSectionTitle, theme),
       buildSettingsCard(
         theme: theme,
         padding: const EdgeInsets.all(AppDimensions.screenPadding),
@@ -1208,7 +1058,6 @@ class _SettingsScreenState extends State<SettingsScreen>
           ],
         ),
       ),
-      const SizedBox(height: 24),
     ];
   }
 

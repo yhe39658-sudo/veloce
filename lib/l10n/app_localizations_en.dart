@@ -638,7 +638,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSelectTheme => 'Select Theme';
 
   @override
-  String get settingsNotificationSection => 'Notifications';
+  String get settingsNotificationSection => 'Reminders & notifications';
 
   @override
   String get settingsEnableSound => 'Enable Sound';
@@ -696,7 +696,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap the option above and choose \"Allow\" in the system dialog so the timer can keep running in the background';
 
   @override
-  String get settingsDataSection => 'Data Management';
+  String get settingsDataSection => 'Data & background';
 
   @override
   String get settingsExportData => 'Export Data';
@@ -842,6 +842,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsPrivacyPermNotifications =>
       '• Notifications (POST_NOTIFICATIONS): rest-end and idle reminders; requested only when you tap Start Exercise, and denying does not affect basic timing';
+
+  @override
+  String get settingsPrivacyPermExactAlarm =>
+      '• Exact alarms (SCHEDULE_EXACT_ALARM): lets workout reminders fire on time; you can grant it in system settings, and if denied reminders still arrive at an inexact time';
 
   @override
   String get settingsPrivacyPermVibration =>
@@ -2970,7 +2974,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Weight should be between 20 and 300 kg (or leave it empty)';
 
   @override
-  String get settingsProfileSection => 'Personal profile';
+  String get settingsProfileSection => 'My profile';
 
   @override
   String get settingsProfileTitle => 'Personal profile';
@@ -3584,4 +3588,150 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get runningGuideBattery =>
       'Battery allowlist: tap the battery button below to add Veloce';
+
+  @override
+  String get settingsMyProfileTitle => 'My profile';
+
+  @override
+  String get settingsMyProfileSubtitle =>
+      'Profile and AI training preferences in one place';
+
+  @override
+  String get settingsTrainingSection => 'Training';
+
+  @override
+  String get settingsRestReminderGroup => 'Rest reminder';
+
+  @override
+  String get settingsAboutVeloce => 'About Veloce';
+
+  @override
+  String get settingsAboutVeloceSubtitle =>
+      'Version, updates, privacy policy, licenses and credits';
+
+  @override
+  String get profileGenderLabel => 'Sex';
+
+  @override
+  String get profileGenderMale => 'Male';
+
+  @override
+  String get profileGenderFemale => 'Female';
+
+  @override
+  String get aboutCheckUpdate => 'Check for updates';
+
+  @override
+  String get aboutCheckingUpdate => 'Checking for updates…';
+
+  @override
+  String get aboutUpToDate => 'You\'re on the latest version';
+
+  @override
+  String aboutUpdateAvailableTitle(String version) {
+    return 'New version v$version available';
+  }
+
+  @override
+  String aboutUpdateAvailableBody(String current, String latest) {
+    return 'Current version $current, latest $latest. Open GitHub to view and download the update?';
+  }
+
+  @override
+  String get aboutDownloadUpdate => 'Download';
+
+  @override
+  String get aboutUpdateCheckFailed =>
+      'Couldn\'t check for updates. Check your connection and try again';
+
+  @override
+  String get aboutOpenSourceLicenses => 'Open-source licenses';
+
+  @override
+  String get aboutAcknowledgements => 'Acknowledgements';
+
+  @override
+  String get aboutLinkOpenFailed => 'Couldn\'t open link — copied to clipboard';
+
+  @override
+  String get aboutOpenGitHub => 'Open GitHub repository';
+
+  @override
+  String get pfScheduleHeading => 'Schedule';
+
+  @override
+  String get pfScheduleToday => 'Today only';
+
+  @override
+  String get pfScheduleTodayHint =>
+      'Schedule today only; don\'t repeat automatically';
+
+  @override
+  String get pfScheduleWeekly => 'Sync weekly';
+
+  @override
+  String get pfScheduleWeeklyHint =>
+      'Repeat this plan on this weekday every week';
+
+  @override
+  String get pfTransitionRestHeading => 'Rest between exercises';
+
+  @override
+  String get pfTransitionRestHint =>
+      'Set each transition separately; unset ones use the plan default rest';
+
+  @override
+  String get pfTransitionRestPickTitle => 'Set transition rest';
+
+  @override
+  String get aiCardioTargetMissing => 'No cardio target (duration or distance)';
+
+  @override
+  String get caloriesTitle => 'Today\'s energy';
+
+  @override
+  String get caloriesIntake => 'Intake';
+
+  @override
+  String get caloriesExpenditure => 'Burn';
+
+  @override
+  String get caloriesDeficit => 'Deficit';
+
+  @override
+  String caloriesSurplus(int kcal) {
+    return '$kcal kcal surplus';
+  }
+
+  @override
+  String get caloriesEstimateDisclaimer => 'Estimate only';
+
+  @override
+  String caloriesExerciseEstimate(int kcal) {
+    return '≈ $kcal kcal · estimate only';
+  }
+
+  @override
+  String get caloriesProfileIncomplete =>
+      'Complete sex, age, height and weight to estimate';
+
+  @override
+  String get caloriesBmr => 'Basal metabolism';
+
+  @override
+  String get caloriesDailyActivity => 'Daily activity';
+
+  @override
+  String get caloriesWorkout => 'Workout burn';
+
+  @override
+  String get caloriesDailyTotal => 'Daily total burn';
+
+  @override
+  String historyCaloriesEstimate(int kcal) {
+    return '≈ $kcal kcal';
+  }
+
+  @override
+  String get caloriesNeedWeight => 'Add your weight to estimate';
 }

@@ -6,7 +6,7 @@ import '../models/workout_session.dart';
 
 class DatabaseHelper {
   static const _databaseName = 'workout_timer.db';
-  static const _databaseVersion = 10; // v10：跑步记录增加有氧模式（跑步/快走/游泳）
+  static const _databaseVersion = 11; // v11：计划支持动作衔接休息
 
   // 表名常量
   static const tableWorkoutSessions = 'workout_sessions';
@@ -146,9 +146,10 @@ class DatabaseHelper {
           name TEXT NOT NULL,
           target_muscles TEXT NOT NULL,
           estimated_duration INTEGER DEFAULT 30,
-          default_rest_seconds INTEGER NOT NULL DEFAULT 60,
-          repeat_weekday INTEGER,
-          created_at TEXT NOT NULL,
+      default_rest_seconds INTEGER NOT NULL DEFAULT 60,
+      repeat_weekday INTEGER,
+      transition_rest_seconds TEXT,
+      created_at TEXT NOT NULL,
           updated_at TEXT
         )
       ''');
@@ -487,6 +488,13 @@ class DatabaseHelper {
       // v10：RunRecord 增加 mode（running/walking/swimming），旧记录默认 running。
       await db.execute(
         "ALTER TABLE $tableRunRecords ADD COLUMN mode TEXT NOT NULL DEFAULT 'running'",
+      );
+    }
+
+    if (oldVersion < 11 && newVersion >= 11) {
+      // v11：每个动作衔接的过渡休息（JSON int? 数组），空表示沿用计划默认休息。
+      await db.execute(
+        'ALTER TABLE $tableWorkoutPlans ADD COLUMN transition_rest_seconds TEXT',
       );
     }
   }

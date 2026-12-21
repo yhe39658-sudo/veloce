@@ -10,7 +10,10 @@ import '../utils/dimensions.dart';
 import '../theme/build_context_text_styles.dart';
 
 class UserPreferencesScreen extends StatefulWidget {
-  const UserPreferencesScreen({super.key});
+  /// true = 嵌入「我的资料」合并页，不画自己的 AppBar。
+  final bool embedded;
+
+  const UserPreferencesScreen({super.key, this.embedded = false});
 
   @override
   State<UserPreferencesScreen> createState() => _UserPreferencesScreenState();
@@ -237,23 +240,25 @@ class _UserPreferencesScreenState extends State<UserPreferencesScreen> {
 
     return Scaffold(
       backgroundColor: theme.primaryColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          tooltip: l10n.prefCloseTooltip,
-          icon: Icon(Icons.close, color: theme.textColor),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          l10n.prefTitle,
-          style: context.headlineMedium.copyWith(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
-            color: theme.textColor,
-          ),
-        ),
-      ),
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              leading: IconButton(
+                tooltip: l10n.prefCloseTooltip,
+                icon: Icon(Icons.close, color: theme.textColor),
+                onPressed: () => Navigator.pop(context),
+              ),
+              title: Text(
+                l10n.prefTitle,
+                style: context.headlineMedium.copyWith(
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.5,
+                  color: theme.textColor,
+                ),
+              ),
+            ),
       body: _isLoading
           ? Center(child: CircularProgressIndicator(color: theme.accentColor))
           : SingleChildScrollView(

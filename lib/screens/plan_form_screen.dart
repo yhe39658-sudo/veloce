@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 import '../l10n/context_l10n.dart';
+import '../l10n/app_localizations.dart';
 import '../theme/theme_provider.dart';
 import '../utils/dimensions.dart';
 import '../providers/plan_provider.dart';
@@ -39,6 +40,8 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
   List<PrimaryMuscleGroup> _selectedMuscles = [];
   List<PlanExercise> _selectedExercises = [];
   int _defaultRestSeconds = 60;
+  List<int?> _transitionRestSeconds = [];
+  bool _syncWeekly = false;
 
   bool _isSaving = false;
 
@@ -55,10 +58,14 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
       _selectedExercises = List.from(editingPlan.exercises);
       _nameController.text = editingPlan.name;
       _defaultRestSeconds = editingPlan.defaultRestSeconds;
+      _transitionRestSeconds = List<int?>.from(
+        editingPlan.transitionRestSeconds,
+      );
       // 编辑模式默认跳到第3步（确认/微调）
       _currentStep = 2;
     }
     _pageController = PageController(initialPage: _currentStep);
+    _normalizeTransitionRest();
   }
 
   @override
@@ -300,6 +307,7 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                     _selectedExercises.removeWhere(
                       (e) => e.exerciseId == exercise.exerciseId,
                     );
+                    _normalizeTransitionRest();
                   });
                 },
                 child: Container(
@@ -480,6 +488,7 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
     if (result != null && mounted) {
       setState(() {
         _selectedExercises = result;
+        _normalizeTransitionRest();
       });
     }
   }
@@ -605,6 +614,8 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
           // 计划默认休息（未单独设置的动作沿用此值）
           _buildDefaultRestCard(theme),
           const SizedBox(height: 20),
+          _buildTransitionRestCard(theme),
+          if (_selectedExercises.length >= 2) const SizedBox(height: 20),
 
           // 动作列表（可调整组数、单独设置每个动作的休息时长）
           Text(
@@ -623,6 +634,12 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                 setState(() {
                   final item = _selectedExercises.removeAt(oldIndex);
                   _selectedExercises.insert(newIndex, item);
+                  // 动作顺序变了，旧衔接索引不再对应；恢复为默认休息。
+                  _normalizeTransitionRest();
+                  _transitionRestSeconds = List<int?>.filled(
+                    (_selectedExercises.length - 1).clamp(0, 1000),
+                    null,
+                  );
                 });
               },
               itemBuilder: (context, index) {
@@ -644,12 +661,32 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                       _updateExerciseDistance(index, newMeters),
                   onRestPressed: () => _pickExerciseRest(index),
                   onRestReset: () => _clearExerciseRest(index),
-                  onRemove: () =>
-                      setState(() => _selectedExercises.removeAt(index)),
+                  onRemove: () => setState(() {
+                    _selectedExercises.removeAt(index);
+                    if (index < _transitionRestSeconds.length) {
+                      _transitionRestSeconds.removeAt(index);
+                    }
+                    _normalizeTransitionRest();
+                  }),
                 );
               },
             ),
           ),
+          if (!isEditMode) ...[
+            const SizedBox(height: 24),
+            Text(
+              l10n.pfScheduleHeading,
+              style: context.labelLarge.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                _buildScheduleChoice(true, theme, l10n),
+                const SizedBox(width: 10),
+                _buildScheduleChoice(false, theme, l10n),
+              ],
+            ),
+          ],
         ],
       ),
     );
@@ -799,6 +836,182 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
         customRestSeconds: null,
       );
     });
+  }
+
+  void _normalizeTransitionRest() {
+    final needed = (_selectedExercises.length - 1).clamp(0, 1000);
+    while (_transitionRestSeconds.length < needed) {
+      _transitionRestSeconds.add(null);
+    }
+    if (_transitionRestSeconds.length > needed) {
+      _transitionRestSeconds.removeRange(needed, _transitionRestSeconds.length);
+    }
+  }
+
+  Future<void> _pickTransitionRest(int fromIndex) async {
+    final l10n = context.l10n;
+    final current = _transitionRestSeconds[fromIndex] ?? _defaultRestSeconds;
+    await DurationPicker.show(
+      context,
+      initialDurationSeconds: current,
+      title: l10n.pfTransitionRestPickTitle,
+      onDurationSelected: (seconds) {
+        if (!mounted) return;
+        setState(() {
+          if (fromIndex < _transitionRestSeconds.length) {
+            _transitionRestSeconds[fromIndex] = seconds;
+          }
+        });
+      },
+    );
+  }
+
+  void _clearTransitionRest(int fromIndex) {
+    setState(() {
+      if (fromIndex < _transitionRestSeconds.length) {
+        _transitionRestSeconds[fromIndex] = null;
+      }
+    });
+  }
+
+  Widget _buildTransitionRestCard(AppThemeData theme) {
+    final l10n = context.l10n;
+    if (_selectedExercises.length < 2) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.pfTransitionRestHeading,
+          style: context.labelLarge.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.pfTransitionRestHint,
+          style: context.bodySmall.copyWith(color: theme.secondaryTextColor),
+        ),
+        const SizedBox(height: 10),
+        for (int i = 0; i < _selectedExercises.length - 1; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(
+              color: theme.surfaceColorRaised,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+                side: BorderSide(color: theme.dividerColor),
+              ),
+              child: ListTile(
+                key: Key('pf-transition-rest-$i'),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 2,
+                ),
+                title: Text(
+                  '${_selectedExercises[i].name} → ${_selectedExercises[i + 1].name}',
+                  style: context.bodyMedium.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: theme.textColor,
+                  ),
+                ),
+                subtitle: Text(
+                  formatRestDuration(
+                    l10n,
+                    _transitionRestSeconds[i] ?? _defaultRestSeconds,
+                  ),
+                  style: context.bodySmall.copyWith(
+                    color: _transitionRestSeconds[i] == null
+                        ? theme.secondaryTextColor
+                        : theme.accentColor,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_transitionRestSeconds[i] != null)
+                      IconButton(
+                        key: Key('pf-transition-rest-reset-$i'),
+                        tooltip: l10n.pfResetExerciseRest,
+                        icon: Icon(
+                          Icons.restart_alt_rounded,
+                          color: theme.accentColor,
+                          size: 20,
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 32,
+                          minHeight: 32,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: () => _clearTransitionRest(i),
+                      ),
+                    Icon(Icons.chevron_right, color: theme.secondaryTextColor),
+                  ],
+                ),
+                onTap: () => _pickTransitionRest(i),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildScheduleChoice(
+    bool weekly,
+    AppThemeData theme,
+    AppLocalizations l10n,
+  ) {
+    final selected = _syncWeekly == weekly;
+    return Expanded(
+      child: GestureDetector(
+        key: Key(weekly ? 'pf-schedule-weekly' : 'pf-schedule-today'),
+        onTap: () => setState(() => _syncWeekly = weekly),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: selected
+                ? theme.accentColor.withValues(alpha: 0.16)
+                : theme.surfaceColorRaised,
+            borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+            border: Border.all(
+              color: selected ? theme.accentColor : theme.dividerColor,
+              width: selected ? 1.5 : 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    selected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                    size: 16,
+                    color: selected
+                        ? theme.accentColor
+                        : theme.secondaryTextColor,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    weekly ? l10n.pfScheduleWeekly : l10n.pfScheduleToday,
+                    style: context.labelLarge.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: selected ? theme.accentColor : theme.textColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                weekly ? l10n.pfScheduleWeeklyHint : l10n.pfScheduleTodayHint,
+                style: context.bodySmall.copyWith(
+                  color: theme.secondaryTextColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildBottomButton(AppThemeData theme) {
@@ -953,6 +1166,7 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
           updatedAt: DateTime.now(),
           estimatedDuration: estimatedDuration,
           defaultRestSeconds: _defaultRestSeconds,
+          transitionRestSeconds: List<int?>.from(_transitionRestSeconds),
         );
         await planProvider.updatePlan(updatedPlan);
       } else {
@@ -965,8 +1179,18 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
           createdAt: DateTime.now(),
           estimatedDuration: estimatedDuration,
           defaultRestSeconds: _defaultRestSeconds,
+          repeatWeekday: _syncWeekly ? DateTime.now().weekday : null,
+          transitionRestSeconds: List<int?>.from(_transitionRestSeconds),
         );
         await planProvider.createPlan(newPlan);
+        final now = DateTime.now();
+        await planProvider.assignPlanToDate(
+          newPlan.id,
+          DateTime(now.year, now.month, now.day),
+        );
+        if (_syncWeekly) {
+          await planProvider.ensureRecurringOccurrences();
+        }
       }
 
       if (mounted) {

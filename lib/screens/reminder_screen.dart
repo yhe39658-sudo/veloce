@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/context_l10n.dart';
 import '../models/workout_reminder.dart';
@@ -24,11 +25,43 @@ class _ReminderScreenState extends State<ReminderScreen> {
       widget.service ?? WorkoutReminderService();
   List<WorkoutReminder> _reminders = [];
   bool _isLoading = true;
+  final TextEditingController _messageController = TextEditingController();
+  String _customMessage = '';
 
   @override
   void initState() {
     super.initState();
+    _loadCustomMessage();
     _load();
+  }
+
+  Future<void> _loadCustomMessage() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      setState(() {
+        _customMessage = prefs.getString('custom_message') ?? '';
+        _messageController.text = _customMessage;
+      });
+    } catch (e) {
+      debugPrint('Failed to load custom reminder message: $e');
+    }
+  }
+
+  Future<void> _saveCustomMessage(String value) async {
+    _customMessage = value;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('custom_message', value);
+    } catch (e) {
+      debugPrint('Failed to save custom reminder message: $e');
+    }
+  }
+
+  @override
+  void dispose() {
+    _messageController.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -78,6 +111,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
     }
 
     await _service.requestNotificationPermission();
+    await _service.requestExactAlarmPermission();
     try {
       if (existing == null) {
         await _service.addReminder(
@@ -167,96 +201,137 @@ class _ReminderScreenState extends State<ReminderScreen> {
           ),
         ),
       ),
-      body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: theme.accentColor))
-          : _reminders.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.notifications_active_outlined,
-                      size: 56,
-                      color: theme.accentColor,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      l10n.reminderEmptyTitle,
-                      style: context.titleLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.reminderEmptyBody,
-                      textAlign: TextAlign.center,
-                      style: context.bodyMedium.copyWith(
-                        color: theme.secondaryTextColor,
-                      ),
-                    ),
-                  ],
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+            child: TextField(
+              key: const Key('reminder-custom-message-field'),
+              controller: _messageController,
+              style: TextStyle(color: theme.textColor),
+              maxLength: 120,
+              onChanged: _saveCustomMessage,
+              decoration: InputDecoration(
+                labelText: l10n.settingsCustomMessageSection,
+                hintText: l10n.settingsCustomMessageHint,
+                hintStyle: TextStyle(color: theme.secondaryTextColor),
+                filled: true,
+                fillColor: theme.surfaceColorRaised,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+                  borderSide: BorderSide.none,
                 ),
               ),
-            )
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
-              itemCount: _reminders.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, index) {
-                final reminder = _reminders[index];
-                return Material(
-                  key: Key('reminder-item-${reminder.id}'),
-                  color: theme.surfaceColorRaised,
-                  borderRadius: BorderRadius.circular(AppDimensions.radiusXl),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
-                    onTap: () => _openEditor(reminder),
-                    title: Text(
-                      reminder.timeText,
-                      style: context.headlineLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: reminder.enabled
-                            ? theme.textColor
-                            : theme.secondaryTextColor,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    subtitle: Text(
-                      reminder.repeatDaily
-                          ? l10n.reminderDaily
-                          : l10n.reminderOnceOn(
-                              _dateLabel(reminder.date, l10n.reminderOnce),
+            ),
+          ),
+          Expanded(
+            child: _isLoading
+                ? Center(
+                    child: CircularProgressIndicator(color: theme.accentColor),
+                  )
+                : _reminders.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.notifications_active_outlined,
+                            size: 56,
+                            color: theme.accentColor,
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            l10n.reminderEmptyTitle,
+                            style: context.titleLarge.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
-                      style: context.bodySmall.copyWith(
-                        color: theme.secondaryTextColor,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            l10n.reminderEmptyBody,
+                            textAlign: TextAlign.center,
+                            style: context.bodyMedium.copyWith(
+                              color: theme.secondaryTextColor,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Switch(
-                          key: Key('reminder-switch-${reminder.id}'),
-                          value: reminder.enabled,
-                          activeThumbColor: theme.accentColor,
-                          onChanged: (value) => _toggle(reminder, value),
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
+                    itemCount: _reminders.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final reminder = _reminders[index];
+                      return Material(
+                        key: Key('reminder-item-${reminder.id}'),
+                        color: theme.surfaceColorRaised,
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.radiusXl,
                         ),
-                        IconButton(
-                          key: Key('reminder-delete-${reminder.id}'),
-                          tooltip: l10n.reminderDeleteTooltip,
-                          onPressed: () => _delete(reminder),
-                          icon: Icon(
-                            Icons.delete_outline,
-                            color: theme.errorColor,
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.fromLTRB(
+                            16,
+                            6,
+                            8,
+                            6,
+                          ),
+                          onTap: () => _openEditor(reminder),
+                          title: Text(
+                            reminder.timeText,
+                            style: context.headlineLarge.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: reminder.enabled
+                                  ? theme.textColor
+                                  : theme.secondaryTextColor,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                          subtitle: Text(
+                            reminder.repeatDaily
+                                ? l10n.reminderDaily
+                                : l10n.reminderOnceOn(
+                                    _dateLabel(
+                                      reminder.date,
+                                      l10n.reminderOnce,
+                                    ),
+                                  ),
+                            style: context.bodySmall.copyWith(
+                              color: theme.secondaryTextColor,
+                            ),
+                          ),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Switch(
+                                key: Key('reminder-switch-${reminder.id}'),
+                                value: reminder.enabled,
+                                activeThumbColor: theme.accentColor,
+                                onChanged: (value) => _toggle(reminder, value),
+                              ),
+                              IconButton(
+                                key: Key('reminder-delete-${reminder.id}'),
+                                tooltip: l10n.reminderDeleteTooltip,
+                                onPressed: () => _delete(reminder),
+                                icon: Icon(
+                                  Icons.delete_outline,
+                                  color: theme.errorColor,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('reminder-add-button'),
         onPressed: () => _openEditor(),

@@ -993,6 +993,11 @@ class _TrainingWidgetState extends State<TrainingWidget>
               if (_isPlanMode) {
                 // 在 completeSet 之前捕获当前动作和组号（刚完成的）
                 final completedExercise = progressProvider.currentExercise;
+                final completedIndex = progressProvider.currentExerciseIndex;
+                final isLastSet =
+                    completedExercise != null &&
+                    progressProvider.currentSetInExercise + 1 >=
+                        completedExercise.effectiveSets;
                 // 休息时长也必须在 completeSet 之前取：最后一组完成后
                 // currentExercise 会切到下一个动作，但这次休息属于刚完成的动作。
                 final plan = progressProvider.currentPlan;
@@ -1007,7 +1012,12 @@ class _TrainingWidgetState extends State<TrainingWidget>
                   training.endWorkout();
                   return;
                 }
-                training.startRest(durationSeconds: restSeconds);
+                // 同一动作的组间休息保持原规则；做完该动作最后一组、
+                // 切换到下一动作前，用「动作之间的休息」（未单独设则默认）。
+                final effectiveRest = isLastSet && plan != null
+                    ? plan.transitionRestSecondsFor(completedIndex)
+                    : restSeconds;
+                training.startRest(durationSeconds: effectiveRest);
               } else {
                 training.startRest();
               }

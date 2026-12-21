@@ -5,6 +5,20 @@ import 'muscle_group.dart';
 /// [PlanExercise.copyWith] 的「未传参」哨兵：区分「不传，保留原值」与「显式传 null，清空覆盖」。
 const Object _unsetCustomRestSeconds = Object();
 
+List<int?> _parseTransitionRestList(dynamic raw) {
+  if (raw is! List) return const [];
+  return raw.map((e) => e == null ? null : (e as num).toInt()).toList();
+}
+
+List<int?> _parseTransitionRestString(dynamic raw) {
+  if (raw is! String || raw.isEmpty) return const [];
+  try {
+    return _parseTransitionRestList(jsonDecode(raw));
+  } catch (_) {
+    return const [];
+  }
+}
+
 /// 计划中的动作配置
 class PlanExercise {
   final String exerciseId;
@@ -204,6 +218,8 @@ class WorkoutPlan {
   final int estimatedDuration; // 分钟
   final int defaultRestSeconds; // 计划默认休息秒数（动作未单独设置时沿用）
   final int? repeatWeekday; // 每周循环的星期几（1=周一..7=周日）；null=只按排期日期
+  /// 动作衔接休息：索引 i 表示动作 i → i+1 的休息秒数；null 用计划默认休息。
+  final List<int?> transitionRestSeconds;
 
   const WorkoutPlan({
     required this.id,
@@ -215,6 +231,7 @@ class WorkoutPlan {
     this.estimatedDuration = 30,
     this.defaultRestSeconds = 60,
     this.repeatWeekday,
+    this.transitionRestSeconds = const [],
   });
 
   /// 获取总组数
@@ -228,6 +245,14 @@ class WorkoutPlan {
   /// 某个动作实际使用的休息秒数（动作覆盖优先，否则用计划默认值）
   int restSecondsFor(PlanExercise exercise) =>
       exercise.effectiveRestSeconds(defaultRestSeconds);
+
+  /// 从动作 [fromIndex] 做完切到下一个动作前的休息秒数。
+  int transitionRestSecondsFor(int fromIndex) {
+    if (fromIndex >= 0 && fromIndex < transitionRestSeconds.length) {
+      return transitionRestSeconds[fromIndex] ?? defaultRestSeconds;
+    }
+    return defaultRestSeconds;
+  }
 
   /// 从JSON解析
   factory WorkoutPlan.fromJson(Map<String, dynamic> json) {
@@ -268,6 +293,9 @@ class WorkoutPlan {
           60,
       repeatWeekday:
           json['repeatWeekday'] as int? ?? json['repeat_weekday'] as int?,
+      transitionRestSeconds: _parseTransitionRestList(
+        json['transitionRestSeconds'],
+      ),
     );
   }
 
@@ -283,6 +311,7 @@ class WorkoutPlan {
       'estimatedDuration': estimatedDuration,
       'defaultRestSeconds': defaultRestSeconds,
       'repeatWeekday': repeatWeekday,
+      'transitionRestSeconds': transitionRestSeconds,
     };
   }
 
@@ -315,6 +344,9 @@ class WorkoutPlan {
       estimatedDuration: map['estimated_duration'] as int? ?? 30,
       defaultRestSeconds: map['default_rest_seconds'] as int? ?? 60,
       repeatWeekday: map['repeat_weekday'] as int?,
+      transitionRestSeconds: _parseTransitionRestString(
+        map['transition_rest_seconds'],
+      ),
     );
   }
 
@@ -327,6 +359,7 @@ class WorkoutPlan {
       'estimated_duration': estimatedDuration,
       'default_rest_seconds': defaultRestSeconds,
       'repeat_weekday': repeatWeekday,
+      'transition_rest_seconds': jsonEncode(transitionRestSeconds),
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
     };
@@ -343,6 +376,7 @@ class WorkoutPlan {
     int? estimatedDuration,
     int? defaultRestSeconds,
     int? repeatWeekday,
+    List<int?>? transitionRestSeconds,
   }) {
     return WorkoutPlan(
       id: id ?? this.id,
@@ -354,6 +388,8 @@ class WorkoutPlan {
       estimatedDuration: estimatedDuration ?? this.estimatedDuration,
       defaultRestSeconds: defaultRestSeconds ?? this.defaultRestSeconds,
       repeatWeekday: repeatWeekday ?? this.repeatWeekday,
+      transitionRestSeconds:
+          transitionRestSeconds ?? this.transitionRestSeconds,
     );
   }
 

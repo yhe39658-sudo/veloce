@@ -191,6 +191,19 @@ class PlanProvider extends ChangeNotifier {
     }
   }
 
+  /// 手动新建「每周同步」后补齐未来排期（不触发 ExerciseService 资产加载）。
+  Future<void> ensureRecurringOccurrences() async {
+    try {
+      await _repository.ensureRecurringOccurrences(
+        weeksAhead: weeklyRecurrenceWeeks,
+      );
+      await loadMonthPlans(DateTime.now());
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Error ensuring recurring occurrences: $e');
+    }
+  }
+
   /// 从日期移除计划
   Future<void> removePlanFromDate(String planId, DateTime date) async {
     try {
@@ -214,8 +227,9 @@ class PlanProvider extends ChangeNotifier {
   Future<List<String>> importWeeklyPlanWithMatches(
     WeeklyPlanImport weeklyPlan,
     DateTime startDate,
-    Map<String, Exercise> manualSelections,
-  ) async {
+    Map<String, Exercise> manualSelections, {
+    bool repeatWeekly = true,
+  }) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
@@ -245,6 +259,12 @@ class PlanProvider extends ChangeNotifier {
                 exercise: manual,
                 targetSets: exerciseEntry.targetSets,
                 targetReps: exerciseEntry.targetReps,
+                targetDurationMinutes: manual.isCardio
+                    ? exerciseEntry.targetDurationMinutes
+                    : null,
+                targetDistanceMeters: manual.isCardio
+                    ? exerciseEntry.targetDistanceMeters
+                    : null,
                 order: matchedExercises.length,
               ),
             );
@@ -264,6 +284,12 @@ class PlanProvider extends ChangeNotifier {
                 exercise: resolvedExercise,
                 targetSets: exerciseEntry.targetSets,
                 targetReps: exerciseEntry.targetReps,
+                targetDurationMinutes: resolvedExercise.isCardio
+                    ? exerciseEntry.targetDurationMinutes
+                    : null,
+                targetDistanceMeters: resolvedExercise.isCardio
+                    ? exerciseEntry.targetDistanceMeters
+                    : null,
                 order: matchedExercises.length,
               ),
             );
@@ -275,6 +301,8 @@ class PlanProvider extends ChangeNotifier {
                 unmatchedName: exerciseEntry.exerciseName,
                 targetSets: exerciseEntry.targetSets,
                 targetReps: exerciseEntry.targetReps,
+                targetDurationMinutes: exerciseEntry.targetDurationMinutes,
+                targetDistanceMeters: exerciseEntry.targetDistanceMeters,
                 order: matchedExercises.length,
               ),
             );
@@ -294,7 +322,7 @@ class PlanProvider extends ChangeNotifier {
           targetMuscles: targetMuscles,
           exercises: matchedExercises,
           createdAt: DateTime.now(),
-          repeatWeekday: dayPlan.dayOfWeek,
+          repeatWeekday: repeatWeekly ? dayPlan.dayOfWeek : null,
         );
 
         plans.add(plan);
@@ -304,12 +332,13 @@ class PlanProvider extends ChangeNotifier {
       final createdIds = await _repository.batchCreatePlansWithCalendar(
         plans,
         dates,
-        repeatWeeks: weeklyRecurrenceWeeks,
+        repeatWeeks: repeatWeekly ? weeklyRecurrenceWeeks : 1,
       );
 
       _plans.insertAll(0, plans);
       for (int i = 0; i < plans.length; i++) {
-        for (int week = 0; week < weeklyRecurrenceWeeks; week++) {
+        final weeks = repeatWeekly ? weeklyRecurrenceWeeks : 1;
+        for (int week = 0; week < weeks; week++) {
           final key = _dateToKey(dates[i].add(Duration(days: 7 * week)));
           final dayPlans = _calendarPlans.putIfAbsent(key, () => []);
           if (!dayPlans.any((p) => p.id == plans[i].id)) {

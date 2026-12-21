@@ -616,7 +616,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTitle => '设置';
 
   @override
-  String get settingsAppearanceSection => '外观设置';
+  String get settingsAppearanceSection => '外观';
 
   @override
   String get settingsDarkMode => '深色模式';
@@ -628,7 +628,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSelectTheme => '选择主题';
 
   @override
-  String get settingsNotificationSection => '通知设置';
+  String get settingsNotificationSection => '提醒与通知';
 
   @override
   String get settingsEnableSound => '启用声音';
@@ -683,7 +683,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '点击上方选项，在弹出的系统对话框中选择\"允许\"，以确保计时器在后台正常运行';
 
   @override
-  String get settingsDataSection => '数据管理';
+  String get settingsDataSection => '数据与后台';
 
   @override
   String get settingsExportData => '导出数据';
@@ -824,6 +824,10 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settingsPrivacyPermNotifications =>
       '• 通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时';
+
+  @override
+  String get settingsPrivacyPermExactAlarm =>
+      '• 精确闹钟（SCHEDULE_EXACT_ALARM）：用于让健身提醒尽量准点触发；可在系统设置中授权，拒绝时提醒会以不精确时间送达';
 
   @override
   String get settingsPrivacyPermVibration => '• 振动（VIBRATE）：用于休息结束时的振动提醒';
@@ -2893,7 +2897,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileInvalidWeight => '体重请填 20–300 kg 之间（也可以留空）';
 
   @override
-  String get settingsProfileSection => '个人资料';
+  String get settingsProfileSection => '我的资料';
 
   @override
   String get settingsProfileTitle => '个人资料';
@@ -3485,4 +3489,143 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runningGuideBattery => '电池优化白名单：点下方按钮，把 Veloce 加进白名单';
+
+  @override
+  String get settingsMyProfileTitle => '我的资料';
+
+  @override
+  String get settingsMyProfileSubtitle => '个人资料与 AI 训练偏好，一页管理';
+
+  @override
+  String get settingsTrainingSection => '训练';
+
+  @override
+  String get settingsRestReminderGroup => '休息提醒';
+
+  @override
+  String get settingsAboutVeloce => '关于 Veloce';
+
+  @override
+  String get settingsAboutVeloceSubtitle => '版本、更新、隐私政策、开源许可与致谢';
+
+  @override
+  String get profileGenderLabel => '性别';
+
+  @override
+  String get profileGenderMale => '男';
+
+  @override
+  String get profileGenderFemale => '女';
+
+  @override
+  String get aboutCheckUpdate => '检查更新';
+
+  @override
+  String get aboutCheckingUpdate => '正在检查更新…';
+
+  @override
+  String get aboutUpToDate => '已是最新版本';
+
+  @override
+  String aboutUpdateAvailableTitle(String version) {
+    return '发现新版本 v$version';
+  }
+
+  @override
+  String aboutUpdateAvailableBody(String current, String latest) {
+    return '当前版本 $current，最新版本 $latest。前往 GitHub 查看并下载更新？';
+  }
+
+  @override
+  String get aboutDownloadUpdate => '前往下载';
+
+  @override
+  String get aboutUpdateCheckFailed => '检查更新失败，请检查网络后重试';
+
+  @override
+  String get aboutOpenSourceLicenses => '开源许可';
+
+  @override
+  String get aboutAcknowledgements => '致谢';
+
+  @override
+  String get aboutLinkOpenFailed => '无法打开链接，已复制到剪贴板';
+
+  @override
+  String get aboutOpenGitHub => '打开 GitHub 仓库';
+
+  @override
+  String get pfScheduleHeading => '排期方式';
+
+  @override
+  String get pfScheduleToday => '只今天';
+
+  @override
+  String get pfScheduleTodayHint => '只安排今天，不自动重复';
+
+  @override
+  String get pfScheduleWeekly => '每周同步';
+
+  @override
+  String get pfScheduleWeeklyHint => '以后每周的今天都按这个计划练';
+
+  @override
+  String get pfTransitionRestHeading => '动作之间的休息';
+
+  @override
+  String get pfTransitionRestHint => '每个动作衔接可单独设置，没设的沿用计划默认休息';
+
+  @override
+  String get pfTransitionRestPickTitle => '设置过渡休息时长';
+
+  @override
+  String get aiCardioTargetMissing => '未填有氧目标（时长或距离）';
+
+  @override
+  String get caloriesTitle => '今日热量';
+
+  @override
+  String get caloriesIntake => '摄入';
+
+  @override
+  String get caloriesExpenditure => '消耗';
+
+  @override
+  String get caloriesDeficit => '缺口';
+
+  @override
+  String caloriesSurplus(int kcal) {
+    return '盈余 $kcal 千卡';
+  }
+
+  @override
+  String get caloriesEstimateDisclaimer => '估算，仅供参考';
+
+  @override
+  String caloriesExerciseEstimate(int kcal) {
+    return '约 $kcal 千卡 · 估算，仅供参考';
+  }
+
+  @override
+  String get caloriesProfileIncomplete => '完善性别、年龄、身高、体重后估算';
+
+  @override
+  String get caloriesBmr => '基础代谢';
+
+  @override
+  String get caloriesDailyActivity => '日常活动';
+
+  @override
+  String get caloriesWorkout => '训练消耗';
+
+  @override
+  String get caloriesDailyTotal => '每日总消耗';
+
+  @override
+  String historyCaloriesEstimate(int kcal) {
+    return '约 $kcal 千卡';
+  }
+
+  @override
+  String get caloriesNeedWeight => '完善体重后估算';
 }

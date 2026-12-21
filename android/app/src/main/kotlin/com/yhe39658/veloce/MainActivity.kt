@@ -157,6 +157,24 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(opened)
                 }
+                "openUrl" -> {
+                    val url = call.argument<String>("url")
+                    val opened = try {
+                        if (url.isNullOrBlank() || !url.startsWith("https://github.com/")) {
+                            false
+                        } else {
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            startActivity(intent)
+                            true
+                        }
+                    } catch (e: Exception) {
+                        android.util.Log.d("MainActivity", "openUrl failed: ${e.message}")
+                        false
+                    }
+                    result.success(opened)
+                }
                 else -> result.notImplemented()
             }
         }

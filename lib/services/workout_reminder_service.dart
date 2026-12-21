@@ -69,6 +69,10 @@ class WorkoutReminderService {
     await _notifications.requestPermissions();
   }
 
+  Future<void> requestExactAlarmPermission() async {
+    await _notifications.requestExactAlarmPermission();
+  }
+
   Future<bool> _scheduleIfNeeded(WorkoutReminder reminder) async {
     final id = notificationIdFor(reminder.id);
     await _notifications.cancelWorkoutReminder(notificationId: id);
