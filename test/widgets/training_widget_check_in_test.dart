@@ -116,6 +116,26 @@ void main() {
     training.resetWorkout();
     await tester.pump();
   });
+
+  testWidgets('360 宽窄屏：顶部标题与工具/计划按钮不重合，标题不会被裁掉', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await pumpTraining(tester);
+
+    final title = find.text('训练计时器');
+    final tools = find.byKey(const Key('training-tools-button'));
+    final plan = find.text('选计划');
+    expect(title, findsOneWidget);
+    expect(tools, findsOneWidget);
+    expect(plan, findsOneWidget);
+    final titleRect = tester.getRect(title);
+    final toolsRect = tester.getRect(tools);
+    final planRect = tester.getRect(plan);
+    expect(titleRect.overlaps(toolsRect), isFalse);
+    expect(titleRect.overlaps(planRect), isFalse);
+    expect(titleRect.width, greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
 }
 
 class _NoopNotificationService extends NotificationService {

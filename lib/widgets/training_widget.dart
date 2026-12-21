@@ -303,115 +303,108 @@ class _TrainingWidgetState extends State<TrainingWidget>
       padding: const EdgeInsets.only(top: 12, bottom: 12, left: 20, right: 16),
       child: SizedBox(
         height: 48,
-        child: Stack(
+        child: Row(
           children: [
-            // 居中标题
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'VELOCE',
+            // 每日训练签到（手动点；点「开始运动」也会自动签）
+            if (checkInProvider != null) ...[
+              _buildCheckInButton(checkInProvider, theme),
+              const SizedBox(width: 4),
+            ],
+            // 标题占用左右按钮之间的剩余宽度：空间不足时等比缩小，
+            // 绝不再用 Stack 居中导致和右上角「工具 / 选计划」重叠。
+            Expanded(
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'VELOCE',
+                        style: context.labelLarge.copyWith(
+                          fontSize: 9,
+                          height: 1.0,
+                          letterSpacing: 3.2,
+                          fontWeight: FontWeight.w800,
+                          color: theme.accentColor,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        context.l10n.navTimer,
+                        style: context.headlineMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 4),
+            // 右上角：工具 + 计划入口
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextButton(
+                  key: const Key('training-tools-button'),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const IntervalTimerScreen(),
+                    ),
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.accentColor,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    minimumSize: const Size(0, 36),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    context.l10n.toolsTitle,
                     style: context.labelLarge.copyWith(
-                      fontSize: 9,
-                      height: 1.0,
-                      letterSpacing: 3.2,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: theme.accentColor,
                     ),
                   ),
-                  const SizedBox(height: 3),
-                  Text(
-                    context.l10n.navTimer,
-                    style: context.headlineMedium.copyWith(
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.4,
+                ),
+                const SizedBox(width: 2),
+                Badge(
+                  isLabelVisible: !_planSelectorOpened,
+                  backgroundColor: theme.accentColor,
+                  child: TextButton.icon(
+                    onPressed: () => _showPlanSelector(
+                      theme,
+                      planProvider,
+                      progressProvider,
+                    ),
+                    style: TextButton.styleFrom(
+                      backgroundColor: _isPlanMode
+                          ? theme.accentColor.withValues(alpha: 0.15)
+                          : theme.surfaceColorRaised.withValues(alpha: 0.62),
+                      side: BorderSide(
+                        color: theme.accentColor.withValues(alpha: 0.22),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      minimumSize: const Size(0, 36),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    icon: Icon(
+                      Icons.playlist_add_check,
+                      size: 18,
+                      color: theme.accentColor,
+                    ),
+                    label: Text(
+                      context.l10n.trainingPlanAction,
+                      style: context.labelLarge.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: theme.accentColor,
+                      ),
                     ),
                   ),
-                ],
-              ),
-            ),
-            // 每日训练签到（手动点；点「开始运动」也会自动签）
-            if (checkInProvider != null)
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                child: Center(
-                  child: _buildCheckInButton(checkInProvider, theme),
                 ),
-              ),
-            // 右上角计划入口
-            Positioned(
-              right: 0,
-              top: 0,
-              bottom: 0,
-              child: Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextButton(
-                      key: const Key('training-tools-button'),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const IntervalTimerScreen(),
-                        ),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: theme.accentColor,
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        minimumSize: const Size(0, 36),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: Text(
-                        context.l10n.toolsTitle,
-                        style: context.labelLarge.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: theme.accentColor,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 2),
-                    Badge(
-                      isLabelVisible: !_planSelectorOpened,
-                      backgroundColor: theme.accentColor,
-                      child: TextButton.icon(
-                        onPressed: () => _showPlanSelector(
-                          theme,
-                          planProvider,
-                          progressProvider,
-                        ),
-                        style: TextButton.styleFrom(
-                          backgroundColor: _isPlanMode
-                              ? theme.accentColor.withValues(alpha: 0.15)
-                              : theme.surfaceColorRaised.withValues(
-                                  alpha: 0.62,
-                                ),
-                          side: BorderSide(
-                            color: theme.accentColor.withValues(alpha: 0.22),
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          minimumSize: const Size(0, 36),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        icon: Icon(
-                          Icons.playlist_add_check,
-                          size: 18,
-                          color: theme.accentColor,
-                        ),
-                        label: Text(
-                          context.l10n.trainingPlanAction,
-                          style: context.labelLarge.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: theme.accentColor,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              ],
             ),
           ],
         ),
