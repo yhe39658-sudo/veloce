@@ -42,6 +42,86 @@ void main() {
   });
 
   group('文字计划 → JSON', () {
+    test('老大原文：逐天拆开、组间休息/平板秒数/有氧距离/休息日均正确', () {
+      const ownerText = '''周一：上肢推 + 核心
+标准俯卧撑： 4 组｜组间休 2分钟
+窄距俯卧撑： 3 组 × 12 次｜组间休 1.5分钟
+平板支撑：3 组 × 60 秒｜组间休 60 秒
+死虫式：3 组 × 15 次/侧｜组间休 60 秒
+周二：休息日
+周三：背部 + 二头 + 核心
+引体向上： 5 组｜组间休 2分钟
+仰卧划船 ： 4 组 × 12 次｜组间休 2 分钟
+引体向上离心下放： 3 组 × 4 次｜组间休 2分钟
+死虫式： 3 组 × 每侧 12 次｜组间休 60 秒
+周四：下肢训练日
+标准深蹲： 4 组 × 20 次｜组间休 60秒
+保加利亚分腿蹲： 3 组 × 12 次/侧｜组间休 60 秒
+单腿臀桥： 3 组 × 15 次/侧｜组间休 60 秒
+行进弓步： 3 组 × 12 次/侧｜组间休 90 秒
+周五：完全休息日
+周六：跑步与心肺耐力日
+3 公里稳跑''';
+      final result = parsePlanTextToWeeklyJson(ownerText);
+      expect(result, isNotNull);
+      final days = result!['days'] as List<dynamic>;
+      expect(days.map((d) => d['dayOfWeek']), [1, 3, 4, 6]);
+      expect((result['name'] as String).isNotEmpty, isTrue);
+
+      final monday = days[0] as Map<String, dynamic>;
+      final monExercises = monday['exercises'] as List<dynamic>;
+      expect(monExercises[0], containsPair('exerciseName', '标准俯卧撑'));
+      expect(monExercises[0], containsPair('targetSets', 4));
+      expect(monExercises[0], containsPair('customRestSeconds', 120));
+      expect(monExercises[1], containsPair('targetSets', 3));
+      expect(monExercises[1], containsPair('targetReps', 12));
+      expect(monExercises[1], containsPair('customRestSeconds', 90));
+      expect(monExercises[2], containsPair('targetSets', 3));
+      expect(monExercises[2], containsPair('targetSecondsPerSet', 60));
+      expect(monExercises[2], containsPair('customRestSeconds', 60));
+      expect(monExercises[3], containsPair('targetReps', 15));
+      expect(monExercises[3], containsPair('customRestSeconds', 60));
+
+      final wednesday = days[1] as Map<String, dynamic>;
+      final wedExercises = wednesday['exercises'] as List<dynamic>;
+      expect(wedExercises[0], containsPair('targetSets', 5));
+      expect(wedExercises[0], containsPair('customRestSeconds', 120));
+      expect(wedExercises[1], containsPair('targetSets', 4));
+      expect(wedExercises[1], containsPair('targetReps', 12));
+      expect(wedExercises[1], containsPair('customRestSeconds', 120));
+      expect(wedExercises[2], containsPair('targetReps', 4));
+      expect(wedExercises[2], containsPair('customRestSeconds', 120));
+      expect(wedExercises[3], containsPair('targetReps', 12));
+      expect(wedExercises[3], containsPair('customRestSeconds', 60));
+
+      final thursday = days[2] as Map<String, dynamic>;
+      final thuExercises = thursday['exercises'] as List<dynamic>;
+      expect(thuExercises[0], containsPair('targetReps', 20));
+      expect(thuExercises[0], containsPair('customRestSeconds', 60));
+      expect(thuExercises[1], containsPair('targetSets', 3));
+      expect(thuExercises[1], containsPair('targetReps', 12));
+      expect(thuExercises[2], containsPair('targetReps', 15));
+      expect(thuExercises[3], containsPair('customRestSeconds', 90));
+      expect((thuExercises[1] as Map)['targetSecondsPerSet'], isNull);
+
+      final saturday = days[3] as Map<String, dynamic>;
+      expect(saturday['targetMuscles'], contains('cardio'));
+      final satExercises = saturday['exercises'] as List<dynamic>;
+      expect(satExercises, hasLength(1));
+      expect(satExercises[0], containsPair('exerciseName', 'Outdoor Running'));
+      expect(satExercises[0], containsPair('targetDistanceMeters', 3000.0));
+      expect((satExercises[0] as Map).containsKey('targetSets'), isFalse);
+
+      final parsed = WeeklyPlanImport.fromJson(result);
+      expect(parsed.days.map((d) => d.dayOfWeek), [1, 3, 4, 6]);
+      expect(parsed.days[0].exercises[0].customRestSeconds, 120);
+      expect(parsed.days[0].exercises[2].targetSecondsPerSet, 60);
+      expect(parsed.days[3].exercises[0].targetDistanceMeters, 3000);
+      // 周二、周五是休息日：没有生成训练日。
+      expect(parsed.days.map((d) => d.dayOfWeek), isNot(contains(2)));
+      expect(parsed.days.map((d) => d.dayOfWeek), isNot(contains(5)));
+    });
+
     test('中文周计划：周几、动作、组数×次数、休息日、计划名都能识别', () {
       const text = '''
 一周三分化训练计划

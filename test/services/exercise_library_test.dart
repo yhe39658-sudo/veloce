@@ -15,7 +15,7 @@ List<dynamic> _readList(String path) =>
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('常用动作库（精选 100 条）', () {
+  group('常用动作库（精选 150 条）', () {
     late List<dynamic> exercises;
     late Map<String, dynamic> namesZh;
     late Map<String, dynamic> stepsZh;
@@ -26,8 +26,8 @@ void main() {
       stepsZh = _readJson('assets/data/instruction_translations.json');
     });
 
-    test('8 大类都有，数量在 80–100 内且为预期的 100 条', () {
-      expect(exercises, hasLength(100));
+    test('8 大类都有，总数与分类数量为预期的 150 条', () {
+      expect(exercises, hasLength(150));
       final counts = <String, int>{};
       for (final raw in exercises) {
         final e = raw as Map<String, dynamic>;
@@ -35,12 +35,12 @@ void main() {
         counts[category] = (counts[category] ?? 0) + 1;
       }
       expect(counts, {
-        'chest': 12,
-        'back': 12,
-        'shoulders': 10,
-        'arms': 14,
-        'legs': 23,
-        'core': 10,
+        'chest': 19,
+        'back': 17,
+        'shoulders': 16,
+        'arms': 20,
+        'legs': 38,
+        'core': 21,
         'cardio': 15,
         'other': 4,
       });
@@ -48,7 +48,7 @@ void main() {
     });
 
     test('中文名 100% 覆盖（包含原来缺的 Plank 等）', () {
-      expect(namesZh, hasLength(100));
+      expect(namesZh, hasLength(150));
       for (final raw in exercises) {
         final name = (raw as Map<String, dynamic>)['name'] as String;
         expect(namesZh[name], isA<String>(), reason: '$name 缺中文名');
@@ -58,7 +58,7 @@ void main() {
     });
 
     test('中文训练指导 100% 覆盖，且每条与英文步骤一一对应', () {
-      expect(stepsZh, hasLength(100));
+      expect(stepsZh, hasLength(150));
       var totalSteps = 0;
       for (final raw in exercises) {
         final e = raw as Map<String, dynamic>;
@@ -161,9 +161,9 @@ void main() {
       expect(e.tags, contains('strength'));
     });
 
-    test('ExerciseService 实际加载后：100 条、类别/指导均可用', () async {
+    test('ExerciseService 实际加载后：150 条、类别/指导均可用', () async {
       await ExerciseService.loadExercises();
-      expect(ExerciseService.exercises, hasLength(100));
+      expect(ExerciseService.exercises, hasLength(150));
       expect(
         ExerciseService.exercises.every((e) => e.instructions.isNotEmpty),
         isTrue,
@@ -190,12 +190,44 @@ void main() {
       );
       // 旧计划/旧记录引用的动作仍能解析（不在选择器展示，但保留兼容）。
       expect(ExerciseService.exercises.every((e) => e.isCurated), isTrue);
-      expect(ExerciseService.allExercises, hasLength(883));
+      expect(ExerciseService.allExercises, hasLength(885));
       final legacyLeg = ExerciseService.allExercises.firstWhere(
         (e) => e.id == '3_4_Sit-Up',
       );
       expect(legacyLeg.isCurated, isFalse);
       expect(legacyLeg.nameZh, isNotNull);
+    });
+
+    test('扩库后包含老大计划里搜不到的 6 个动作，图片来自 free-exercise-db', () {
+      expect(exercises, hasLength(150));
+      final ids = <String>[];
+      final zhNames = <String>[];
+      for (final raw in exercises) {
+        final e = raw as Map<String, dynamic>;
+        ids.add(e['id'] as String);
+        zhNames.add(namesZh[e['name']] as String);
+      }
+      expect(ids.toSet(), hasLength(150));
+      expect(
+        zhNames,
+        containsAll(['保加利亚分腿蹲', '仰卧划船', '窄距俯卧撑', '引体向上离心下放', '单腿臀桥', '行进弓步']),
+      );
+      for (final id in [
+        'bulgarian_split_squat',
+        'Inverted_Row',
+        'Push-Ups_-_Close_Triceps_Position',
+        'negative_pull_up',
+        'Single_Leg_Glute_Bridge',
+        'Bodyweight_Walking_Lunge',
+      ]) {
+        final e =
+            exercises.firstWhere(
+                  (raw) => (raw as Map<String, dynamic>)['id'] == id,
+                )
+                as Map<String, dynamic>;
+        expect((e['images'] as List), isNotEmpty, reason: id);
+        expect((e['images'][0] as String).endsWith('.jpg'), isTrue, reason: id);
+      }
     });
   });
 }

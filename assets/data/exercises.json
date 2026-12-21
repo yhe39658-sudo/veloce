@@ -31,7 +31,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Barbell Incline Bench Press - Medium Grip",
@@ -65,7 +66,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Bench Press",
@@ -99,7 +101,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Incline Dumbbell Press",
@@ -135,7 +138,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Flyes",
@@ -166,7 +170,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Pushups",
@@ -199,7 +204,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Incline Push-Up",
@@ -231,7 +237,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Cable Crossover",
@@ -264,7 +271,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Butterfly",
@@ -295,7 +303,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dips - Chest Version",
@@ -328,7 +337,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Plyo Push-up",
@@ -363,7 +373,8 @@
     "movementPattern": "push",
     "tags": [
       "plyometrics"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Chest And Front Of Shoulder Stretch",
@@ -394,7 +405,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Bent Over Barbell Row",
@@ -428,7 +440,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Pullups",
@@ -462,7 +475,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Chin-Up",
@@ -497,7 +511,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Wide-Grip Lat Pulldown",
@@ -533,7 +548,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Seated Cable Rows",
@@ -568,7 +584,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "One-Arm Dumbbell Row",
@@ -605,7 +622,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Bent Over Two-Dumbbell Row",
@@ -639,7 +657,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "T-Bar Row with Handle",
@@ -673,7 +692,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Straight-Arm Pulldown",
@@ -704,7 +724,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Shrug",
@@ -734,7 +755,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Middle Back Stretch",
@@ -766,7 +788,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Dumbbell Incline Row",
@@ -801,7 +824,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Barbell Shoulder Press",
@@ -835,7 +859,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Shoulder Press",
@@ -869,7 +894,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Seated Dumbbell Press",
@@ -903,7 +929,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Arnold Dumbbell Press",
@@ -936,7 +963,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Side Lateral Raise",
@@ -966,7 +994,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Front Dumbbell Raise",
@@ -996,7 +1025,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Reverse Flyes",
@@ -1028,7 +1058,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Face Pull",
@@ -1057,7 +1088,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Upright Barbell Row",
@@ -1089,7 +1121,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Shoulder Stretch",
@@ -1116,7 +1149,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Barbell Curl",
@@ -1149,7 +1183,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Bicep Curl",
@@ -1181,7 +1216,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Alternate Hammer Curl",
@@ -1215,7 +1251,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Alternate Bicep Curl",
@@ -1248,7 +1285,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Concentration Curls",
@@ -1281,7 +1319,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Preacher Curl",
@@ -1312,7 +1351,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Standing Biceps Cable Curl",
@@ -1342,7 +1382,8 @@
     "movementPattern": "pull",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Close-Grip Barbell Bench Press",
@@ -1376,7 +1417,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Bench Dips",
@@ -1409,7 +1451,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Triceps Pushdown",
@@ -1440,7 +1483,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dips - Triceps Version",
@@ -1473,7 +1517,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Machine Triceps Extension",
@@ -1503,7 +1548,8 @@
     "movementPattern": "push",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Triceps Stretch",
@@ -1532,7 +1578,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Farmer's Walk",
@@ -1568,7 +1615,8 @@
     "movementPattern": "core",
     "tags": [
       "strongman"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Barbell Squat",
@@ -1605,7 +1653,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Barbell Full Squat",
@@ -1642,7 +1691,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Front Squat (Clean Grip)",
@@ -1676,7 +1726,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Bodyweight Squat",
@@ -1708,7 +1759,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Squat",
@@ -1744,7 +1796,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Smith Machine Squat",
@@ -1781,7 +1834,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Leg Press",
@@ -1816,7 +1870,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Hack Squat",
@@ -1853,7 +1908,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Leg Extensions",
@@ -1883,7 +1939,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Seated Leg Curl",
@@ -1914,7 +1971,8 @@
     "movementPattern": "hinge",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Lying Leg Curls",
@@ -1944,7 +2002,8 @@
     "movementPattern": "hinge",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Romanian Deadlift",
@@ -1979,7 +2038,8 @@
     "movementPattern": "hinge",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Barbell Deadlift",
@@ -2019,7 +2079,8 @@
     "movementPattern": "hinge",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Sumo Deadlift",
@@ -2057,7 +2118,8 @@
     "movementPattern": "hinge",
     "tags": [
       "weightlifting"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dumbbell Lunges",
@@ -2091,7 +2153,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Barbell Walking Lunge",
@@ -2125,7 +2188,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Split Squat with Dumbbells",
@@ -2158,7 +2222,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Standing Calf Raises",
@@ -2189,7 +2254,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Butt Lift (Bridge)",
@@ -2220,7 +2286,8 @@
     "movementPattern": "hinge",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Pull Through",
@@ -2251,7 +2318,8 @@
     "movementPattern": "hinge",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "90/90 Hamstring",
@@ -2283,7 +2351,8 @@
     "movementPattern": "hinge",
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Freehand Jump Squat",
@@ -2319,7 +2388,8 @@
     "movementPattern": "squat",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Kneeling Hip Flexor",
@@ -2349,7 +2419,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Crunches",
@@ -2381,7 +2452,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Sit-Up",
@@ -2412,7 +2484,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Plank",
@@ -2440,7 +2513,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Side Bridge",
@@ -2471,7 +2545,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Hanging Leg Raise",
@@ -2501,7 +2576,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Air Bike",
@@ -2533,7 +2609,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Russian Twist",
@@ -2566,7 +2643,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Dead Bug",
@@ -2599,7 +2677,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Cable Crunch",
@@ -2631,7 +2710,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Ab Roller",
@@ -2663,7 +2743,8 @@
     "movementPattern": "core",
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Rope Jumping",
@@ -2695,7 +2776,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Rowing, Stationary",
@@ -2732,7 +2814,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Running, Treadmill",
@@ -2765,7 +2848,8 @@
     "cardioMetric": "distance",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Elliptical Trainer",
@@ -2798,7 +2882,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Bicycling, Stationary",
@@ -2831,7 +2916,8 @@
     "cardioMetric": "distance",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Outdoor Running",
@@ -2850,7 +2936,10 @@
       "Cool down with a slow walk for five minutes and stretch your calves and hamstrings."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Running_Treadmill/0.jpg",
+      "Running_Treadmill/1.jpg"
+    ],
     "id": "outdoor_running",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -2859,7 +2948,8 @@
     "cardioMetric": "distance",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Brisk Walking",
@@ -2878,7 +2968,10 @@
       "Finish with two minutes of easy walking to cool down."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Walking_Treadmill/0.jpg",
+      "Walking_Treadmill/1.jpg"
+    ],
     "id": "brisk_walking",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -2887,7 +2980,8 @@
     "cardioMetric": "distance",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Outdoor Cycling",
@@ -2906,7 +3000,10 @@
       "Ride for 20 to 40 minutes, then slow down and stretch your legs."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Bicycling/0.jpg",
+      "Bicycling/1.jpg"
+    ],
     "id": "outdoor_cycling",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -2915,7 +3012,8 @@
     "cardioMetric": "distance",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Swimming",
@@ -2934,7 +3032,10 @@
       "Swim for 15 to 30 minutes in total and finish with easy stretches."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Rowing_Stationary/0.jpg",
+      "Rowing_Stationary/1.jpg"
+    ],
     "id": "swimming",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -2943,7 +3044,8 @@
     "cardioMetric": "distance",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Stair Climbing",
@@ -2962,7 +3064,10 @@
       "Keep your torso upright and stop if you feel dizzy or breathless."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Stairmaster/0.jpg",
+      "Stairmaster/1.jpg"
+    ],
     "id": "stair_climbing",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -2971,7 +3076,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Aerobics",
@@ -2990,7 +3096,10 @@
       "Slow down with gentle marching and stretch your arms and legs."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Elliptical_Trainer/0.jpg",
+      "Elliptical_Trainer/1.jpg"
+    ],
     "id": "aerobics",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -2999,7 +3108,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Jumping Jacks",
@@ -3018,7 +3128,10 @@
       "Continue rhythmically for 30 to 60 seconds, then rest briefly and repeat."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Rope_Jumping/0.jpg",
+      "Rope_Jumping/1.jpg"
+    ],
     "id": "jumping_jacks",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -3027,7 +3140,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "High Knees",
@@ -3046,7 +3160,10 @@
       "Go for 20 to 40 seconds at a quick pace, then rest for 20 seconds and repeat."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Jogging_Treadmill/0.jpg",
+      "Jogging_Treadmill/1.jpg"
+    ],
     "id": "high_knees",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -3055,7 +3172,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Mountain Climbers",
@@ -3074,7 +3192,10 @@
       "Continue for 30 to 45 seconds, then rest before the next round."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Mountain_Climbers/0.jpg",
+      "Mountain_Climbers/1.jpg"
+    ],
     "id": "mountain_climbers",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -3083,7 +3204,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Burpees",
@@ -3102,7 +3224,10 @@
       "Add a small jump at the top and repeat for 8 to 12 reps, resting as needed."
     ],
     "category": "cardio",
-    "images": [],
+    "images": [
+      "Freehand_Jump_Squat/0.jpg",
+      "Freehand_Jump_Squat/1.jpg"
+    ],
     "id": "burpees",
     "primaryCategory": "cardio",
     "isCurated": true,
@@ -3111,7 +3236,8 @@
     "cardioMetric": "duration",
     "tags": [
       "cardio"
-    ]
+    ],
+    "isTimeBased": false
   },
   {
     "name": "Chin To Chest Stretch",
@@ -3141,7 +3267,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Side Neck Stretch",
@@ -3169,7 +3296,8 @@
     "movementPattern": null,
     "tags": [
       "stretch"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Isometric Neck Exercise - Front And Back",
@@ -3200,7 +3328,8 @@
     "movementPattern": null,
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": true
   },
   {
     "name": "Isometric Neck Exercise - Sides",
@@ -3231,6 +3360,1676 @@
     "movementPattern": null,
     "tags": [
       "strength"
-    ]
+    ],
+    "isTimeBased": true
+  },
+  {
+    "name": "Decline Push-Up",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length. Move your feet up to a box or bench. This will be your starting position.",
+      "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+      "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+      "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+    ],
+    "category": "strength",
+    "images": [
+      "Decline_Push-Up/0.jpg",
+      "Decline_Push-Up/1.jpg"
+    ],
+    "id": "Decline_Push-Up",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Push-Up Wide",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "With your hands wide apart, support your body on your toes and hands in a plank position. Your elbows should be extended and your body straight. Do not allow your hips to sag. This will be your starting position.",
+      "To begin, allow the elbows to flex, lowering your chest to the floor as you inhale.",
+      "Using your pectoral muscles, press your upper body back up to the starting position by extending the elbows. Exhale as you perform this step.",
+      "After pausing at the contracted position, repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Push-Up_Wide/0.jpg",
+      "Push-Up_Wide/1.jpg"
+    ],
+    "id": "Push-Up_Wide",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Incline Dumbbell Flyes",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "Hold a dumbbell on each hand and lie on an incline bench that is set to an incline angle of no more than 30 degrees.",
+      "Extend your arms above you with a slight bend at the elbows.",
+      "Now rotate the wrists so that the palms of your hands are facing you. Tip: The pinky fingers should be next to each other. This will be your starting position.",
+      "As you breathe in, start to slowly lower the arms to the side while keeping the arms extended and while rotating the wrists until the palms of the hand are facing each other. Tip: At the end of the movement the arms will be by your side with the palms facing the ceiling.",
+      "As you exhale start to bring the dumbbells back up to the starting position by reversing the motion and rotating the hands so that the pinky fingers are next to each other again. Tip: Keep in mind that the movement will only happen at the shoulder joint and at the wrist. There is no motion that happens at the elbow joint.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Incline_Dumbbell_Flyes/0.jpg",
+      "Incline_Dumbbell_Flyes/1.jpg"
+    ],
+    "id": "Incline_Dumbbell_Flyes",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Decline Dumbbell Flyes",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Secure your legs at the end of the decline bench and lie down with a dumbbell on each hand on top of your thighs. The palms of your hand will be facing each other.",
+      "Once you are laying down, move the dumbbells in front of you at shoulder width. The palms of the hands should be facing each other and the arms should be perpendicular to the floor and fully extended. This will be your starting position.",
+      "With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.",
+      "Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.",
+      "Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Decline_Dumbbell_Flyes/0.jpg",
+      "Decline_Dumbbell_Flyes/1.jpg"
+    ],
+    "id": "Decline_Dumbbell_Flyes",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Incline Cable Flye",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "To get yourself into the starting position, set the pulleys at the floor level (lowest level possible on the machine that is below your torso).",
+      "Place an incline bench (set at 45 degrees) in between the pulleys, select a weight on each one and grab a pulley on each hand.",
+      "With a handle on each hand, lie on the incline bench and bring your hands together at arms length in front of your face. This will be your starting position.",
+      "With a slight bend of your elbows (in order to prevent stress at the biceps tendon), lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary. The movement should only occur at the shoulder joint.",
+      "Return your arms back to the starting position as you squeeze your chest muscles and exhale. Hold the contracted position for a second. Tip: Make sure to use the same arc of motion used to lower the weights.",
+      "Repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Incline_Cable_Flye/0.jpg",
+      "Incline_Cable_Flye/1.jpg"
+    ],
+    "id": "Incline_Cable_Flye",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "cable",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Push-Ups With Feet Elevated",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.",
+      "Place your toes on top of a flat bench. This will allow your body to be elevated. Note: The higher the elevation of the flat bench, the higher the resistance of the exercise is.",
+      "Lower yourself until your chest almost touches the floor as you inhale.",
+      "Using your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.",
+      "After a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Push-Ups_With_Feet_Elevated/0.jpg",
+      "Push-Ups_With_Feet_Elevated/1.jpg"
+    ],
+    "id": "Push-Ups_With_Feet_Elevated",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Wide-Grip Rear Pull-Up",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "middle back",
+      "shoulders"
+    ],
+    "instructions": [
+      "Grab the pull-up bar with the palms facing forward using a wide grip.",
+      "As you have both arms extended in front of you holding the bar, bring your torso forward and head so that there is an imaginary line from the pull-up bar to the back of your neck. This is your starting position.",
+      "Pull your torso up until the bar is near the back of your neck. To do this, draw the shoulders and upper arms down and back while slightly leaning your head forward. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+      "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+      "Repeat this motion for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Wide-Grip_Rear_Pull-Up/0.jpg",
+      "Wide-Grip_Rear_Pull-Up/1.jpg"
+    ],
+    "id": "Wide-Grip_Rear_Pull-Up",
+    "primaryCategory": "back",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Scapular Pull-Up",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "traps"
+    ],
+    "secondaryMuscles": [
+      "lats",
+      "middle back"
+    ],
+    "instructions": [
+      "Take a pronated grip on a pull-up bar.",
+      "From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.",
+      "Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Scapular_Pull-Up/0.jpg",
+      "Scapular_Pull-Up/1.jpg"
+    ],
+    "id": "Scapular_Pull-Up",
+    "primaryCategory": "back",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Inverted Row with Straps",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "other",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lats"
+    ],
+    "instructions": [
+      "Hang a rope or suspension straps from a rack or other stable object. Grasp the ends and position yourself in a supine position hanging from the ropes. Your body should be straight with your heels on the ground with your arms fully extended. This will be your starting position.",
+      "Begin by flexing the elbow, pulling your chest to your hands. Retract your shoulder blades as you perform the movement.",
+      "Pause at the top of the motion, and return yourself to the start position.",
+      "Repeat for the desired number of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Inverted_Row_with_Straps/0.jpg",
+      "Inverted_Row_with_Straps/1.jpg"
+    ],
+    "id": "Inverted_Row_with_Straps",
+    "primaryCategory": "back",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Inverted Row",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "other",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "lats"
+    ],
+    "instructions": [
+      "Position a bar in a rack to about waist height. You can also use a smith machine.",
+      "Take a wider than shoulder width grip on the bar and position yourself hanging underneath the bar. Your body should be straight with your heels on the ground with your arms fully extended. This will be your starting position.",
+      "Begin by flexing the elbow, pulling your chest towards the bar. Retract your shoulder blades as you perform the movement.",
+      "Pause at the top of the motion, and return yourself to the start position.",
+      "Repeat for the desired number of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Inverted_Row/0.jpg",
+      "Inverted_Row/1.jpg"
+    ],
+    "id": "Inverted_Row",
+    "primaryCategory": "back",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Seated Bent-Over Rear Delt Raise",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Place a couple of dumbbells looking forward in front of a flat bench.",
+      "Sit on the end of the bench with your legs together and the dumbbells behind your calves.",
+      "Bend at the waist while keeping the back straight in order to pick up the dumbbells. The palms of your hands should be facing each other as you pick them. This will be your starting position.",
+      "Keeping your torso forward and stationary, and the arms slightly bent at the elbows, lift the dumbbells straight to the side until both arms are parallel to the floor. Exhale as you lift the weights. (Note: avoid swinging the torso or bringing the arms back as opposed to the side.)",
+      "After a one second contraction at the top, slowly lower the dumbbells back to the starting position.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
+      "Seated_Bent-Over_Rear_Delt_Raise/1.jpg"
+    ],
+    "id": "Seated_Bent-Over_Rear_Delt_Raise",
+    "primaryCategory": "shoulders",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Cable Rear Delt Fly",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Adjust the pulleys to the appropriate height and adjust the weight. The pulleys should be above your head.",
+      "Grab the left pulley with your right hand and the right pulley with your left hand, crossing them in front of you. This will be your starting position.",
+      "Initiate the movement by moving your arms back and outward, keeping your arms straight as you execute the movement.",
+      "Pause at the end of the motion before returning the handles to the start position."
+    ],
+    "category": "strength",
+    "images": [
+      "Cable_Rear_Delt_Fly/0.jpg",
+      "Cable_Rear_Delt_Fly/1.jpg"
+    ],
+    "id": "Cable_Rear_Delt_Fly",
+    "primaryCategory": "shoulders",
+    "isCurated": true,
+    "equipmentType": "cable",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Lying Rear Delt Raise",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "While holding a dumbbell in each hand, lay with your chest down on a flat bench.",
+      "Position the palms of the hands in a neutral manner (palms facing your torso) as you keep the arms extended with the elbows slightly bent. This will be your starting position.",
+      "Now raise the arms to the side until your elbows are at shoulder height and your arms are roughly parallel to the floor as you exhale. Tip: Maintain your arms perpendicular to the torso while keeping them extended throughout the movement. Also, keep the contraction at the top for a second.",
+      "Slowly lower the dumbbells to the starting position as you inhale.",
+      "Repeat for the recommended amount of repetitions and then switch to the other arm."
+    ],
+    "category": "strength",
+    "images": [
+      "Lying_Rear_Delt_Raise/0.jpg",
+      "Lying_Rear_Delt_Raise/1.jpg"
+    ],
+    "id": "Lying_Rear_Delt_Raise",
+    "primaryCategory": "shoulders",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Seated Side Lateral Raise",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Pick a couple of dumbbells and sit at the end of a flat bench with your feet firmly on the floor. Hold the dumbbells with your palms facing in and your arms straight down at your sides at arms' length. This will be your starting position.",
+      "While maintaining the torso stationary (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
+      "Lower the dumbbells back down slowly to the starting position as you inhale.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Seated_Side_Lateral_Raise/0.jpg",
+      "Seated_Side_Lateral_Raise/1.jpg"
+    ],
+    "id": "Seated_Side_Lateral_Raise",
+    "primaryCategory": "shoulders",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Smith Machine Overhead Shoulder Press",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "instructions": [
+      "To begin, place a flat bench (or preferably one with back support) underneath a smith machine. Position the barbell at a height so that when seated on the flat bench, the arms must be almost fully extended to reach the barbell.",
+      "Once you have the correct height, sit slightly in behind the barbell so that there is an imaginary straight line from the tip of your nose to the barbell. Your feet should be stationary. Grab the barbell with the palms facing forward, unlock it and lift it up so that your arms are fully extended. This is the starting position.",
+      "Slowly begin to lower the barbell until it is level with your chin while inhaling.",
+      "Then lift the barbell back to the starting position using your shoulders while exhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Smith_Machine_Overhead_Shoulder_Press/0.jpg",
+      "Smith_Machine_Overhead_Shoulder_Press/1.jpg"
+    ],
+    "id": "Smith_Machine_Overhead_Shoulder_Press",
+    "primaryCategory": "shoulders",
+    "isCurated": true,
+    "equipmentType": "machine",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Barbell Rear Delt Row",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lats",
+      "middle back"
+    ],
+    "instructions": [
+      "Stand up straight while holding a barbell using a wide (higher than shoulder width) and overhand (palms facing your body) grip.",
+      "Bend knees slightly and bend over as you keep the natural arch of your back. Let the arms hang in front of you as they hold the bar. Once your torso is parallel to the floor, flare the elbows out and away from your body. Tip: Your torso and your arms should resemble the letter \"T\". Now you are ready to begin the exercise.",
+      "While keeping the upper arms perpendicular to the torso, pull the barbell up towards your upper chest as you squeeze the rear delts and you breathe out. Tip: When performed correctly, this exercise should resemble a bench press in reverse. Also, refrain from using your biceps to do the work. Focus on targeting the rear delts; the arms should only act as hooks.",
+      "Slowly go back to the initial position as you breathe in.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Barbell_Rear_Delt_Row/0.jpg",
+      "Barbell_Rear_Delt_Row/1.jpg"
+    ],
+    "id": "Barbell_Rear_Delt_Row",
+    "primaryCategory": "shoulders",
+    "isCurated": true,
+    "equipmentType": "barbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Hammer Curls",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+      "The palms of the hands should be facing your torso. This will be your starting position.",
+      "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm.",
+      "After the brief pause, inhale and slowly begin the lower the dumbbells back down to the starting position.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Hammer_Curls/0.jpg",
+      "Hammer_Curls/1.jpg"
+    ],
+    "id": "Hammer_Curls",
+    "primaryCategory": "arms",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Standing Concentration Curl",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "instructions": [
+      "Taking a dumbbell in your working hand, lean forward. Allow your working arm to hang perpendicular to the ground with the elbow pointing out. This will be your starting position.",
+      "Flex the elbow to curl the weight, keeping the upper arm stationary. At the top of the repetition, flex the biceps and pause.",
+      "Lower the dumbbell back to the starting position.",
+      "Repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Standing_Concentration_Curl/0.jpg",
+      "Standing_Concentration_Curl/1.jpg"
+    ],
+    "id": "Standing_Concentration_Curl",
+    "primaryCategory": "arms",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Incline Hammer Curls",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Seat yourself on an incline bench with a dumbbell in each hand. You should pressed firmly against he back with your feet together. Allow the dumbbells to hang straight down at your side, holding them with a neutral grip. This will be your starting position.",
+      "Initiate the movement by flexing at the elbow, attempting to keep the upper arm stationary.",
+      "Continue to the top of the movement and pause, then slowly return to the start position."
+    ],
+    "category": "strength",
+    "images": [
+      "Incline_Hammer_Curls/0.jpg",
+      "Incline_Hammer_Curls/1.jpg"
+    ],
+    "id": "Incline_Hammer_Curls",
+    "primaryCategory": "arms",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Cable Hammer Curls - Rope Attachment",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Attach a rope attachment to a low pulley and stand facing the machine about 12 inches away from it.",
+      "Grasp the rope with a neutral (palms-in) grip and stand straight up keeping the natural arch of the back and your torso stationary.",
+      "Put your elbows in by your side and keep them there stationary during the entire movement. Tip: Only the forearms should move; not your upper arms. This will be your starting position.",
+      "Using your biceps, pull your arms up as you exhale until your biceps touch your forearms. Tip: Remember to keep the elbows in and your upper arms stationary.",
+      "After a 1 second contraction where you squeeze your biceps, slowly start to bring the weight back to the original position.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Cable_Hammer_Curls_-_Rope_Attachment/0.jpg",
+      "Cable_Hammer_Curls_-_Rope_Attachment/1.jpg"
+    ],
+    "id": "Cable_Hammer_Curls_-_Rope_Attachment",
+    "primaryCategory": "arms",
+    "isCurated": true,
+    "equipmentType": "cable",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "One Arm Dumbbell Preacher Curl",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Grab a dumbbell with the right arm and place the upper arm on top of the preacher bench or the incline bench. The dumbbell should be held at shoulder length. This will be your starting position.",
+      "As you breathe in, slowly lower the dumbbell until your upper arm is extended and the biceps is fully stretched.",
+      "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the dumbbell is at shoulder height. Again, remember that to ensure full contraction you need to bring that small finger higher than the thumb.",
+      "Squeeze the biceps hard for a second at the contracted position and repeat for the recommended amount of repetitions.",
+      "Switch arms and repeat the movement."
+    ],
+    "category": "strength",
+    "images": [
+      "One_Arm_Dumbbell_Preacher_Curl/0.jpg",
+      "One_Arm_Dumbbell_Preacher_Curl/1.jpg"
+    ],
+    "id": "One_Arm_Dumbbell_Preacher_Curl",
+    "primaryCategory": "arms",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Preacher Hammer Dumbbell Curl",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "instructions": [
+      "Place the upper part of both arms on top of the preacher bench as you hold a dumbbell in each hand with the palms facing each other (neutral grip).",
+      "As you breathe in, slowly lower the dumbbells until your upper arm is extended and the biceps is fully stretched.",
+      "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the dumbbells are at shoulder height.",
+      "Squeeze the biceps hard for a second at the contracted position and repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Preacher_Hammer_Dumbbell_Curl/0.jpg",
+      "Preacher_Hammer_Dumbbell_Curl/1.jpg"
+    ],
+    "id": "Preacher_Hammer_Dumbbell_Curl",
+    "primaryCategory": "arms",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Barbell Hip Thrust",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.",
+      "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.",
+      "Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."
+    ],
+    "category": "powerlifting",
+    "images": [
+      "Barbell_Hip_Thrust/0.jpg",
+      "Barbell_Hip_Thrust/1.jpg"
+    ],
+    "id": "Barbell_Hip_Thrust",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "barbell",
+    "movementPattern": "hinge",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Dumbbell Step Ups",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Stand up straight while holding a dumbbell on each hand (palms facing the side of your legs).",
+      "Place the right foot on the elevated platform. Step on the platform by extending the hip and the knee of your right leg. Use the heel mainly to lift the rest of your body up and place the foot of the left leg on the platform as well. Breathe out as you execute the force required to come up.",
+      "Step down with the left leg by flexing the hip and knee of the right leg as you inhale. Return to the original standing position by placing the right foot of to next to the left foot on the initial position.",
+      "Repeat with the right leg for the recommended amount of repetitions and then perform with the left leg."
+    ],
+    "category": "strength",
+    "images": [
+      "Dumbbell_Step_Ups/0.jpg",
+      "Dumbbell_Step_Ups/1.jpg"
+    ],
+    "id": "Dumbbell_Step_Ups",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Barbell Step Ups",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Stand up straight while holding a barbell placed on the back of your shoulders (slightly below the neck) and stand upright behind an elevated platform (such as the one used for spotting behind a flat bench). This is your starting position.",
+      "Place the right foot on the elevated platform. Step on the platform by extending the hip and the knee of your right leg. Use the heel mainly to lift the rest of your body up and place the foot of the left leg on the platform as well. Breathe out as you execute the force required to come up.",
+      "Step down with the left leg by flexing the hip and knee of the right leg as you inhale. Return to the original standing position by placing the right foot of to next to the left foot on the initial position.",
+      "Repeat with the right leg for the recommended amount of repetitions and then perform with the left leg."
+    ],
+    "category": "strength",
+    "images": [
+      "Barbell_Step_Ups/0.jpg",
+      "Barbell_Step_Ups/1.jpg"
+    ],
+    "id": "Barbell_Step_Ups",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "barbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Dumbbell Rear Lunge",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.",
+      "Step backward with your right leg around two feet or so from the left foot and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Tip: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground. Keep the torso upright during the lunge; flexible hip flexors are important. A long lunge emphasizes the Gluteus Maximus; a short lunge emphasizes Quadriceps.",
+      "Push up and go back to the starting position as you exhale. Tip: Use the ball of your feet to push in order to accentuate the quadriceps. To focus on the glutes, press with your heels.",
+      "Now repeat with the opposite leg."
+    ],
+    "category": "strength",
+    "images": [
+      "Dumbbell_Rear_Lunge/0.jpg",
+      "Dumbbell_Rear_Lunge/1.jpg"
+    ],
+    "id": "Dumbbell_Rear_Lunge",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Reverse Lunge with Torso Rotation",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lower back"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "abductors",
+      "glutes",
+      "hamstrings",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Stand with your feet shoulder width apart. This will be your starting position.",
+      "Perform a rear lunge by stepping back with one foot and flexing the hips and front knee. As you do so, rotate your torso across the front leg.",
+      "After a brief pause, return to the starting position and repeat on the other side, continuing in an alternating fashion."
+    ],
+    "category": "stretching",
+    "images": [
+      "Crossover_Reverse_Lunge/0.jpg",
+      "Crossover_Reverse_Lunge/1.jpg"
+    ],
+    "id": "Crossover_Reverse_Lunge",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Seated Calf Raise",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Sit on the machine and place your toes on the lower portion of the platform provided with the heels extending off. Choose the toe positioning of your choice (forward, in, or out) as per the beginning of this chapter.",
+      "Place your lower thighs under the lever pad, which will need to be adjusted according to the height of your thighs. Now place your hands on top of the lever pad in order to prevent it from slipping forward.",
+      "Lift the lever slightly by pushing your heels up and release the safety bar. This will be your starting position.",
+      "Slowly lower your heels by bending at the ankles until the calves are fully stretched. Inhale as you perform this movement.",
+      "Raise the heels by extending the ankles as high as possible as you contract the calves and breathe out. Hold the top contraction for a second.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Seated_Calf_Raise/0.jpg",
+      "Seated_Calf_Raise/1.jpg"
+    ],
+    "id": "Seated_Calf_Raise",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "machine",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Barbell Seated Calf Raise",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Place a block about 12 inches in front of a flat bench.",
+      "Sit on the bench and place the ball of your feet on the block.",
+      "Have someone place a barbell over your upper thighs about 3 inches above your knees and hold it there. This will be your starting position.",
+      "Raise up on your toes as high as possible as you squeeze the calves and as you breathe out.",
+      "After a second contraction, slowly go back to the starting position. Tip: To get maximum benefit stretch your calves as far as you can.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Barbell_Seated_Calf_Raise/0.jpg",
+      "Barbell_Seated_Calf_Raise/1.jpg"
+    ],
+    "id": "Barbell_Seated_Calf_Raise",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "barbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Dumbbell Seated One-Leg Calf Raise",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Place a block on the floor about 12 inches from a flat bench.",
+      "Sit on a flat bench and place a dumbbell on your upper left thigh about 3 inches above your knee.",
+      "Now place the ball of your left foot on the block. This will be your starting position.",
+      "Raise your toes up as high as possible as you exhale and you contract your calf muscle. Hold the contraction for a second.",
+      "Slowly return to the starting position, stretching as far down as possible.",
+      "Repeat for your prescribed number of repetitions and then repeat with the right leg."
+    ],
+    "category": "strength",
+    "images": [
+      "Dumbbell_Seated_One-Leg_Calf_Raise/0.jpg",
+      "Dumbbell_Seated_One-Leg_Calf_Raise/1.jpg"
+    ],
+    "id": "Dumbbell_Seated_One-Leg_Calf_Raise",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Glute Kickback",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "instructions": [
+      "Kneel on the floor or an exercise mat and bend at the waist with your arms extended in front of you (perpendicular to the torso) in order to get into a kneeling push-up position but with the arms spaced at shoulder width. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
+      "As you exhale, lift up your right leg until the hamstrings are in line with the back while maintaining the 90-degree angle bend. Contract the glutes throughout this movement and hold the contraction at the top for a second. Tip: At the end of the movement the upper leg should be parallel to the floor while the calf should be perpendicular to it.",
+      "Go back to the initial position as you inhale and now repeat with the left leg.",
+      "Continue to alternate legs until all of the recommended repetitions have been performed."
+    ],
+    "category": "strength",
+    "images": [
+      "Glute_Kickback/0.jpg",
+      "Glute_Kickback/1.jpg"
+    ],
+    "id": "Glute_Kickback",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "hinge",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Barbell Lunge",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+      "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+      "Step away from the rack and step forward with your right leg and squat down through your hips, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: Do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint.",
+      "Using mainly the heel of your foot, push up and go back to the starting position as you exhale.",
+      "Repeat the movement for the recommended amount of repetitions and then perform with the left leg."
+    ],
+    "category": "strength",
+    "images": [
+      "Barbell_Lunge/0.jpg",
+      "Barbell_Lunge/1.jpg"
+    ],
+    "id": "Barbell_Lunge",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "barbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Barbell Glute Bridge",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Begin seated on the ground with a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise. Roll the bar so that it is directly above your hips, and lay down flat on the floor.",
+      "Begin the movement by driving through with your heels, extending your hips vertically through the bar. Your weight should be supported by your upper back and the heels of your feet.",
+      "Extend as far as possible, then reverse the motion to return to the starting position."
+    ],
+    "category": "powerlifting",
+    "images": [
+      "Barbell_Glute_Bridge/0.jpg",
+      "Barbell_Glute_Bridge/1.jpg"
+    ],
+    "id": "Barbell_Glute_Bridge",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "barbell",
+    "movementPattern": "hinge",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Single Leg Push-off",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "other",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Stand on the ground with one foot resting on the box, heel close to the edge.",
+      "Push off with your foot on top of the box, trying to gain as much height as possible by extending through the hip and knee.",
+      "Land with the same foot on top of the box, returning your other foot back to the start position."
+    ],
+    "category": "plyometrics",
+    "images": [
+      "Single_Leg_Push-off/0.jpg",
+      "Single_Leg_Push-off/1.jpg"
+    ],
+    "id": "Single_Leg_Push-off",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Reverse Crunch",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Lie down on the floor with your legs fully extended and arms to the side of your torso with the palms on the floor. Your arms should be stationary for the entire exercise.",
+      "Move your legs up so that your thighs are perpendicular to the floor and feet are together and parallel to the floor. This is the starting position.",
+      "While inhaling, move your legs towards the torso as you roll your pelvis backwards and you raise your hips off the floor. At the end of this movement your knees will be touching your chest.",
+      "Hold the contraction for a second and move your legs back to the starting position while exhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Reverse_Crunch/0.jpg",
+      "Reverse_Crunch/1.jpg"
+    ],
+    "id": "Reverse_Crunch",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Flutter Kicks",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "instructions": [
+      "On a flat bench lie facedown with the hips on the edge of the bench, the legs straight with toes high off the floor and with the arms on top of the bench holding on to the front edge.",
+      "Squeeze your glutes and hamstrings and straighten the legs until they are level with the hips. This will be your starting position.",
+      "Start the movement by lifting the left leg higher than the right leg.",
+      "Then lower the left leg as you lift the right leg.",
+      "Continue alternating in this manner (as though you are doing a flutter kick in water) until you have done the recommended amount of repetitions for each leg. Make sure that you keep a controlled movement at all times. Tip: You will breathe normally as you perform this movement."
+    ],
+    "category": "strength",
+    "images": [
+      "Flutter_Kicks/0.jpg",
+      "Flutter_Kicks/1.jpg"
+    ],
+    "id": "Flutter_Kicks",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Bent-Knee Hip Raise",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Lay flat on the floor with your arms next to your sides.",
+      "Now bend your knees at around a 75 degree angle and lift your feet off the floor by around 2 inches.",
+      "Using your lower abs, bring your knees in towards you as you maintain the 75 degree angle bend in your legs. Continue this movement until you raise your hips off of the floor by rolling your pelvis backward. Breathe out as you perform this portion of the movement. Tip: At the end of the movement your knees will be over your chest.",
+      "Squeeze your abs at the top of the movement for a second and then return to the starting position slowly as you breathe in. Tip: Maintain a controlled motion at all times.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Bent-Knee_Hip_Raise/0.jpg",
+      "Bent-Knee_Hip_Raise/1.jpg"
+    ],
+    "id": "Bent-Knee_Hip_Raise",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Flat Bench Lying Leg Raise",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Lie with your back flat on a bench and your legs extended in front of you off the end.",
+      "Place your hands either under your glutes with your palms down or by the sides holding on to the bench. This will be your starting position.",
+      "As you keep your legs extended, straight as possible with your knees slightly bent but locked raise your legs until they make a 90-degree angle with the floor. Exhale as you perform this portion of the movement and hold the contraction at the top for a second.",
+      "Now, as you inhale, slowly lower your legs back down to the starting position."
+    ],
+    "category": "strength",
+    "images": [
+      "Flat_Bench_Lying_Leg_Raise/0.jpg",
+      "Flat_Bench_Lying_Leg_Raise/1.jpg"
+    ],
+    "id": "Flat_Bench_Lying_Leg_Raise",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Tuck Crunch",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "To begin, lie down on the floor or an exercise mat with your back pressed against the floor. Your arms should be lying across your sides with the palms facing down.",
+      "Your legs should be crossed by wrapping one ankle around the other. Slowly elevate your legs up in the air until your thighs are perpendicular to the floor with a slight bend at the knees. Note: Your knees and toes should be parallel to the floor as opposed to the thighs.",
+      "Move your arms from the floor and cross them so they are resting on your chest. This is the starting position.",
+      "While keeping your lower back pressed against the floor, slowly lift your torso. Remember to exhale while perform this part of the exercise.",
+      "Slowly begin to lower your torso back down to the starting position while inhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Tuck_Crunch/0.jpg",
+      "Tuck_Crunch/1.jpg"
+    ],
+    "id": "Tuck_Crunch",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Cross-Body Crunch",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Lie flat on your back and bend your knees about 60 degrees.",
+      "Keep your feet flat on the floor and place your hands loosely behind your head. This will be your starting position.",
+      "Now curl up and bring your right elbow and shoulder across your body while bring your left knee in toward your left shoulder at the same time. Reach with your elbow and try to touch your knee. Exhale as you perform this movement. Tip: Try to bring your shoulder up towards your knee rather than just your elbow and remember that the key is to contract the abs as you perform the movement; not just to move the elbow.",
+      "Now go back down to the starting position as you inhale and repeat with the left elbow and the right knee.",
+      "Continue alternating in this manner until all prescribed repetitions are done."
+    ],
+    "category": "strength",
+    "images": [
+      "Cross-Body_Crunch/0.jpg",
+      "Cross-Body_Crunch/1.jpg"
+    ],
+    "id": "Cross-Body_Crunch",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Ab Crunch Machine",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Select a light resistance and sit down on the ab machine placing your feet under the pads provided and grabbing the top handles. Your arms should be bent at a 90 degree angle as you rest the triceps on the pads provided. This will be your starting position.",
+      "At the same time, begin to lift the legs up as you crunch your upper torso. Breathe out as you perform this movement. Tip: Be sure to use a slow and controlled motion. Concentrate on using your abs to move the weight while relaxing your legs and feet.",
+      "After a second pause, slowly return to the starting position as you breathe in.",
+      "Repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Ab_Crunch_Machine/0.jpg",
+      "Ab_Crunch_Machine/1.jpg"
+    ],
+    "id": "Ab_Crunch_Machine",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "machine",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Cable Russian Twists",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Connect a standard handle attachment, and position the cable to a middle pulley position.",
+      "Lie on a stability ball perpendicular to the cable and grab the handle with one hand. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable.",
+      "Grab the handle with both hands and fully extend your arms above your chest. You hands should be directly in-line with the pulley. If not, adjust the pulley up or down until they are.",
+      "Keep your hips elevated and abs engaged. Rotate your torso away from the pulley for a full-quarter rotation. Your body should be flat from head to knees.",
+      "Pause for a moment and in a slow and controlled manner reset to the starting position. You should still have side tension on the cable in the resting position.",
+      "Repeat the same movement to failure.",
+      "Then, reposition and repeat the same series of movements on the opposite side."
+    ],
+    "category": "strength",
+    "images": [
+      "Cable_Russian_Twists/0.jpg",
+      "Cable_Russian_Twists/1.jpg"
+    ],
+    "id": "Cable_Russian_Twists",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "cable",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Decline Crunch",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Secure your legs at the end of the decline bench and lie down.",
+      "Now place your hands lightly on either side of your head keeping your elbows in. Tip: Don't lock your fingers behind your head.",
+      "While pushing the small of your back down in the bench to better isolate your abdominal muscles, begin to roll your shoulders off it.",
+      "Continue to push down as hard as you can with your lower back as you contract your abdominals and exhale. Your shoulders should come up off the bench only about four inches, and your lower back should remain on the bench. At the top of the movement, contract your abdominals hard and keep the contraction for a second. Tip: Focus on slow, controlled movement - don't cheat yourself by using momentum.",
+      "After the one second contraction, begin to come down slowly again to the starting position as you inhale.",
+      "Repeat for the recommended amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Decline_Crunch/0.jpg",
+      "Decline_Crunch/1.jpg"
+    ],
+    "id": "Decline_Crunch",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Oblique Crunches",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Lie flat on the floor with your lower back pressed to the ground. For this exercise, you will need to put one hand beside your head and the other to the side against the floor.",
+      "Make sure your feet are elevated and resting on a flat surface.",
+      "Now lift the shoulder in which your hand is touching your head.",
+      "Simply elevate your shoulder and body upward until you touch your knee. For example, if you have your right hand besides your head, then you want to elevate your body upwards until your right elbow touches your left knee. The same variation can be applied doing the inverse and using your left elbow to touch your right knee.",
+      "After your knee touches your elbow, lower your body until you have reached the starting position.",
+      "Remember to breathe in during the eccentric (lowering) part of the exercise and to breathe out during the concentric (upward) part of the exercise.",
+      "Continue alternating in this manner until all of the recommended repetitions for each side have been completed."
+    ],
+    "category": "strength",
+    "images": [
+      "Oblique_Crunches/0.jpg",
+      "Oblique_Crunches/1.jpg"
+    ],
+    "id": "Oblique_Crunches",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Standing Rope Crunch",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [
+      "Attach a rope to a high pulley and select an appropriate weight.",
+      "Stand with your back to the cable tower. Take the rope with both hands over your shoulders, holding it to your upper chest. This will be your starting position.",
+      "Perform the movement by flexing the spine, crunching the weight down as far as you can.",
+      "Hold the peak contraction for a moment before returning to the starting position."
+    ],
+    "category": "strength",
+    "images": [
+      "Standing_Rope_Crunch/0.jpg",
+      "Standing_Rope_Crunch/1.jpg"
+    ],
+    "id": "Standing_Rope_Crunch",
+    "primaryCategory": "core",
+    "isCurated": true,
+    "equipmentType": "cable",
+    "movementPattern": "core",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Push-Ups - Close Triceps Position",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "shoulders"
+    ],
+    "instructions": [
+      "Lie on the floor face down and place your hands closer than shoulder width for a close hand position. Make sure that you are holding your torso up at arms' length.",
+      "Lower yourself until your chest almost touches the floor as you inhale.",
+      "Using your triceps and some of your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.",
+      "After a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+    ],
+    "category": "strength",
+    "images": [
+      "Push-Ups_-_Close_Triceps_Position/0.jpg",
+      "Push-Ups_-_Close_Triceps_Position/1.jpg"
+    ],
+    "id": "Push-Ups_-_Close_Triceps_Position",
+    "primaryCategory": "chest",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "push",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Single Leg Glute Bridge",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "instructions": [
+      "Lay on the floor with your feet flat and knees bent.",
+      "Raise one leg off of the ground, pulling the knee to your chest. This will be your starting position.",
+      "Execute the movement by driving through the heel, extending your hip upward and raising your glutes off of the ground.",
+      "Extend as far as possible, pause and then return to the starting position."
+    ],
+    "category": "strength",
+    "images": [
+      "Single_Leg_Glute_Bridge/0.jpg",
+      "Single_Leg_Glute_Bridge/1.jpg"
+    ],
+    "id": "Single_Leg_Glute_Bridge",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "hinge",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Bodyweight Walking Lunge",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Begin standing with your feet shoulder width apart and your hands on your hips.",
+      "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
+      "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
+      "Step forward with your rear foot, repeating the lunge on the opposite leg."
+    ],
+    "category": "strength",
+    "images": [
+      "Bodyweight_Walking_Lunge/0.jpg",
+      "Bodyweight_Walking_Lunge/1.jpg"
+    ],
+    "id": "Bodyweight_Walking_Lunge",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Bulgarian Split Squat",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Position yourself into a staggered stance with the rear foot elevated and front foot forward.",
+      "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.",
+      "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture throughout the movement. Keep the front knee in line with the foot as you perform the exercise.",
+      "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
+    ],
+    "category": "strength",
+    "images": [
+      "Split_Squat_with_Dumbbells/0.jpg",
+      "Split_Squat_with_Dumbbells/1.jpg"
+    ],
+    "id": "bulgarian_split_squat",
+    "primaryCategory": "legs",
+    "isCurated": true,
+    "equipmentType": "dumbbell",
+    "movementPattern": "squat",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
+  },
+  {
+    "name": "Negative Pull-Up",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "forearms",
+      "middle back"
+    ],
+    "instructions": [
+      "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
+      "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.",
+      "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.",
+      "After a brief pause, return to the starting position."
+    ],
+    "category": "strength",
+    "images": [
+      "Pullups/0.jpg",
+      "Pullups/1.jpg"
+    ],
+    "id": "negative_pull_up",
+    "primaryCategory": "back",
+    "isCurated": true,
+    "equipmentType": "bodyweight",
+    "movementPattern": "pull",
+    "tags": [
+      "strength"
+    ],
+    "isTimeBased": false
   }
 ]

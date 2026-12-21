@@ -6,7 +6,7 @@ import '../models/workout_session.dart';
 
 class DatabaseHelper {
   static const _databaseName = 'workout_timer.db';
-  static const _databaseVersion = 11; // v11：计划支持动作衔接休息
+  static const _databaseVersion = 12; // v12：计划动作支持每组秒数（平板支撑等）
 
   // 表名常量
   static const tableWorkoutSessions = 'workout_sessions';
@@ -148,6 +148,7 @@ class DatabaseHelper {
           estimated_duration INTEGER DEFAULT 30,
       default_rest_seconds INTEGER NOT NULL DEFAULT 60,
       repeat_weekday INTEGER,
+      repeat_weekdays TEXT,
       transition_rest_seconds TEXT,
       created_at TEXT NOT NULL,
           updated_at TEXT
@@ -161,8 +162,9 @@ class DatabaseHelper {
           plan_id TEXT NOT NULL,
           exercise_id TEXT NOT NULL,
           target_sets INTEGER NOT NULL DEFAULT 3,
-          target_reps INTEGER NOT NULL DEFAULT 12,
-          target_duration_minutes INTEGER,
+      target_reps INTEGER NOT NULL DEFAULT 12,
+      target_seconds_per_set INTEGER,
+      target_duration_minutes INTEGER,
           target_distance_meters REAL,
           custom_sets INTEGER,
           custom_rest_seconds INTEGER,
@@ -186,7 +188,7 @@ class DatabaseHelper {
 
       // 创建 workout_records 表
       await txn.execute('''
-        CREATE TABLE $tableWorkoutRecords (
+CREATE TABLE $tableWorkoutRecords (
           id TEXT PRIMARY KEY,
           date TEXT NOT NULL,
           duration_seconds INTEGER NOT NULL,
@@ -194,8 +196,10 @@ class DatabaseHelper {
           plan_id TEXT,
           plan_name TEXT,
           total_sets INTEGER NOT NULL DEFAULT 0,
-          created_at TEXT NOT NULL,
-          FOREIGN KEY (plan_id) REFERENCES $tableWorkoutPlans(id) ON DELETE SET NULL
+  created_at TEXT NOT NULL,
+  rpe INTEGER,
+  note TEXT,
+  FOREIGN KEY (plan_id) REFERENCES $tableWorkoutPlans(id) ON DELETE SET NULL
         )
       ''');
 
@@ -496,6 +500,19 @@ class DatabaseHelper {
       await db.execute(
         'ALTER TABLE $tableWorkoutPlans ADD COLUMN transition_rest_seconds TEXT',
       );
+    }
+
+    if (oldVersion < 12 && newVersion >= 12) {
+      await db.execute(
+        'ALTER TABLE $tablePlanExercises ADD COLUMN target_seconds_per_set INTEGER',
+      );
+      await db.execute(
+        'ALTER TABLE $tableWorkoutPlans ADD COLUMN repeat_weekdays TEXT',
+      );
+      await db.execute(
+        'ALTER TABLE $tableWorkoutRecords ADD COLUMN rpe INTEGER',
+      );
+      await db.execute('ALTER TABLE $tableWorkoutRecords ADD COLUMN note TEXT');
     }
   }
 

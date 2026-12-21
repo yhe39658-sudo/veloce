@@ -36,7 +36,7 @@ class PlanDetailSheet extends StatelessWidget {
     final theme = context.watch<ThemeProvider>().currentTheme;
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return const SizedBox.shrink();
-    final repeatWeekday = plan.repeatWeekday;
+    final repeatWeekdays = plan.effectiveRepeatWeekdays;
 
     return Container(
       decoration: BoxDecoration(
@@ -90,7 +90,7 @@ class PlanDetailSheet extends StatelessWidget {
             // 目标部位
             Text(
               l10n.planDetailTargetMuscles(
-                localizedMuscleList(context, plan.targetMuscles),
+                localizedMuscleList(context, plan.effectiveTargetMuscles),
               ),
               style: context.bodyMedium.copyWith(
                 color: theme.secondaryTextColor,
@@ -98,14 +98,16 @@ class PlanDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 8),
 
-            if (repeatWeekday != null) ...[
+            if (repeatWeekdays.isNotEmpty) ...[
               Row(
                 children: [
                   Icon(Icons.repeat, size: 16, color: theme.accentColor),
                   const SizedBox(width: 6),
                   Text(
                     l10n.planDetailWeeklyRepeat(
-                      _weekdayLabel(repeatWeekday, l10n),
+                      repeatWeekdays
+                          .map((day) => _weekdayLabel(day, l10n))
+                          .join(' / '),
                     ),
                     style: context.bodyMedium.copyWith(
                       color: theme.accentColor,
@@ -334,6 +336,11 @@ class PlanDetailSheet extends StatelessWidget {
                                         planExercise
                                             .effectiveTargetDurationMinutes,
                                       ))
+                              : planExercise.targetSecondsPerSet != null
+                              ? l10n.planDetailSetsSeconds(
+                                  planExercise.effectiveSets,
+                                  planExercise.targetSecondsPerSet!,
+                                )
                               : l10n.planDetailSetsReps(
                                   planExercise.effectiveSets,
                                   planExercise.targetReps,

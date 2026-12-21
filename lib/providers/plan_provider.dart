@@ -204,6 +204,19 @@ class PlanProvider extends ChangeNotifier {
     }
   }
 
+  /// 手动新建「每周同步」：给选中的星期首次排期并补齐未来 12 周。
+  Future<void> scheduleWeeklyWeekdays(String planId, List<int> weekdays) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final sorted = weekdays.where((d) => d >= 1 && d <= 7).toSet().toList()
+      ..sort();
+    for (final weekday in sorted) {
+      final delta = (weekday - today.weekday + 7) % 7;
+      await assignPlanToDate(planId, today.add(Duration(days: delta)));
+    }
+    await ensureRecurringOccurrences();
+  }
+
   /// 从日期移除计划
   Future<void> removePlanFromDate(String planId, DateTime date) async {
     try {
@@ -258,7 +271,17 @@ class PlanProvider extends ChangeNotifier {
                 exerciseId: manual.id,
                 exercise: manual,
                 targetSets: exerciseEntry.targetSets,
-                targetReps: exerciseEntry.targetReps,
+                targetReps: manual.isCardio
+                    ? exerciseEntry.targetReps
+                    : (manual.isTimeBased &&
+                              exerciseEntry.targetSecondsPerSet == null
+                          ? 1
+                          : exerciseEntry.targetReps),
+                targetSecondsPerSet: manual.isCardio
+                    ? null
+                    : (exerciseEntry.targetSecondsPerSet ??
+                          (manual.isTimeBased ? 60 : null)),
+                customRestSeconds: exerciseEntry.customRestSeconds,
                 targetDurationMinutes: manual.isCardio
                     ? exerciseEntry.targetDurationMinutes
                     : null,
@@ -283,7 +306,17 @@ class PlanProvider extends ChangeNotifier {
                 exerciseId: resolvedExercise.id,
                 exercise: resolvedExercise,
                 targetSets: exerciseEntry.targetSets,
-                targetReps: exerciseEntry.targetReps,
+                targetReps: resolvedExercise.isCardio
+                    ? exerciseEntry.targetReps
+                    : (resolvedExercise.isTimeBased &&
+                              exerciseEntry.targetSecondsPerSet == null
+                          ? 1
+                          : exerciseEntry.targetReps),
+                targetSecondsPerSet: resolvedExercise.isCardio
+                    ? null
+                    : (exerciseEntry.targetSecondsPerSet ??
+                          (resolvedExercise.isTimeBased ? 60 : null)),
+                customRestSeconds: exerciseEntry.customRestSeconds,
                 targetDurationMinutes: resolvedExercise.isCardio
                     ? exerciseEntry.targetDurationMinutes
                     : null,
@@ -301,6 +334,8 @@ class PlanProvider extends ChangeNotifier {
                 unmatchedName: exerciseEntry.exerciseName,
                 targetSets: exerciseEntry.targetSets,
                 targetReps: exerciseEntry.targetReps,
+                targetSecondsPerSet: exerciseEntry.targetSecondsPerSet,
+                customRestSeconds: exerciseEntry.customRestSeconds,
                 targetDurationMinutes: exerciseEntry.targetDurationMinutes,
                 targetDistanceMeters: exerciseEntry.targetDistanceMeters,
                 order: matchedExercises.length,
@@ -323,6 +358,7 @@ class PlanProvider extends ChangeNotifier {
           exercises: matchedExercises,
           createdAt: DateTime.now(),
           repeatWeekday: repeatWeekly ? dayPlan.dayOfWeek : null,
+          repeatWeekdays: repeatWeekly ? [dayPlan.dayOfWeek] : const [],
         );
 
         plans.add(plan);

@@ -79,6 +79,25 @@ class TimerService {
     }
   }
 
+  /// 休息倒计时结束后的持续闹铃（原生走闹钟音量、循环到停止为止）。
+  static Future<void> startRestEndAlarm() async {
+    if (kIsWeb) return;
+    try {
+      await _channel.invokeMethod('startRestEndAlarm');
+    } catch (e) {
+      debugPrint('Failed to start rest-end alarm: $e');
+    }
+  }
+
+  static Future<void> stopRestEndAlarm() async {
+    if (kIsWeb) return;
+    try {
+      await _channel.invokeMethod('stopRestEndAlarm');
+    } catch (e) {
+      debugPrint('Failed to stop rest-end alarm: $e');
+    }
+  }
+
   /// Poll native timer state. Returns {remaining: int, completed: bool, mode: String}.
   static Future<Map<String, dynamic>> getRemainingTime() async {
     if (kIsWeb) return {'remaining': 0, 'completed': false, 'mode': 'none'};

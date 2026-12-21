@@ -137,6 +137,7 @@ Widget buildPlanFormExerciseSetItem(
   required int defaultRestSeconds,
   required void Function(int newSets) onSetsChanged,
   required void Function(int newReps) onRepsChanged,
+  void Function(int newSeconds)? onHoldSecondsChanged,
   required void Function(int newMinutes) onCardioDurationChanged,
   required void Function(double newMeters) onCardioDistanceChanged,
   required VoidCallback onRestPressed,
@@ -296,6 +297,7 @@ Widget buildPlanFormExerciseSetItem(
               planExercise: planExercise,
               theme: theme,
               onRepsChanged: onRepsChanged,
+              onHoldSecondsChanged: onHoldSecondsChanged,
             ),
           ),
           const SizedBox(height: 4),
@@ -447,9 +449,60 @@ Widget _buildTargetRepsControl(
   required PlanExercise planExercise,
   required AppThemeData theme,
   required void Function(int newReps) onRepsChanged,
+  void Function(int newSeconds)? onHoldSecondsChanged,
 }) {
   final l10n = context.l10n;
   final reps = planExercise.targetReps;
+  final holdSeconds = planExercise.targetSecondsPerSet;
+  if (holdSeconds != null) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          l10n.pfTargetSecondsLabel,
+          style: context.bodySmall.copyWith(color: theme.secondaryTextColor),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          key: Key('pf-exercise-hold-decrease-${planExercise.exerciseId}'),
+          tooltip: l10n.pfDecreaseReps,
+          onPressed: holdSeconds > 5 && onHoldSecondsChanged != null
+              ? () => onHoldSecondsChanged(holdSeconds - 5)
+              : null,
+          icon: Icon(
+            Icons.remove_circle_outline,
+            color: holdSeconds > 5
+                ? theme.accentColor
+                : theme.secondaryTextColor.withValues(alpha: 0.3),
+          ),
+          iconSize: 22,
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(),
+        ),
+        Text(
+          l10n.unitSeconds(holdSeconds),
+          key: Key('pf-exercise-hold-value-${planExercise.exerciseId}'),
+          style: context.headlineLarge.copyWith(fontSize: 17),
+        ),
+        IconButton(
+          key: Key('pf-exercise-hold-increase-${planExercise.exerciseId}'),
+          tooltip: l10n.pfIncreaseReps,
+          onPressed: holdSeconds < 600 && onHoldSecondsChanged != null
+              ? () => onHoldSecondsChanged(holdSeconds + 5)
+              : null,
+          icon: Icon(
+            Icons.add_circle_outline,
+            color: holdSeconds < 600
+                ? theme.accentColor
+                : theme.secondaryTextColor.withValues(alpha: 0.3),
+          ),
+          iconSize: 22,
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(),
+        ),
+      ],
+    );
+  }
   return Row(
     mainAxisSize: MainAxisSize.min,
     children: [

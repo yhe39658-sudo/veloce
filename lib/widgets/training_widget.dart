@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../l10n/context_l10n.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:share_plus/share_plus.dart';
 import '../providers/training_provider.dart';
 import '../providers/check_in_provider.dart';
 import '../utils/dimensions.dart';
@@ -19,7 +20,10 @@ import '../models/workout_plan.dart';
 import '../models/cardio_mode.dart';
 import '../models/run_record.dart';
 import '../models/set_data.dart';
+import '../models/workout_record.dart';
+import '../models/exercise.dart';
 import '../screens/running_screen.dart';
+import '../screens/interval_timer_screen.dart';
 
 import 'duration_picker.dart';
 import 'glass_widgets.dart';
@@ -28,6 +32,8 @@ import 'completed_medal_display.dart';
 import 'bulk_exercise_data_dialog.dart';
 import '../theme/build_context_text_styles.dart';
 import 'training_components.dart';
+import 'hold_to_confirm_button.dart';
+import 'training_rpe_dialog.dart';
 import '../main.dart';
 
 /// 训练主界面 - 极简设计
@@ -62,6 +68,8 @@ class _TrainingWidgetState extends State<TrainingWidget>
   bool _autoPlanCheckScheduled = false;
   bool _cardioLaunchInProgress = false;
   bool _cardioLaunchScheduled = false;
+  int? _pendingRpe;
+  String _pendingNote = '';
 
   @override
   void initState() {
@@ -116,6 +124,12 @@ class _TrainingWidgetState extends State<TrainingWidget>
     final planProvider = context.watch<PlanProvider>();
     final progressProvider = context.watch<TrainingProgressProvider>();
     final checkInProvider = _checkInOrNull(context, listen: true);
+    List<WorkoutRecord> recentRecords = const [];
+    try {
+      recentRecords = context.watch<RecordProvider>().records;
+    } on ProviderNotFoundException {
+      recentRecords = const [];
+    }
 
     return Consumer<TrainingProvider>(
       builder: (context, training, child) {
@@ -145,6 +159,14 @@ class _TrainingWidgetState extends State<TrainingWidget>
                   progressProvider: progressProvider,
                   theme: theme,
                   isPlanMode: _isPlanMode,
+                  records: recentRecords,
+                  onReplaceExercise: () => _showReplaceExerciseSheet(
+                    context,
+                    progressProvider,
+                    planProvider.exercises,
+                  ),
+                  onSkipExercise: () =>
+                      _confirmSkipExercise(context, training, progressProvider),
                 ),
 
               // 计时器 - 占用剩余空间
@@ -162,6 +184,24 @@ class _TrainingWidgetState extends State<TrainingWidget>
 
               // 状态徽章
               _buildStatusBadge(training, theme, progressProvider),
+
+              if (training.isCompleted)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: TextButton.icon(
+                    key: const Key('training-completed-rpe'),
+                    onPressed: () => _openTrainingRpeDialog(context, theme),
+                    icon: const Icon(Icons.notes_rounded, size: 17),
+                    label: Text(
+                      _pendingRpe == null
+                          ? context.l10n.trainingAddRpeNote
+                          : context.l10n.trainingRpeSummary(
+                              _pendingRpe!,
+                              _pendingNote.isEmpty ? '—' : _pendingNote,
+                            ),
+                    ),
+                  ),
+                ),
 
               // 按钮区域
               _buildButtonArea(context, training, theme, progressProvider),
@@ -307,36 +347,69 @@ class _TrainingWidgetState extends State<TrainingWidget>
               top: 0,
               bottom: 0,
               child: Center(
-                child: Badge(
-                  isLabelVisible: !_planSelectorOpened,
-                  backgroundColor: theme.accentColor,
-                  child: TextButton.icon(
-                    onPressed: () => _showPlanSelector(
-                      theme,
-                      planProvider,
-                      progressProvider,
-                    ),
-                    style: TextButton.styleFrom(
-                      backgroundColor: _isPlanMode
-                          ? theme.accentColor.withValues(alpha: 0.15)
-                          : theme.surfaceColorRaised.withValues(alpha: 0.62),
-                      side: BorderSide(
-                        color: theme.accentColor.withValues(alpha: 0.22),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextButton(
+                      key: const Key('training-tools-button'),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const IntervalTimerScreen(),
+                        ),
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: theme.accentColor,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: const Size(0, 36),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: Text(
+                        context.l10n.toolsTitle,
+                        style: context.labelLarge.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: theme.accentColor,
+                        ),
                       ),
                     ),
-                    icon: Icon(
-                      Icons.playlist_add_check,
-                      size: 18,
-                      color: theme.accentColor,
-                    ),
-                    label: Text(
-                      context.l10n.trainingPlanAction,
-                      style: context.labelLarge.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: theme.accentColor,
+                    const SizedBox(width: 2),
+                    Badge(
+                      isLabelVisible: !_planSelectorOpened,
+                      backgroundColor: theme.accentColor,
+                      child: TextButton.icon(
+                        onPressed: () => _showPlanSelector(
+                          theme,
+                          planProvider,
+                          progressProvider,
+                        ),
+                        style: TextButton.styleFrom(
+                          backgroundColor: _isPlanMode
+                              ? theme.accentColor.withValues(alpha: 0.15)
+                              : theme.surfaceColorRaised.withValues(
+                                  alpha: 0.62,
+                                ),
+                          side: BorderSide(
+                            color: theme.accentColor.withValues(alpha: 0.22),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          minimumSize: const Size(0, 36),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        icon: Icon(
+                          Icons.playlist_add_check,
+                          size: 18,
+                          color: theme.accentColor,
+                        ),
+                        label: Text(
+                          context.l10n.trainingPlanAction,
+                          style: context.labelLarge.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: theme.accentColor,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
@@ -515,6 +588,52 @@ class _TrainingWidgetState extends State<TrainingWidget>
           theme: theme,
           size: size,
           setsCount: progressProvider.totalCompletedSets,
+          onShare: () =>
+              _shareWorkoutSummary(context, training, progressProvider),
+        ),
+      );
+    }
+
+    // 休息结束：停在结束界面等待长按确认，不自动回到运动中。
+    if (training.isRestEnded) {
+      return Center(
+        child: AnimatedTimerDisplay(
+          seconds: 0,
+          label: context.l10n.trainingRestEnded,
+          theme: theme,
+          size: size,
+          sessionDuration: training.sessionDuration,
+          countdownProgress: 0,
+        ),
+      );
+    }
+
+    // 长按确认后的 3-2-1 预备倒数。
+    if (training.isPreparing) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '${training.prepareRemaining}',
+              key: const Key('training-prepare-count'),
+              style: TextStyle(
+                fontSize: size * 0.46,
+                height: 1,
+                fontFamily: 'Rajdhani',
+                fontWeight: FontWeight.w700,
+                color: theme.accentColor,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              context.l10n.trainingPrepareCountdown,
+              style: context.titleLarge.copyWith(
+                color: theme.secondaryTextColor,
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -717,6 +836,140 @@ class _TrainingWidgetState extends State<TrainingWidget>
     );
   }
 
+  Future<void> _openTrainingRpeDialog(
+    BuildContext context,
+    AppThemeData theme,
+  ) async {
+    final result = await showTrainingRpeDialog(
+      context,
+      theme: theme,
+      l10n: context.l10n,
+      initialRpe: _pendingRpe,
+      initialNote: _pendingNote,
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _pendingRpe = result.rpe;
+        _pendingNote = result.note;
+      });
+    }
+  }
+
+  Future<void> _shareWorkoutSummary(
+    BuildContext context,
+    TrainingProvider training,
+    TrainingProgressProvider progressProvider,
+  ) async {
+    final l10n = context.l10n;
+    final plan = progressProvider.currentPlan;
+    final lines = <String>[
+      'VELOCE',
+      if (plan != null) plan.name,
+      l10n.trainingSavedDuration(training.sessionDurationFormatted),
+      l10n.trainingSetCount(progressProvider.totalCompletedSets),
+      if (_pendingRpe != null)
+        l10n.trainingRpeSummary(
+          _pendingRpe!,
+          _pendingNote.isEmpty ? '—' : _pendingNote,
+        ),
+    ];
+    await Share.share(lines.join('\n'), subject: l10n.completedShareSubject);
+  }
+
+  Future<void> _confirmSkipExercise(
+    BuildContext context,
+    TrainingProvider training,
+    TrainingProgressProvider progressProvider,
+  ) async {
+    if (!training.isExercising && !training.isExercisePaused) return;
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.trainingSkipExerciseConfirmTitle),
+        content: Text(l10n.trainingSkipExerciseConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.widgetCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.trainingSkipExercise),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    progressProvider.skipCurrentExercise();
+    if (progressProvider.isAllExercisesComplete) {
+      training.endWorkout();
+    }
+  }
+
+  Future<void> _showReplaceExerciseSheet(
+    BuildContext context,
+    TrainingProgressProvider progressProvider,
+    List<Exercise> exercises,
+  ) async {
+    final l10n = context.l10n;
+    final theme = context.read<ThemeProvider>().currentTheme;
+    final current = progressProvider.currentExercise;
+    if (current == null) return;
+    final options = exercises.where((e) => e.id != current.exerciseId).toList();
+    if (options.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.trainingNoAlternativeExercise)),
+      );
+      return;
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: theme.surfaceColor,
+      builder: (sheetContext) => SafeArea(
+        child: DraggableScrollableSheet(
+          initialChildSize: 0.72,
+          maxChildSize: 0.92,
+          expand: false,
+          builder: (context, controller) => Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(AppDimensions.screenPadding),
+                child: Text(
+                  l10n.trainingReplaceExercise,
+                  style: context.titleLarge.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  controller: controller,
+                  itemCount: options.length,
+                  itemBuilder: (context, index) {
+                    final exercise = options[index];
+                    return ListTile(
+                      title: Text(
+                        exercise.name,
+                        style: TextStyle(color: theme.textColor),
+                      ),
+                      subtitle: Text(exercise.nameEn, style: context.bodySmall),
+                      onTap: () {
+                        progressProvider.replaceCurrentExercise(exercise);
+                        Navigator.pop(sheetContext);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   /// 状态徽章
   Widget _buildStatusBadge(
     TrainingProvider training,
@@ -761,6 +1014,14 @@ class _TrainingWidgetState extends State<TrainingWidget>
         text = context.l10n.trainingSetRest(training.currentSet);
       }
       icon = Icons.self_improvement;
+    } else if (training.isRestEnded) {
+      color = theme.progressRingColor;
+      text = context.l10n.trainingRestEnded;
+      icon = Icons.alarm_on_rounded;
+    } else if (training.isPreparing) {
+      color = theme.progressRingColor;
+      text = context.l10n.trainingPrepareCountdown;
+      icon = Icons.timer_outlined;
     } else if (training.isCompleted) {
       color = theme.progressRingColor;
       text = context.l10n.trainingCompleted;
@@ -1081,6 +1342,28 @@ class _TrainingWidgetState extends State<TrainingWidget>
       );
     }
 
+    if (training.isRestEnded) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HoldToConfirmButton(
+            label: context.l10n.trainingRestEnded,
+            hint: context.l10n.trainingRestEndedHint,
+            onConfirmed: training.confirmRestEnded,
+          ),
+          const SizedBox(height: 6),
+          TextButton(
+            onPressed: training.skipRest,
+            child: Text(context.l10n.trainingSkipRest),
+          ),
+        ],
+      );
+    }
+
+    if (training.isPreparing) {
+      return const SizedBox(height: 24);
+    }
+
     // 完成状态：删除 + 继续 | 保存(主按钮)
     if (training.isCompleted) {
       return Row(
@@ -1244,7 +1527,7 @@ class _TrainingWidgetState extends State<TrainingWidget>
                     ),
                     title: Text(plan.name),
                     subtitle: Text(
-                      localizedMuscleList(context, plan.targetMuscles),
+                      localizedMuscleList(context, plan.effectiveTargetMuscles),
                     ),
                     trailing: Text(
                       context.l10n.trainingPlanSummary(
@@ -1344,11 +1627,16 @@ class _TrainingWidgetState extends State<TrainingWidget>
         // 保存带详细动作的记录
         if (!context.mounted) return;
         final recordProvider = context.read<RecordProvider>();
-        final record = progressProvider.generateRecord();
+        final record = progressProvider.generateRecord().copyWith(
+          rpe: _pendingRpe,
+          note: _pendingNote.isEmpty ? null : _pendingNote,
+        );
         await recordProvider.saveRecord(record);
 
         training.resetWorkout();
         progressProvider.endPlan();
+        _pendingRpe = null;
+        _pendingNote = '';
 
         if (context.mounted) {
           final l10n = context.l10n;

@@ -221,6 +221,8 @@ class WorkoutRecord {
   final String? planName;
   final int totalSets;
   final DateTime createdAt;
+  final int? rpe; // 本次训练整体 RPE 1-10
+  final String? note;
 
   const WorkoutRecord({
     required this.id,
@@ -232,10 +234,22 @@ class WorkoutRecord {
     this.planName,
     required this.totalSets,
     required this.createdAt,
+    this.rpe,
+    this.note,
   });
 
   /// 是否是计划模式的记录
   bool get isPlanMode => planId != null;
+
+  /// 按记录里的实际动作主部位汇总；旧记录没动作详情时回退到存储值。
+  List<PrimaryMuscleGroup> get effectiveTrainedMuscles {
+    final muscles = <PrimaryMuscleGroup>{};
+    for (final recorded in exercises) {
+      final muscle = recorded.exercise?.primaryMuscle;
+      if (muscle != null) muscles.add(muscle);
+    }
+    return muscles.isEmpty ? trainedMuscles : muscles.toList();
+  }
 
   /// 获取格式化的训练时长（单位词随 locale）
   String durationText(AppLocalizations l10n) {
@@ -351,6 +365,8 @@ class WorkoutRecord {
       createdAt: json['createdAt'] != null
           ? DateTime.parse(json['createdAt'] as String)
           : DateTime.now(),
+      rpe: (json['rpe'] as num?)?.toInt(),
+      note: json['note'] as String?,
     );
   }
 
@@ -366,6 +382,8 @@ class WorkoutRecord {
       'planName': planName,
       'totalSets': totalSets,
       'createdAt': createdAt.toIso8601String(),
+      'rpe': rpe,
+      'note': note,
     };
   }
 
@@ -396,6 +414,8 @@ class WorkoutRecord {
       planName: map['plan_name'] as String?,
       totalSets: map['total_sets'] as int? ?? 0,
       createdAt: DateTime.parse(map['created_at'] as String),
+      rpe: (map['rpe'] as num?)?.toInt(),
+      note: map['note'] as String?,
     );
   }
 
@@ -412,6 +432,8 @@ class WorkoutRecord {
       'plan_name': planName,
       'total_sets': totalSets,
       'created_at': createdAt.toIso8601String(),
+      'rpe': rpe,
+      'note': note,
     };
   }
 
@@ -426,6 +448,8 @@ class WorkoutRecord {
     String? planName,
     int? totalSets,
     DateTime? createdAt,
+    int? rpe,
+    String? note,
   }) {
     return WorkoutRecord(
       id: id ?? this.id,
@@ -437,6 +461,8 @@ class WorkoutRecord {
       planName: planName ?? this.planName,
       totalSets: totalSets ?? this.totalSets,
       createdAt: createdAt ?? this.createdAt,
+      rpe: rpe ?? this.rpe,
+      note: note ?? this.note,
     );
   }
 

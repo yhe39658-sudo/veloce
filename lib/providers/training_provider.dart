@@ -13,6 +13,8 @@ enum TrainingState {
   exercisePaused, // 运动暂停
   resting, // 休息中（倒计时）
   restPaused, // 休息暂停
+  restEnded, // 休息倒计时结束，等待长按确认（持续响铃）
+  preparing, // 确认后的 3-2-1 预备倒数
   completed, // 训练完成
 }
 
@@ -24,6 +26,7 @@ class TrainingProvider extends ChangeNotifier {
   int _restDuration = 60; // 自由训练/未指定时的默认休息时长（秒）
   int _activeRestDuration = 0; // 本次休息的倒计时总秒数（可按动作单独指定）
   int _restRemaining = 0; // 休息剩余时间（秒）
+  int _prepareRemaining = 0; // 确认休息结束后 3-2-1 预备倒数
   int _exerciseTime = 0; // 运动时长（秒）
   int _exerciseTimeBase = 0; // 暂停前已累积的当前动作时长（秒）
   int _totalExerciseTime = 0; // 总运动时长（秒）
@@ -79,6 +82,9 @@ class TrainingProvider extends ChangeNotifier {
   bool get isExercisePaused => _state == TrainingState.exercisePaused;
   bool get isResting => _state == TrainingState.resting;
   bool get isRestPaused => _state == TrainingState.restPaused;
+  bool get isRestEnded => _state == TrainingState.restEnded;
+  bool get isPreparing => _state == TrainingState.preparing;
+  int get prepareRemaining => _prepareRemaining;
   bool get isCompleted => _state == TrainingState.completed;
 
   /// 总时长（秒）
@@ -297,8 +303,70 @@ class TrainingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 休息倒计时归零：不自动回到运动，停在「休息结束」等待长按确认，
+  /// 同时开始持续响铃（闹钟音量 + 振动），直到确认或跳过。
+  void _onRestCompleted() {
+    if (_state != TrainingState.resting) return;
+    _timer?.cancel();
+    _timer = null;
+    _restRemaining = 0;
+    _totalRestTime += _activeRestDuration;
+    _restStartTime = null;
+    _state = TrainingState.restEnded;
+    if (_canUsePlatformServices) {
+      TimerService.startRestEndAlarm();
+    }
+    notifyListeners();
+  }
+
+  void _stopRestEndAlarm() {
+    if (_canUsePlatformServices) {
+      TimerService.stopRestEndAlarm();
+    }
+  }
+
+  void _playPrepareBeep() {
+    if (_canUsePlatformServices) {
+      SystemSound.play(SystemSoundType.alert);
+      HapticFeedback.mediumImpact();
+    }
+  }
+
+  /// 用户长按确认休息结束后：停铃，先 3-2-1 预备倒数，再进入下一组运动。
+  void confirmRestEnded() {
+    if (_state != TrainingState.restEnded) return;
+    _stopRestEndAlarm();
+    _timer?.cancel();
+    _prepareRemaining = 3;
+    _state = TrainingState.preparing;
+    _playPrepareBeep();
+    notifyListeners();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_state != TrainingState.preparing) {
+        timer.cancel();
+        return;
+      }
+      if (_prepareRemaining > 1) {
+        _prepareRemaining--;
+        _playPrepareBeep();
+        notifyListeners();
+      } else {
+        timer.cancel();
+        _timer = null;
+        _prepareRemaining = 0;
+        _transitionToNextSet();
+      }
+    });
+  }
+
   /// 跳过休息
   void skipRest() {
+    if (_state == TrainingState.restEnded) {
+      // 休息已结束但用户不想等长按确认：直接停铃进入下一组，不计时。
+      _stopRestEndAlarm();
+      _transitionToNextSet();
+      return;
+    }
     if (_state != TrainingState.resting) return;
 
     _timer?.cancel();
@@ -311,6 +379,7 @@ class TrainingProvider extends ChangeNotifier {
     // 保存已休息的时间
     final restedTime = _activeRestDuration - _restRemaining;
     _totalRestTime += restedTime;
+    _stopRestEndAlarm();
 
     _transitionToNextSet();
   }
@@ -383,6 +452,7 @@ class TrainingProvider extends ChangeNotifier {
     _isPaused = false;
 
     if (_canUsePlatformServices) {
+      _stopRestEndAlarm();
       TimerService.stopService();
       TimerService.stopCountdown();
     }
@@ -393,6 +463,7 @@ class TrainingProvider extends ChangeNotifier {
   /// 重置训练
   void resetWorkout() {
     _cancelIdleReminder();
+    _stopRestEndAlarm();
     _stopwatch?.stop();
     _stopwatch = null;
     _timer?.cancel();
@@ -430,6 +501,7 @@ class TrainingProvider extends ChangeNotifier {
       return;
     }
     _absorbPauseIntoSessionStart();
+    _stopRestEndAlarm();
     _cancelIdleReminder();
     _totalExerciseTime += _exerciseTime;
     _exerciseTime = 0;
@@ -481,12 +553,7 @@ class TrainingProvider extends ChangeNotifier {
               if (_state != TrainingState.resting) return;
 
               if (nativeState['completed'] == true) {
-                _timer?.cancel();
-                _timer = null;
-                _restRemaining = 0;
-                _totalRestTime += _activeRestDuration;
-                _restStartTime = null;
-                _transitionToNextSet();
+                _onRestCompleted();
               } else {
                 final nativeRemaining = nativeState['remaining'] as int? ?? 0;
                 if (nativeRemaining > 0) {
@@ -602,12 +669,7 @@ class TrainingProvider extends ChangeNotifier {
           // Native timer completed — transition with state guard
           if (nativeState['completed'] == true &&
               _state == TrainingState.resting) {
-            _timer?.cancel();
-            _timer = null;
-            _restRemaining = 0;
-            _totalRestTime += _activeRestDuration;
-            _restStartTime = null;
-            _transitionToNextSet();
+            _onRestCompleted();
             return;
           }
         } catch (e) {
@@ -630,17 +692,16 @@ class TrainingProvider extends ChangeNotifier {
         notifyListeners();
       } else if (_state == TrainingState.resting) {
         // Fallback: Dart-detected completion (shouldn't happen if Kotlin is running)
-        _timer?.cancel();
-        _timer = null;
-        _restRemaining = 0;
-        _totalRestTime += _activeRestDuration;
-        _restStartTime = null;
-        _transitionToNextSet();
+        _onRestCompleted();
       }
     });
   }
 
   void _transitionToNextSet() {
+    _stopRestEndAlarm();
+    _timer?.cancel();
+    _timer = null;
+    _prepareRemaining = 0;
     _currentSet++;
     _state = TrainingState.exercising;
     _exerciseTime = 0;
@@ -676,6 +737,7 @@ class TrainingProvider extends ChangeNotifier {
     _timer?.cancel();
     _sessionTimer?.cancel();
     _idleReminderTimer?.cancel();
+    _stopRestEndAlarm();
     super.dispose();
   }
 }

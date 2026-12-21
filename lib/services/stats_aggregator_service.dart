@@ -242,8 +242,9 @@ class StatsAggregatorService {
       final date = getRecordDate(record);
       uniqueDays.add('${date.year}-${date.month}-${date.day}');
 
-      if (record is WorkoutRecord && record.trainedMuscles.isNotEmpty) {
-        for (final muscle in record.trainedMuscles) {
+      if (record is WorkoutRecord &&
+          record.effectiveTrainedMuscles.isNotEmpty) {
+        for (final muscle in record.effectiveTrainedMuscles) {
           muscleFrequency[muscle] = (muscleFrequency[muscle] ?? 0) + 1;
         }
       }

@@ -30,7 +30,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final planProvider = PlanProvider();
     await planProvider.loadPlans();
-    expect(planProvider.exercises, hasLength(100));
+    expect(planProvider.exercises, hasLength(150));
     final themeProvider = ThemeProvider();
     await themeProvider.initialize();
 

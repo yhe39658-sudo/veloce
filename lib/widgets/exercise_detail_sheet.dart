@@ -62,7 +62,7 @@ class _ExerciseDetailSheetState extends State<ExerciseDetailSheet>
     with SingleTickerProviderStateMixin {
   int _currentPage = 0;
   Timer? _autoPlayTimer;
-  static const _autoPlayDuration = Duration(seconds: 3);
+  static const _autoPlayDuration = Duration(milliseconds: 1200);
   static const _fadeDuration = Duration(milliseconds: 500);
 
   @override
@@ -344,6 +344,16 @@ class _ExerciseDetailSheetState extends State<ExerciseDetailSheet>
           ),
         ),
 
+        if (images.length > 1) ...[
+          const SizedBox(height: 6),
+          Text(
+            l10n.exerciseDemoBadge,
+            key: const Key('exercise-demo-badge'),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: theme.accentColor),
+          ),
+        ],
         const SizedBox(height: 12),
 
         // 页面指示器

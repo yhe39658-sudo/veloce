@@ -107,6 +107,9 @@ class ExerciseMatcherService {
     // Incline Press variations (词序差异)
     // 值会被拿去 _nameEnMap（键全部无空格）做 containsKey，必须写无空格形态
     'dumbbellinclinepress': 'inclinedumbbellpress',
+    // 中文常见「标准 X」叫法（老大文字计划里使用）
+    '标准俯卧撑': 'pushups',
+    '标准深蹲': 'bodyweightsquat',
   };
 
   ExerciseMatcherService({required List<Exercise> exercises})

@@ -81,6 +81,9 @@ class Exercise {
   /// 是否为精选常用动作库（动作选择器只展示这些）；旧计划引用的其他动作
   /// 仍由 ExerciseService.allExercises 解析，避免旧数据变空白。
   final bool isCurated;
+
+  /// 是否以时间为一组（平板支撑、静力拉伸等），计划默认按秒数而非次数。
+  final bool isTimeBased;
   final ExerciseRecommendation recommendation;
 
   const Exercise({
@@ -102,6 +105,7 @@ class Exercise {
     this.movementPattern,
     this.cardioMetric,
     this.isCurated = true,
+    this.isTimeBased = false,
     required this.recommendation,
   });
 
@@ -231,6 +235,7 @@ class Exercise {
       movementPattern: json['movementPattern'] as String?,
       cardioMetric: json['cardioMetric'] as String?,
       isCurated: json['isCurated'] as bool? ?? true,
+      isTimeBased: json['isTimeBased'] as bool? ?? false,
       recommendation: recommendation,
     );
   }
@@ -492,6 +497,7 @@ class Exercise {
     String? movementPattern,
     String? cardioMetric,
     bool? isCurated,
+    bool? isTimeBased,
     String? imageUrl,
     String? muscleImageUrl,
     ExerciseRecommendation? recommendation,
@@ -511,6 +517,7 @@ class Exercise {
       movementPattern: movementPattern ?? this.movementPattern,
       cardioMetric: cardioMetric ?? this.cardioMetric,
       isCurated: isCurated ?? this.isCurated,
+      isTimeBased: isTimeBased ?? this.isTimeBased,
       imageUrl: imageUrl ?? this.imageUrl,
       muscleImageUrl: muscleImageUrl ?? this.muscleImageUrl,
       recommendation: recommendation ?? this.recommendation,

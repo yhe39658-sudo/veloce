@@ -415,7 +415,10 @@ class _PlanScreenState extends State<PlanScreen> {
                           ),
                           title: Text(plan.name),
                           subtitle: Text(
-                            localizedMuscleList(context, plan.targetMuscles),
+                            localizedMuscleList(
+                              context,
+                              plan.effectiveTargetMuscles,
+                            ),
                           ),
                           onTap: () {
                             _addPlanToDate(planProvider, plan);
@@ -684,7 +687,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                               Text(
                                                 localizedMuscleList(
                                                   context,
-                                                  plan.targetMuscles,
+                                                  plan.effectiveTargetMuscles,
                                                 ),
                                                 style: context.bodyMedium
                                                     .copyWith(

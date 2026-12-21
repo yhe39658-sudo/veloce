@@ -8,14 +8,24 @@ class SetData {
   final int setNumber;
   final int? reps;
   final double? weight;
+  final int? rpe; // 自感用力程度 1-10
+  final String? note;
 
-  const SetData({required this.setNumber, this.reps, this.weight});
+  const SetData({
+    required this.setNumber,
+    this.reps,
+    this.weight,
+    this.rpe,
+    this.note,
+  });
 
   /// Converts the set data to a map for database storage.
   Map<String, dynamic> toMap() => {
     'set_number': setNumber,
     'reps': reps,
     'weight': weight,
+    'rpe': rpe,
+    'note': note,
   };
 
   /// Creates a SetData from a map (database row).
@@ -23,6 +33,8 @@ class SetData {
     setNumber: map['set_number'] as int? ?? 1,
     reps: map['reps'] as int?,
     weight: (map['weight'] as num?)?.toDouble(),
+    rpe: map['rpe'] as int?,
+    note: map['note'] as String?,
   );
 
   /// Converts the set data to a JSON string.
@@ -53,10 +65,18 @@ class SetData {
   double get volume => (reps ?? 0) * (weight ?? 0);
 
   /// Creates a copy of this SetData with optionally overridden fields.
-  SetData copyWith({int? setNumber, int? reps, double? weight}) => SetData(
+  SetData copyWith({
+    int? setNumber,
+    int? reps,
+    double? weight,
+    int? rpe,
+    String? note,
+  }) => SetData(
     setNumber: setNumber ?? this.setNumber,
     reps: reps ?? this.reps,
     weight: weight ?? this.weight,
+    rpe: rpe ?? this.rpe,
+    note: note ?? this.note,
   );
 
   @override
@@ -69,8 +89,10 @@ class SetData {
       other is SetData &&
           setNumber == other.setNumber &&
           reps == other.reps &&
-          weight == other.weight;
+          weight == other.weight &&
+          rpe == other.rpe &&
+          note == other.note;
 
   @override
-  int get hashCode => Object.hash(setNumber, reps, weight);
+  int get hashCode => Object.hash(setNumber, reps, weight, rpe, note);
 }

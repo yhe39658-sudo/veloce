@@ -129,10 +129,14 @@ Widget aiWizardDayCard(
   )
   onShowCandidates,
   required AppThemeData theme,
+  int dayIndex = 0,
+  int? displayDayOfWeek,
+  ValueChanged<int>? onWeekdayChanged,
 }) {
   final l10n = AppLocalizations.of(context);
   if (l10n == null) return const SizedBox.shrink();
-  final dayName = _dayName(day.dayOfWeek, l10n);
+  final shownDay = displayDayOfWeek ?? day.dayOfWeek;
+  final dayName = _dayName(shownDay, l10n);
 
   return Card(
     margin: const EdgeInsets.only(bottom: 12),
@@ -146,7 +150,7 @@ Widget aiWizardDayCard(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                l10n.aiDayTitle(day.dayOfWeek, dayName),
+                l10n.aiDayTitle(shownDay, dayName),
                 style: context.titleLarge,
               ),
               Text(
@@ -159,6 +163,37 @@ Widget aiWizardDayCard(
               ),
             ],
           ),
+          if (onWeekdayChanged != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              l10n.aiEditWeekdays,
+              style: context.bodySmall.copyWith(
+                color: theme.secondaryTextColor,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (var weekday = 1; weekday <= 7; weekday++)
+                  ChoiceChip(
+                    key: Key('ai-weekday-$dayIndex-$weekday'),
+                    label: Text(_dayName(weekday, l10n)),
+                    selected: shownDay == weekday,
+                    showCheckmark: false,
+                    visualDensity: VisualDensity.compact,
+                    selectedColor: theme.accentColor.withValues(alpha: 0.22),
+                    labelStyle: TextStyle(
+                      color: shownDay == weekday
+                          ? theme.accentColor
+                          : theme.textColor,
+                    ),
+                    onSelected: (_) => onWeekdayChanged(weekday),
+                  ),
+              ],
+            ),
+          ],
           if (day.targetMuscles.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
@@ -346,6 +381,22 @@ Widget _buildExerciseRow(
             child: Text(
               cardioTargetText,
               key: Key('ai-cardio-target-$exerciseKey'),
+              style: context.labelLarge.copyWith(color: theme.accentColor),
+            ),
+          )
+        else if (exercise.targetSecondsPerSet != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: theme.accentColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+              border: Border.all(
+                color: theme.accentColor.withValues(alpha: 0.28),
+              ),
+            ),
+            child: Text(
+              l10n.aiHoldTarget(exercise.targetSecondsPerSet!),
+              key: Key('ai-hold-target-$exerciseKey'),
               style: context.labelLarge.copyWith(color: theme.accentColor),
             ),
           )

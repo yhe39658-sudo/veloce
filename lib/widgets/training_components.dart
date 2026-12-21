@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
 import '../providers/training_progress_provider.dart';
 import '../providers/training_provider.dart';
+import '../models/workout_record.dart';
 import '../theme/app_theme.dart';
 import '../theme/build_context_text_styles.dart';
 import '../utils/cardio_format.dart';
@@ -16,6 +17,9 @@ Widget buildTrainingCompactProgress(
   required TrainingProgressProvider progressProvider,
   required AppThemeData theme,
   required bool isPlanMode,
+  List<WorkoutRecord> records = const [],
+  VoidCallback? onReplaceExercise,
+  VoidCallback? onSkipExercise,
 }) {
   final currentExercise = progressProvider.currentExercise;
   if (currentExercise == null) return const SizedBox.shrink();
@@ -35,6 +39,36 @@ Widget buildTrainingCompactProgress(
   final cardioTarget = isCardio
       ? formatCardioTarget(currentExercise, context.l10n)
       : null;
+  final holdSeconds = currentExercise.targetSecondsPerSet;
+  // 上次成绩：同一动作最近一次有重量/次数的记录。
+  String? lastHint;
+  if (!isCardio && records.isNotEmpty) {
+    for (final record in records) {
+      RecordedExercise? found;
+      for (final e in record.exercises) {
+        if (e.exerciseId == currentExercise.exerciseId) {
+          found = e;
+          break;
+        }
+      }
+      final sets = found?.setsData;
+      if (sets != null && sets.isNotEmpty) {
+        final best = sets.reduce(
+          (a, b) => (b.weight ?? 0) > (a.weight ?? 0) ? b : a,
+        );
+        final weight = best.weight ?? 0;
+        final reps = best.reps ?? 0;
+        final l10n = context.l10n;
+        lastHint = weight > 0
+            ? l10n.trainingLastBest(weight.toStringAsFixed(1), reps)
+            : l10n.trainingLastBodyweight(reps);
+        if (weight > 0 && sets.length >= currentExercise.effectiveSets) {
+          lastHint = '$lastHint · ${l10n.trainingIncreaseHint}';
+        }
+        break;
+      }
+    }
+  }
   return Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: Column(
@@ -47,19 +81,74 @@ Widget buildTrainingCompactProgress(
                     : 0)
               : progressProvider.currentSetInExercise + 1,
           totalSets: isCardio ? 1 : currentExercise.effectiveSets,
-          reps: isCardio ? null : currentExercise.targetReps,
+          reps: isCardio || holdSeconds != null
+              ? null
+              : currentExercise.targetReps,
           summary: isCardio
               ? context.l10n.widgetProgressSummaryCardio(
                   currentExercise.name,
                   cardioTarget ?? '',
                 )
+              : holdSeconds != null
+              ? context.l10n.widgetProgressSummaryHold(
+                  currentExercise.name,
+                  progressProvider.currentSetInExercise + 1,
+                  currentExercise.effectiveSets,
+                  holdSeconds,
+                )
               : null,
           totalProgress: progressProvider.progressPercentage,
+          trailing: (onReplaceExercise != null || onSkipExercise != null)
+              ? PopupMenuButton<String>(
+                  key: const Key('training-exercise-menu'),
+                  tooltip: context.l10n.trainingExerciseMenu,
+                  icon: Icon(Icons.more_horiz, color: theme.secondaryTextColor),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 28,
+                    minHeight: 28,
+                  ),
+                  itemBuilder: (context) => [
+                    if (onReplaceExercise != null)
+                      PopupMenuItem(
+                        value: 'replace',
+                        child: Text(context.l10n.trainingReplaceExercise),
+                      ),
+                    if (onSkipExercise != null)
+                      PopupMenuItem(
+                        value: 'skip',
+                        child: Text(context.l10n.trainingSkipExercise),
+                      ),
+                  ],
+                  onSelected: (value) {
+                    if (value == 'replace') onReplaceExercise?.call();
+                    if (value == 'skip') onSkipExercise?.call();
+                  },
+                )
+              : null,
         ),
         if (nextHint != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(nextHint, style: context.bodySmall),
+          ),
+        if (lastHint != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, left: 20, right: 20),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.history, size: 13, color: theme.accentColor),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    lastHint,
+                    key: const Key('training-last-performance'),
+                    style: context.bodySmall.copyWith(color: theme.accentColor),
+                  ),
+                ),
+              ],
+            ),
           ),
       ],
     ),

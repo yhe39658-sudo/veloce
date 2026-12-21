@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 import '../l10n/app_localizations.dart';
 import '../models/set_data.dart';
+import '../models/exercise.dart';
+import '../models/muscle_group.dart';
 import '../models/workout_plan.dart';
 import '../models/workout_record.dart';
 
@@ -17,6 +19,7 @@ class TrainingProgressProvider extends ChangeNotifier {
   final Map<String, List<SetData>> _exerciseSetsData =
       {}; // exerciseId -> per-set data
   final Set<String> _completedCardio = {}; // 已完成的有氧动作 exerciseId
+  final Set<String> _skippedExerciseIds = {}; // 用户跳过/替换掉的旧动作
   final Map<String, int> _cardioDurationSeconds = {}; // 有氧实际时长（秒）
   final Map<String, double> _cardioDistanceMeters = {}; // 有氧实际距离（米）
   bool _isExpanded = false; // UI expansion state
@@ -89,8 +92,14 @@ class TrainingProgressProvider extends ChangeNotifier {
     // 力量按组计进度；有氧每个动作算一个独立步骤（时长/距离完成即一步）。
     final plan = _currentPlan;
     if (plan == null) return 0.0;
-    final cardioCount = plan.exercises.where((e) => e.isCardio).length;
-    final totalSteps = totalTargetSets + cardioCount;
+    final active = plan.exercises.where(
+      (e) => !_skippedExerciseIds.contains(e.exerciseId),
+    );
+    final cardioCount = active.where((e) => e.isCardio).length;
+    final strengthSteps = active
+        .where((e) => !e.isCardio)
+        .fold(0, (sum, e) => sum + e.effectiveSets);
+    final totalSteps = strengthSteps + cardioCount;
     if (totalSteps == 0) return 0.0;
     return (totalCompletedSets + _completedCardio.length) / totalSteps;
   }
@@ -109,6 +118,7 @@ class TrainingProgressProvider extends ChangeNotifier {
     final plan = _currentPlan;
     if (plan == null || plan.exercises.isEmpty) return false;
     for (var exercise in plan.exercises) {
+      if (_skippedExerciseIds.contains(exercise.exerciseId)) continue;
       if (exercise.isCardio) {
         if (!isCardioCompleted(exercise.exerciseId)) return false;
         continue;
@@ -178,6 +188,7 @@ class TrainingProgressProvider extends ChangeNotifier {
     _currentSetInExercise = 0;
     _completedSets = {};
     _completedCardio.clear();
+    _skippedExerciseIds.clear();
     _cardioDurationSeconds.clear();
     _cardioDistanceMeters.clear();
     _exerciseSetsData.clear();
@@ -269,6 +280,58 @@ class TrainingProgressProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 跳过当前动作并推进到下一个（不计完成组、不生成该动作记录）。
+  void skipCurrentExercise() {
+    final exercise = currentExercise;
+    final plan = _currentPlan;
+    if (exercise == null || plan == null) return;
+    _skippedExerciseIds.add(exercise.exerciseId);
+    _completedSets[exercise.exerciseId] = 0;
+    _exerciseSetsData.remove(exercise.exerciseId);
+    if (_currentExerciseIndex < plan.exercises.length - 1) {
+      _currentExerciseIndex++;
+      _currentSetInExercise = 0;
+      final next = currentExercise;
+      if (next != null) {
+        _completedSets.putIfAbsent(next.exerciseId, () => 0);
+      }
+    }
+    notifyListeners();
+  }
+
+  /// 把当前动作替换为另一个动作，保留组数/休息设置，从第 1 组重新开始。
+  void replaceCurrentExercise(Exercise replacement) {
+    final plan = _currentPlan;
+    final old = currentExercise;
+    if (plan == null || old == null) return;
+    _skippedExerciseIds.add(old.exerciseId);
+    _completedSets[old.exerciseId] = 0;
+    _exerciseSetsData.remove(old.exerciseId);
+    final updated = List<PlanExercise>.from(plan.exercises);
+    updated[_currentExerciseIndex] = PlanExercise(
+      exerciseId: replacement.id,
+      exercise: replacement,
+      targetSets: old.effectiveSets > 0 ? old.effectiveSets : 3,
+      targetReps: old.targetSecondsPerSet != null ? 12 : old.targetReps,
+      targetSecondsPerSet: replacement.isCardio
+          ? null
+          : old.targetSecondsPerSet,
+      targetDurationMinutes: replacement.isCardio
+          ? (old.targetDurationMinutes ?? 20)
+          : null,
+      targetDistanceMeters: replacement.isDistanceCardio
+          ? (old.targetDistanceMeters ?? 3000)
+          : null,
+      customRestSeconds: old.customRestSeconds,
+      order: old.order,
+      unmatchedName: null,
+    );
+    _currentPlan = plan.copyWith(exercises: updated);
+    _currentSetInExercise = 0;
+    _completedSets.putIfAbsent(replacement.id, () => 0);
+    notifyListeners();
+  }
+
   /// 切换展开状态
   void toggleExpanded() {
     _isExpanded = !_isExpanded;
@@ -284,6 +347,7 @@ class TrainingProgressProvider extends ChangeNotifier {
     _currentSetInExercise = 0;
     _completedSets = {};
     _completedCardio.clear();
+    _skippedExerciseIds.clear();
     _cardioDurationSeconds.clear();
     _cardioDistanceMeters.clear();
     _exerciseSetsData.clear();
@@ -339,11 +403,18 @@ class TrainingProgressProvider extends ChangeNotifier {
       }
     }
 
+    final actualMuscles = <PrimaryMuscleGroup>{};
+    for (final recorded in recordedExercises) {
+      final muscle = recorded.exercise?.primaryMuscle;
+      if (muscle != null) actualMuscles.add(muscle);
+    }
     return WorkoutRecord(
       id: _uuid.v4(),
       date: now,
       durationSeconds: durationSeconds,
-      trainedMuscles: plan?.targetMuscles ?? const [],
+      trainedMuscles: actualMuscles.isNotEmpty
+          ? actualMuscles.toList()
+          : (plan?.effectiveTargetMuscles ?? const []),
       exercises: recordedExercises,
       planId: plan?.id,
       planName: plan?.name,

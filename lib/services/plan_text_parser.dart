@@ -134,9 +134,21 @@ const Map<String, int> _englishWeekdays = {
   'sunday': 7,
 };
 
-/// 「N组×M次」/「N组，每组M次」/「N sets x M reps」（M 可为 8-12 的范围，取较小值）。
+/// 「组间休 2分钟 / 休息60秒 / rest 90s」→ 秒数。
+final RegExp _restDurationPattern = RegExp(
+  r'(?:组间|动作间|间歇)?\s*(?:休息|休)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(秒钟?|秒|sec(?:ond)?s?|s\b|分钟|分|min(?:ute)?s?|m\b)',
+  caseSensitive: false,
+);
+
+/// 「3组×60秒」——按每组的秒数处理，而不是按次数。
+final RegExp _setsThenSeconds = RegExp(
+  r'(\d+)\s*(?:组|sets?)\s*(?:[，,、:：]?\s*(?:每组|每侧|单侧|each\s*side|per\s*side|each|of)?\s*[×xX*]?\s*)(\d+(?:\.\d+)?)\s*(秒|sec(?:ond)?s?|s\b|分钟|分|min(?:ute)?s?|m\b)',
+  caseSensitive: false,
+);
+
+/// 「N组×M次」/「N组，每组M次」/「N sets x M reps」（也兼容「每侧 12 次」「12 次/侧」）。
 final RegExp _setsThenReps = RegExp(
-  r'(\d+)\s*(?:组|sets?)\s*(?:[，,、:：]?\s*(?:每组|each|of)?\s*[×xX*]?\s*)(\d+)(?:\s*[-~～—–到至]\s*\d+)?\s*(?:次|reps?)?',
+  r'(\d+)\s*(?:组|sets?)\s*(?:[，,、:：]?\s*(?:每组|每侧|单侧|each\s*side|per\s*side|each|of)?\s*[×xX*]?\s*)(?:每侧|单侧)?\s*(\d+)(?:\s*[-~～—–到至]\s*\d+)?\s*(?:次(?:\s*(?:/|每)?\s*侧)?|reps?(?:\s*(?:/|per)\s*side)?)',
   caseSensitive: false,
 );
 
@@ -218,51 +230,135 @@ String _cleanExerciseName(String raw) {
   return name.trim();
 }
 
-/// 解析一行里的动作：返回 (动作名, 组数, 每组次数)，不是动作行则 null。
-(String, int, int)? _parseExerciseLine(String line) {
+int? _durationToSeconds(String number, String unit) {
+  final value = double.tryParse(number);
+  if (value == null || value <= 0) return null;
+  final isMinute =
+      unit.startsWith('分') ||
+      unit.toLowerCase().startsWith('min') ||
+      unit.toLowerCase() == 'm';
+  return (isMinute ? value * 60 : value).round().clamp(1, 7200);
+}
+
+String? _canonicalCardioName(String text) {
+  final lower = text.toLowerCase();
+  if (RegExp(r'游泳|swim').hasMatch(lower)) return 'Swimming';
+  if (RegExp(r'快走|walk').hasMatch(lower)) return 'Brisk Walking';
+  if (RegExp(r'骑行|单车|cycl|bik').hasMatch(lower)) return 'Outdoor Cycling';
+  if (RegExp(r'跳绳|jump\s*rope|rope\s*jump').hasMatch(lower)) {
+    return 'Rope Jumping';
+  }
+  if (RegExp(r'跑|慢跑|稳跑|jog|\brun\b|\brunning\b').hasMatch(lower)) {
+    return 'Outdoor Running';
+  }
+  return null;
+}
+
+/// 解析一行里的动作，返回可并入 WeeklyPlanImport JSON 的 Map。
+Map<String, dynamic>? _parseExerciseLine(String line) {
+  var work = line;
+  int? restSeconds;
+  final rest = _restDurationPattern.firstMatch(work);
+  if (rest != null) {
+    restSeconds = _durationToSeconds(rest.group(1)!, rest.group(2)!);
+    work = work.replaceRange(rest.start, rest.end, '');
+  }
+  work = work.replaceAll(RegExp(r'[｜|]+'), ' ').trim();
+
+  // 有氧：距离优先（3 公里稳跑 / 3km run），也支持按分钟的跑步目标。
+  final cardioName = _canonicalCardioName(work);
+  if (cardioName != null) {
+    final distanceMatch = RegExp(
+      r'(\d+(?:\.\d+)?)\s*(?:公里|千米|km|kilometers?)',
+      caseSensitive: false,
+    ).firstMatch(work);
+    final durationMatch = RegExp(
+      r'(\d+)\s*(?:分钟|分|min(?:ute)?s?|m\b)',
+      caseSensitive: false,
+    ).firstMatch(work);
+    if (distanceMatch != null) {
+      final km = double.tryParse(distanceMatch.group(1)!);
+      if (km != null && km > 0) {
+        final result = <String, dynamic>{
+          'exerciseName': cardioName,
+          'targetDistanceMeters': km * 1000,
+        };
+        if (restSeconds != null) result['customRestSeconds'] = restSeconds;
+        return result;
+      }
+    }
+    if (durationMatch != null) {
+      final mins = int.tryParse(durationMatch.group(1)!);
+      if (mins != null && mins > 0) {
+        final result = <String, dynamic>{
+          'exerciseName': cardioName,
+          'targetDurationMinutes': mins,
+        };
+        if (restSeconds != null) result['customRestSeconds'] = restSeconds;
+        return result;
+      }
+    }
+  }
+
   String? matchText;
   int sets = 3;
   int reps = 12;
+  int? secondsPerSet;
   int start = -1;
 
-  final setsReps = _setsThenReps.firstMatch(line);
-  if (setsReps != null) {
-    matchText = setsReps.group(0);
-    start = setsReps.start;
-    sets = int.parse(setsReps.group(1)!);
-    reps = int.parse(setsReps.group(2)!);
+  final timed = _setsThenSeconds.firstMatch(work);
+  if (timed != null) {
+    matchText = timed.group(0);
+    start = timed.start;
+    sets = int.parse(timed.group(1)!);
+    secondsPerSet = _durationToSeconds(timed.group(2)!, timed.group(3)!);
   } else {
-    final compact = _compactSetsReps.firstMatch(line);
-    if (compact != null) {
-      matchText = compact.group(0);
-      start = compact.start;
-      sets = int.parse(compact.group(1)!);
-      reps = int.parse(compact.group(2)!);
+    final setsReps = _setsThenReps.firstMatch(work);
+    if (setsReps != null) {
+      matchText = setsReps.group(0);
+      start = setsReps.start;
+      sets = int.parse(setsReps.group(1)!);
+      reps = int.parse(setsReps.group(2)!);
     } else {
-      final onlySets = _setsOnly.firstMatch(line);
-      if (onlySets != null) {
-        matchText = onlySets.group(0);
-        start = onlySets.start;
-        sets = int.parse(onlySets.group(1)!);
+      final compact = _compactSetsReps.firstMatch(work);
+      if (compact != null) {
+        matchText = compact.group(0);
+        start = compact.start;
+        sets = int.parse(compact.group(1)!);
+        reps = int.parse(compact.group(2)!);
       } else {
-        final onlyReps = _repsOnly.firstMatch(line);
-        if (onlyReps != null) {
-          matchText = onlyReps.group(0);
-          start = onlyReps.start;
-          reps = int.parse(onlyReps.group(1)!);
+        final onlySets = _setsOnly.firstMatch(work);
+        if (onlySets != null) {
+          matchText = onlySets.group(0);
+          start = onlySets.start;
+          sets = int.parse(onlySets.group(1)!);
+        } else {
+          final onlyReps = _repsOnly.firstMatch(work);
+          if (onlyReps != null) {
+            matchText = onlyReps.group(0);
+            start = onlyReps.start;
+            reps = int.parse(onlyReps.group(1)!);
+          }
         }
       }
     }
   }
 
   if (matchText == null || start <= 0) return null;
-  final name = _cleanExerciseName(line.substring(0, start));
+  final name = _cleanExerciseName(work.substring(0, start));
   if (name.length < 2 || !RegExp(r'[A-Za-z\u4e00-\u9fff]').hasMatch(name)) {
     return null;
   }
   // 防止把 "Day 3 4 sets" 的说明误当动作；合法的组/次范围做个兜底。
   if (sets < 1 || sets > 20 || reps < 1 || reps > 200) return null;
-  return (name, sets, reps);
+  final result = <String, dynamic>{
+    'exerciseName': name,
+    'targetSets': sets,
+    'targetReps': secondsPerSet == null ? reps : 1,
+  };
+  if (secondsPerSet != null) result['targetSecondsPerSet'] = secondsPerSet;
+  if (restSeconds != null) result['customRestSeconds'] = restSeconds;
+  return result;
 }
 
 List<String> _inferMuscles(String text) {
@@ -280,6 +376,7 @@ List<String> _inferMuscles(String text) {
   add('arms', r'手臂|二头|三头|肱|臂|arms?|bicep|tricep');
   add('legs', r'腿|臀|股|legs?|glute|quad|hamstring|calf|小腿|大腿');
   add('core', r'核心|腹肌|腹部|核心肌群|core|abs?');
+  add('cardio', r'有氧|心肺|跑步|慢跑|稳跑|快走|游泳|骑行|跳绳|cardio');
   return muscles;
 }
 
@@ -290,6 +387,7 @@ Map<String, dynamic>? parsePlanTextToWeeklyJson(String text) {
   final dayMuscles = <int, List<String>>{};
   String? planName;
   int? currentDay;
+  bool currentDayIsRest = false;
 
   for (final rawLine in text.split(RegExp(r'\r?\n'))) {
     final line = _stripMarkdownAndBullets(rawLine);
@@ -302,18 +400,19 @@ Map<String, dynamic>? parsePlanTextToWeeklyJson(String text) {
       currentDay = weekday.$1;
       final rest = weekday.$2.trim();
       exerciseText = rest;
+      currentDayIsRest = RegExp(
+        r'休息|恢复|休息日|\brest\b|\boff\b',
+        caseSensitive: false,
+      ).hasMatch(rest);
+      if (currentDayIsRest) continue;
       final inferred = _inferMuscles(rest);
       if (inferred.isNotEmpty) {
         dayMuscles.putIfAbsent(currentDay, () => []).addAll(inferred);
       }
       if (rest.isEmpty) continue;
-      // 行头后面直接跟动作（如「周一：卧推 4组×10次」）时继续往下解析。
-      if (_setsThenReps.firstMatch(rest) == null &&
-          _compactSetsReps.firstMatch(rest) == null &&
-          _setsOnly.firstMatch(rest) == null &&
-          _repsOnly.firstMatch(rest) == null) {
-        continue;
-      }
+    } else if (currentDayIsRest) {
+      // 「周二：休息日」「周五：完全休息日」下若还有零散文字，一律跳过。
+      continue;
     }
 
     // 同一行用分号隔开多个动作时，逐个解析。
@@ -325,12 +424,8 @@ Map<String, dynamic>? parsePlanTextToWeeklyJson(String text) {
       parsedAny = true;
       currentDay ??= 1;
       final day = currentDay;
-      dayExercises.putIfAbsent(day, () => []).add({
-        'exerciseName': parsed.$1,
-        'targetSets': parsed.$2,
-        'targetReps': parsed.$3,
-      });
-      final inferred = _inferMuscles(parsed.$1);
+      dayExercises.putIfAbsent(day, () => []).add(parsed);
+      final inferred = _inferMuscles(parsed['exerciseName'] as String);
       if (inferred.isNotEmpty) {
         final existing = dayMuscles.putIfAbsent(day, () => []);
         for (final muscle in inferred) {

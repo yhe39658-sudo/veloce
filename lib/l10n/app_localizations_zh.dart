@@ -3628,4 +3628,246 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get caloriesNeedWeight => '完善体重后估算';
+
+  @override
+  String planDetailSetsSeconds(int sets, int seconds) {
+    return '$sets 组 × $seconds 秒/组';
+  }
+
+  @override
+  String widgetProgressSummaryHold(
+    String name,
+    int current,
+    int total,
+    int seconds,
+  ) {
+    return '$name $current/$total组 · $seconds秒/组';
+  }
+
+  @override
+  String get pfTargetSecondsLabel => '每组秒数';
+
+  @override
+  String aiHoldTarget(int seconds) {
+    return '$seconds 秒/组';
+  }
+
+  @override
+  String get pfScheduleWeeklyDaysLabel => '选择每周重复的星期（可多选）';
+
+  @override
+  String get pfScheduleSelectWeekdayRequired => '至少选一天';
+
+  @override
+  String get aiEditWeekdays => '调整星期';
+
+  @override
+  String get trainingRestEnded => '休息结束';
+
+  @override
+  String get trainingRestEndedHint => '长按 1 秒确认开始下一组';
+
+  @override
+  String get trainingPrepareCountdown => '准备';
+
+  @override
+  String get settingsFeedback => '意见反馈';
+
+  @override
+  String get settingsFeedbackSubtitle => '发邮件或去 GitHub 提 Issue';
+
+  @override
+  String get feedbackMailSubject => '意见反馈';
+
+  @override
+  String get feedbackIntro => '遇到问题或有建议，欢迎告诉 Leo。';
+
+  @override
+  String get feedbackEmailTitle => '发邮件反馈';
+
+  @override
+  String get feedbackEmailSubtitle => '主题会自动带上 App 版本';
+
+  @override
+  String get feedbackIssueTitle => '去 GitHub 提交 Issue';
+
+  @override
+  String get feedbackIssueSubtitle => '适合反馈 Bug、功能建议';
+
+  @override
+  String get feedbackCopyEmail => '复制邮箱';
+
+  @override
+  String get statsBodyData => '身体数据';
+
+  @override
+  String get statsBodyDataSubtitle => '记录体重、体脂、腰围，查看趋势';
+
+  @override
+  String get bodyDataWeight => '体重（kg）';
+
+  @override
+  String get bodyDataBodyFat => '体脂率（%）';
+
+  @override
+  String get bodyDataWaist => '腰围（cm）';
+
+  @override
+  String get bodyDataAdd => '添加记录';
+
+  @override
+  String get bodyDataEmpty => '还没有身体数据，记下第一条吧';
+
+  @override
+  String get bodyDataAtLeastOne => '至少填一项';
+
+  @override
+  String get bodyDataInvalid => '请输入有效的数值';
+
+  @override
+  String get bodyDataDelete => '删除记录';
+
+  @override
+  String get bodyDataNoTrend => '至少两条记录后显示趋势图';
+
+  @override
+  String trainingLastBest(String weight, int reps) {
+    return '上次：${weight}kg × $reps次';
+  }
+
+  @override
+  String trainingLastBodyweight(int reps) {
+    return '上次：自重 × $reps次';
+  }
+
+  @override
+  String get trainingIncreaseHint => '上次完成目标，这次可以试试加重';
+
+  @override
+  String get trainingExerciseMenu => '动作选项';
+
+  @override
+  String get trainingReplaceExercise => '替换动作';
+
+  @override
+  String get trainingSkipExercise => '跳过这个动作';
+
+  @override
+  String get trainingSkipExerciseConfirmTitle => '跳过这个动作？';
+
+  @override
+  String get trainingSkipExerciseConfirmBody => '本动作会跳过，不记录完成组，不影响其他动作。';
+
+  @override
+  String get trainingNoAlternativeExercise => '没有可替换的动作';
+
+  @override
+  String get trainingAddRpeNote => '记录 RPE / 备注';
+
+  @override
+  String trainingRpeSummary(int rpe, String note) {
+    return 'RPE $rpe · $note';
+  }
+
+  @override
+  String get trainingRpeTitle => '这次训练感觉如何？';
+
+  @override
+  String get trainingRpeHint => 'RPE 1–10：1 很轻松，10 极限';
+
+  @override
+  String get trainingNoteLabel => '训练备注';
+
+  @override
+  String get trainingNoteHint => '写点什么，比如状态、失误或下次注意';
+
+  @override
+  String get completedShareSummary => '分享总结';
+
+  @override
+  String get completedShareSubject => 'Veloce 训练总结';
+
+  @override
+  String trainingSavedDuration(String duration) {
+    return '训练时长 $duration';
+  }
+
+  @override
+  String get exerciseDemoBadge => '动作示范 · 自动播放';
+
+  @override
+  String get toolsTitle => '工具';
+
+  @override
+  String get hiitTitle => 'HIIT / Tabata';
+
+  @override
+  String get hiitTabata => 'Tabata';
+
+  @override
+  String get hiitCustom => '自定义 HIIT';
+
+  @override
+  String get hiitWork => '运动（秒）';
+
+  @override
+  String get hiitRest => '休息（秒）';
+
+  @override
+  String get hiitRounds => '轮数';
+
+  @override
+  String get hiitReady => '准备开始';
+
+  @override
+  String get hiitWorkPhase => '运动';
+
+  @override
+  String get hiitRestPhase => '休息';
+
+  @override
+  String get hiitDone => '完成';
+
+  @override
+  String get hiitStart => '开始';
+
+  @override
+  String get hiitPause => '暂停';
+
+  @override
+  String get hiitReset => '重置';
+
+  @override
+  String hiitRoundProgress(int current, int total) {
+    return '第 $current / $total 轮';
+  }
+
+  @override
+  String get reportsTitle => '训练报告';
+
+  @override
+  String get reportsWeekly => '周报';
+
+  @override
+  String get reportsMonthly => '月报';
+
+  @override
+  String get reportsYearly => '年报';
+
+  @override
+  String reportsStreakDays(int days) {
+    return '连续打卡 $days 天';
+  }
+
+  @override
+  String get reportsSessions => '训练次数';
+
+  @override
+  String get reportsDuration => '训练时长';
+
+  @override
+  String get reportsTotalSets => '完成组数';
+
+  @override
+  String get reportsVolume => '训练容量';
 }

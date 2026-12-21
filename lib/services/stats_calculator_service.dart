@@ -325,11 +325,7 @@ class StatsCalculatorService {
     }
 
     for (final record in records) {
-      for (final recordedExercise in record.exercises) {
-        final exercise = recordedExercise.exercise;
-        if (exercise != null) touch(exercise.primaryMuscle, record.date);
-      }
-      for (final muscle in record.trainedMuscles) {
+      for (final muscle in record.effectiveTrainedMuscles) {
         touch(muscle, record.date);
       }
     }

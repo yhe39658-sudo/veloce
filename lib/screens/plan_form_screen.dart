@@ -42,10 +42,21 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
   int _defaultRestSeconds = 60;
   List<int?> _transitionRestSeconds = [];
   bool _syncWeekly = false;
+  final Set<int> _weeklyDays = {};
 
   bool _isSaving = false;
 
   bool get isEditMode => widget.plan != null;
+
+  /// 训练部位按已选动作的实际主部位汇总，避免选择状态漏项。
+  List<PrimaryMuscleGroup> get _effectiveTargetMuscles {
+    final muscles = <PrimaryMuscleGroup>{};
+    for (final exercise in _selectedExercises) {
+      final muscle = exercise.exercise?.primaryMuscle;
+      if (muscle != null) muscles.add(muscle);
+    }
+    return muscles.isEmpty ? _selectedMuscles : muscles.toList();
+  }
 
   @override
   void initState() {
@@ -55,7 +66,14 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
     final editingPlan = widget.plan;
     if (isEditMode && editingPlan != null) {
       _selectedMuscles = List.from(editingPlan.targetMuscles);
-      _selectedExercises = List.from(editingPlan.exercises);
+      _selectedExercises = editingPlan.exercises.map((exercise) {
+        if (exercise.targetSecondsPerSet == null &&
+            (exercise.exercise?.isTimeBased ?? false) &&
+            !exercise.isCardio) {
+          return exercise.copyWith(targetSecondsPerSet: 60, targetReps: 1);
+        }
+        return exercise;
+      }).toList();
       _nameController.text = editingPlan.name;
       _defaultRestSeconds = editingPlan.defaultRestSeconds;
       _transitionRestSeconds = List<int?>.from(
@@ -574,7 +592,7 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                 const SizedBox(height: 12),
                 _buildSummaryRow(
                   l10n.pfSummaryMuscles,
-                  _selectedMuscles.map((m) => m.displayName).join(', '),
+                  _effectiveTargetMuscles.map((m) => m.displayName).join(', '),
                   theme,
                 ),
                 const Divider(height: 24),
@@ -655,6 +673,8 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                       _updateExerciseSets(index, newSets),
                   onRepsChanged: (newReps) =>
                       _updateExerciseReps(index, newReps),
+                  onHoldSecondsChanged: (newSeconds) =>
+                      _updateExerciseHoldSeconds(index, newSeconds),
                   onCardioDurationChanged: (newMinutes) =>
                       _updateExerciseDuration(index, newMinutes),
                   onCardioDistanceChanged: (newMeters) =>
@@ -686,6 +706,17 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                 _buildScheduleChoice(false, theme, l10n),
               ],
             ),
+            if (_syncWeekly) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.pfScheduleWeeklyDaysLabel,
+                style: context.bodySmall.copyWith(
+                  color: theme.secondaryTextColor,
+                ),
+              ),
+              const SizedBox(height: 8),
+              _buildWeekdayChips(theme, l10n),
+            ],
           ],
         ],
       ),
@@ -773,6 +804,14 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
     setState(() {
       final exercise = _selectedExercises[index];
       _selectedExercises[index] = exercise.copyWith(targetReps: newReps);
+    });
+  }
+
+  void _updateExerciseHoldSeconds(int index, int newSeconds) {
+    setState(() {
+      _selectedExercises[index] = _selectedExercises[index].copyWith(
+        targetSecondsPerSet: newSeconds.clamp(5, 600),
+      );
     });
   }
 
@@ -963,7 +1002,12 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
     return Expanded(
       child: GestureDetector(
         key: Key(weekly ? 'pf-schedule-weekly' : 'pf-schedule-today'),
-        onTap: () => setState(() => _syncWeekly = weekly),
+        onTap: () => setState(() {
+          _syncWeekly = weekly;
+          if (weekly && _weeklyDays.isEmpty) {
+            _weeklyDays.add(DateTime.now().weekday);
+          }
+        }),
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
@@ -1011,6 +1055,47 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildWeekdayChips(AppThemeData theme, AppLocalizations l10n) {
+    final labels = [
+      l10n.aiDayNameMon,
+      l10n.aiDayNameTue,
+      l10n.aiDayNameWed,
+      l10n.aiDayNameThu,
+      l10n.aiDayNameFri,
+      l10n.aiDayNameSat,
+      l10n.aiDayNameSun,
+    ];
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (var i = 0; i < labels.length; i++)
+          FilterChip(
+            key: Key('pf-weekday-${i + 1}'),
+            label: Text(labels[i]),
+            selected: _weeklyDays.contains(i + 1),
+            showCheckmark: false,
+            selectedColor: theme.accentColor.withValues(alpha: 0.22),
+            backgroundColor: theme.surfaceColorRaised,
+            side: BorderSide(
+              color: _weeklyDays.contains(i + 1)
+                  ? theme.accentColor
+                  : theme.dividerColor,
+            ),
+            labelStyle: TextStyle(
+              color: _weeklyDays.contains(i + 1)
+                  ? theme.accentColor
+                  : theme.textColor,
+              fontWeight: FontWeight.w600,
+            ),
+            onSelected: (_) => setState(() {
+              if (!_weeklyDays.add(i + 1)) _weeklyDays.remove(i + 1);
+            }),
+          ),
+      ],
     );
   }
 
@@ -1148,6 +1233,14 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
     }
 
     final planProvider = context.read<PlanProvider>();
+    final weeklyDays = _weeklyDays.where((d) => d >= 1 && d <= 7).toList()
+      ..sort();
+    if (!isEditMode && _syncWeekly && weeklyDays.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.pfScheduleSelectWeekdayRequired)),
+      );
+      return;
+    }
 
     // 计算预估时长
     final estimatedDuration =
@@ -1161,7 +1254,7 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
         // 编辑模式
         final updatedPlan = editingPlan.copyWith(
           name: name,
-          targetMuscles: _selectedMuscles,
+          targetMuscles: _effectiveTargetMuscles,
           exercises: _selectedExercises,
           updatedAt: DateTime.now(),
           estimatedDuration: estimatedDuration,
@@ -1174,22 +1267,24 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
         final newPlan = WorkoutPlan(
           id: const Uuid().v4(),
           name: name,
-          targetMuscles: _selectedMuscles,
+          targetMuscles: _effectiveTargetMuscles,
           exercises: _selectedExercises,
           createdAt: DateTime.now(),
           estimatedDuration: estimatedDuration,
           defaultRestSeconds: _defaultRestSeconds,
-          repeatWeekday: _syncWeekly ? DateTime.now().weekday : null,
+          repeatWeekday: _syncWeekly ? weeklyDays.first : null,
+          repeatWeekdays: _syncWeekly ? weeklyDays : const [],
           transitionRestSeconds: List<int?>.from(_transitionRestSeconds),
         );
         await planProvider.createPlan(newPlan);
-        final now = DateTime.now();
-        await planProvider.assignPlanToDate(
-          newPlan.id,
-          DateTime(now.year, now.month, now.day),
-        );
         if (_syncWeekly) {
-          await planProvider.ensureRecurringOccurrences();
+          await planProvider.scheduleWeeklyWeekdays(newPlan.id, weeklyDays);
+        } else {
+          final now = DateTime.now();
+          await planProvider.assignPlanToDate(
+            newPlan.id,
+            DateTime(now.year, now.month, now.day),
+          );
         }
       }
 

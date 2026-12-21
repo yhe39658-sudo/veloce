@@ -166,12 +166,20 @@ class ExerciseEntryImport {
   /// 有氧按距离：目标米数（如 3000）；力量动作为 null。
   final double? targetDistanceMeters;
 
+  /// 等长/计时动作（如平板支撑）每组的秒数；普通次数动作为 null。
+  final int? targetSecondsPerSet;
+
+  /// 本动作组间休息秒数（文字计划里的「组间休 2分钟」）。
+  final int? customRestSeconds;
+
   const ExerciseEntryImport({
     required this.exerciseName,
     this.targetSets = 3,
     this.targetReps = 12,
     this.targetDurationMinutes,
     this.targetDistanceMeters,
+    this.targetSecondsPerSet,
+    this.customRestSeconds,
   });
 
   /// Parse from JSON with graceful handling of missing fields
@@ -181,6 +189,10 @@ class ExerciseEntryImport {
     final distanceMetersRaw =
         json['targetDistanceMeters'] ?? json['distanceMeters'];
     final distanceKmRaw = json['targetDistanceKm'] ?? json['distanceKm'];
+    final secondsRaw =
+        json['targetSecondsPerSet'] ??
+        json['targetDurationSeconds'] ??
+        json['holdSeconds'];
     return ExerciseEntryImport(
       exerciseName: json['exerciseName'] as String? ?? '',
       targetSets: (json['targetSets'] as num?)?.toInt() ?? 3,
@@ -192,6 +204,11 @@ class ExerciseEntryImport {
       targetDistanceMeters: distanceMetersRaw is num
           ? distanceMetersRaw.toDouble()
           : (distanceKmRaw is num ? distanceKmRaw.toDouble() * 1000 : null),
+      targetSecondsPerSet: secondsRaw is num ? secondsRaw.toInt() : null,
+      customRestSeconds:
+          (json['customRestSeconds'] as num?)?.toInt() ??
+          (json['restSeconds'] as num?)?.toInt() ??
+          (json['rest_seconds'] as num?)?.toInt(),
     );
   }
 
@@ -203,6 +220,8 @@ class ExerciseEntryImport {
       'targetReps': targetReps,
       'targetDurationMinutes': targetDurationMinutes,
       'targetDistanceMeters': targetDistanceMeters,
+      'targetSecondsPerSet': targetSecondsPerSet,
+      'customRestSeconds': customRestSeconds,
     };
   }
 
@@ -214,7 +233,9 @@ class ExerciseEntryImport {
         other.targetSets == targetSets &&
         other.targetReps == targetReps &&
         other.targetDurationMinutes == targetDurationMinutes &&
-        other.targetDistanceMeters == targetDistanceMeters;
+        other.targetDistanceMeters == targetDistanceMeters &&
+        other.targetSecondsPerSet == targetSecondsPerSet &&
+        other.customRestSeconds == customRestSeconds;
   }
 
   @override
@@ -224,6 +245,8 @@ class ExerciseEntryImport {
     targetReps,
     targetDurationMinutes,
     targetDistanceMeters,
+    targetSecondsPerSet,
+    customRestSeconds,
   );
 
   @override

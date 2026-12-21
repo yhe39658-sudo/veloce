@@ -18,6 +18,9 @@ import '../widgets/stats_progress_section.dart';
 import '../widgets/stats_habit_section.dart';
 import '../widgets/stats_cardio_section.dart';
 import 'ai_analysis_screen.dart';
+import 'body_data_screen.dart';
+import 'training_reports_screen.dart';
+import '../providers/check_in_provider.dart';
 import '../services/user_preferences_service.dart';
 import '../animations/page_transitions.dart';
 import '../theme/build_context_text_styles.dart';
@@ -141,11 +144,20 @@ class _StatsScreenState extends State<StatsScreen> {
   Widget _buildBody(AppThemeData theme) {
     final all = _getAllRecords();
     if (all.isEmpty) {
+      int streakDays = 0;
+      try {
+        streakDays = context.watch<CheckInProvider>().streak;
+      } catch (_) {
+        streakDays = 0;
+      }
       // RefreshIndicator 需要可滚动子树；空态包一层 ListView
       return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
         children: [
+          _buildShortcuts(theme, streakDays),
+          const SizedBox(height: 16),
           SizedBox(
-            height: 480,
+            height: 420,
             child: Center(child: _buildGlobalEmptyState(theme)),
           ),
         ],
@@ -214,6 +226,12 @@ class _StatsScreenState extends State<StatsScreen> {
 
     // 密度小指标（收编进习惯区下方，口径在卡片内切换 近7天/近30天/全部）
 
+    int streakDays = 0;
+    try {
+      streakDays = context.watch<CheckInProvider>().streak;
+    } catch (_) {
+      streakDays = 0;
+    }
     return ListView(
       padding: EdgeInsets.only(
         left: 16,
@@ -222,6 +240,8 @@ class _StatsScreenState extends State<StatsScreen> {
         bottom: AppDimensions.bottomPadding(context),
       ),
       children: [
+        _buildShortcuts(theme, streakDays),
+        const SizedBox(height: 16),
         StatsTodayCard(loadRatio: loadRatio, recency: recency, theme: theme),
         const SizedBox(height: 20),
         if (cardioSummary.hasData) ...[
@@ -253,6 +273,84 @@ class _StatsScreenState extends State<StatsScreen> {
         const SizedBox(height: 20),
         DensityMetricCard(records: _newRecords, asOf: asOf, theme: theme),
         const SizedBox(height: 20),
+      ],
+    );
+  }
+
+  Widget _buildShortcut({
+    required Key key,
+    required IconData icon,
+    required String title,
+    required AppThemeData theme,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      key: key,
+      color: theme.surfaceColorRaised,
+      borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: theme.accentColor),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: context.labelLarge.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: theme.textColor,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: theme.secondaryTextColor,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildShortcuts(AppThemeData theme, int streakDays) {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildShortcut(
+            key: const Key('stats-body-data-entry'),
+            icon: Icons.monitor_weight_outlined,
+            title: context.l10n.statsBodyData,
+            theme: theme,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const BodyDataScreen()),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _buildShortcut(
+            key: const Key('stats-reports-entry'),
+            icon: Icons.assessment_outlined,
+            title: context.l10n.reportsTitle,
+            theme: theme,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => TrainingReportsScreen(
+                  records: _newRecords,
+                  streakDays: streakDays,
+                ),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

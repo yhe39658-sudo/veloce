@@ -2,10 +2,16 @@ package com.yhe39658.veloce
 
 import android.content.ComponentName
 import android.content.Intent
+import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -13,6 +19,9 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.Locale
 
 class MainActivity : FlutterActivity() {
+
+    private var restEndAlarmPlayer: MediaPlayer? = null
+    private var restEndVibrator: Vibrator? = null
 
     companion object {
         const val CHANNEL = "com.yhe39658.veloce/timer_service"
@@ -160,7 +169,11 @@ class MainActivity : FlutterActivity() {
                 "openUrl" -> {
                     val url = call.argument<String>("url")
                     val opened = try {
-                        if (url.isNullOrBlank() || !url.startsWith("https://github.com/")) {
+                        val allowed = url != null && (
+                            url.startsWith("https://github.com/") ||
+                            url.startsWith("mailto:")
+                        )
+                        if (!allowed) {
                             false
                         } else {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
@@ -175,9 +188,69 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(opened)
                 }
+                "startRestEndAlarm" -> {
+                    try {
+                        stopRestEndAlarm()
+                        val audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                        audio.setStreamVolume(
+                            AudioManager.STREAM_ALARM,
+                            audio.getStreamMaxVolume(AudioManager.STREAM_ALARM),
+                            0
+                        )
+                        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                        val player = MediaPlayer()
+                        player.setAudioStreamType(AudioManager.STREAM_ALARM)
+                        player.isLooping = true
+                        player.setDataSource(this, uri)
+                        player.prepare()
+                        player.start()
+                        restEndAlarmPlayer = player
+                        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            vibrator.vibrate(
+                                VibrationEffect.createWaveform(longArrayOf(0, 600, 500), 0)
+                            )
+                        } else {
+                            @Suppress("DEPRECATION")
+                            vibrator.vibrate(longArrayOf(0, 600, 500), 0)
+                        }
+                        restEndVibrator = vibrator
+                        result.success(true)
+                    } catch (e: Exception) {
+                        android.util.Log.d("MainActivity", "startRestEndAlarm failed: ${e.message}")
+                        result.success(false)
+                    }
+                }
+                "stopRestEndAlarm" -> {
+                    stopRestEndAlarm()
+                    result.success(true)
+                }
                 else -> result.notImplemented()
             }
         }
+    }
+
+    private fun stopRestEndAlarm() {
+        try {
+            restEndAlarmPlayer?.stop()
+        } catch (_: Exception) {
+        }
+        try {
+            restEndAlarmPlayer?.release()
+        } catch (_: Exception) {
+        }
+        restEndAlarmPlayer = null
+        try {
+            restEndVibrator?.cancel()
+        } catch (_: Exception) {
+        }
+        restEndVibrator = null
+    }
+
+    override fun onDestroy() {
+        stopRestEndAlarm()
+        super.onDestroy()
     }
 
     private fun getOemAutoStartIntents(): List<Intent> {

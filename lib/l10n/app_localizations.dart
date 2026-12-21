@@ -6531,6 +6531,449 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'完善体重后估算'**
   String get caloriesNeedWeight;
+
+  /// No description provided for @planDetailSetsSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'{sets} 组 × {seconds} 秒/组'**
+  String planDetailSetsSeconds(int sets, int seconds);
+
+  /// No description provided for @widgetProgressSummaryHold.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} {current}/{total}组 · {seconds}秒/组'**
+  String widgetProgressSummaryHold(
+    String name,
+    int current,
+    int total,
+    int seconds,
+  );
+
+  /// No description provided for @pfTargetSecondsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'每组秒数'**
+  String get pfTargetSecondsLabel;
+
+  /// No description provided for @aiHoldTarget.
+  ///
+  /// In zh, this message translates to:
+  /// **'{seconds} 秒/组'**
+  String aiHoldTarget(int seconds);
+
+  /// No description provided for @pfScheduleWeeklyDaysLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择每周重复的星期（可多选）'**
+  String get pfScheduleWeeklyDaysLabel;
+
+  /// No description provided for @pfScheduleSelectWeekdayRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少选一天'**
+  String get pfScheduleSelectWeekdayRequired;
+
+  /// No description provided for @aiEditWeekdays.
+  ///
+  /// In zh, this message translates to:
+  /// **'调整星期'**
+  String get aiEditWeekdays;
+
+  /// No description provided for @trainingRestEnded.
+  ///
+  /// In zh, this message translates to:
+  /// **'休息结束'**
+  String get trainingRestEnded;
+
+  /// No description provided for @trainingRestEndedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'长按 1 秒确认开始下一组'**
+  String get trainingRestEndedHint;
+
+  /// No description provided for @trainingPrepareCountdown.
+  ///
+  /// In zh, this message translates to:
+  /// **'准备'**
+  String get trainingPrepareCountdown;
+
+  /// No description provided for @settingsFeedback.
+  ///
+  /// In zh, this message translates to:
+  /// **'意见反馈'**
+  String get settingsFeedback;
+
+  /// No description provided for @settingsFeedbackSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发邮件或去 GitHub 提 Issue'**
+  String get settingsFeedbackSubtitle;
+
+  /// No description provided for @feedbackMailSubject.
+  ///
+  /// In zh, this message translates to:
+  /// **'意见反馈'**
+  String get feedbackMailSubject;
+
+  /// No description provided for @feedbackIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'遇到问题或有建议，欢迎告诉 Leo。'**
+  String get feedbackIntro;
+
+  /// No description provided for @feedbackEmailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发邮件反馈'**
+  String get feedbackEmailTitle;
+
+  /// No description provided for @feedbackEmailSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'主题会自动带上 App 版本'**
+  String get feedbackEmailSubtitle;
+
+  /// No description provided for @feedbackIssueTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'去 GitHub 提交 Issue'**
+  String get feedbackIssueTitle;
+
+  /// No description provided for @feedbackIssueSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'适合反馈 Bug、功能建议'**
+  String get feedbackIssueSubtitle;
+
+  /// No description provided for @feedbackCopyEmail.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制邮箱'**
+  String get feedbackCopyEmail;
+
+  /// No description provided for @statsBodyData.
+  ///
+  /// In zh, this message translates to:
+  /// **'身体数据'**
+  String get statsBodyData;
+
+  /// No description provided for @statsBodyDataSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录体重、体脂、腰围，查看趋势'**
+  String get statsBodyDataSubtitle;
+
+  /// No description provided for @bodyDataWeight.
+  ///
+  /// In zh, this message translates to:
+  /// **'体重（kg）'**
+  String get bodyDataWeight;
+
+  /// No description provided for @bodyDataBodyFat.
+  ///
+  /// In zh, this message translates to:
+  /// **'体脂率（%）'**
+  String get bodyDataBodyFat;
+
+  /// No description provided for @bodyDataWaist.
+  ///
+  /// In zh, this message translates to:
+  /// **'腰围（cm）'**
+  String get bodyDataWaist;
+
+  /// No description provided for @bodyDataAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加记录'**
+  String get bodyDataAdd;
+
+  /// No description provided for @bodyDataEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有身体数据，记下第一条吧'**
+  String get bodyDataEmpty;
+
+  /// No description provided for @bodyDataAtLeastOne.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少填一项'**
+  String get bodyDataAtLeastOne;
+
+  /// No description provided for @bodyDataInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入有效的数值'**
+  String get bodyDataInvalid;
+
+  /// No description provided for @bodyDataDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除记录'**
+  String get bodyDataDelete;
+
+  /// No description provided for @bodyDataNoTrend.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少两条记录后显示趋势图'**
+  String get bodyDataNoTrend;
+
+  /// No description provided for @trainingLastBest.
+  ///
+  /// In zh, this message translates to:
+  /// **'上次：{weight}kg × {reps}次'**
+  String trainingLastBest(String weight, int reps);
+
+  /// No description provided for @trainingLastBodyweight.
+  ///
+  /// In zh, this message translates to:
+  /// **'上次：自重 × {reps}次'**
+  String trainingLastBodyweight(int reps);
+
+  /// No description provided for @trainingIncreaseHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'上次完成目标，这次可以试试加重'**
+  String get trainingIncreaseHint;
+
+  /// No description provided for @trainingExerciseMenu.
+  ///
+  /// In zh, this message translates to:
+  /// **'动作选项'**
+  String get trainingExerciseMenu;
+
+  /// No description provided for @trainingReplaceExercise.
+  ///
+  /// In zh, this message translates to:
+  /// **'替换动作'**
+  String get trainingReplaceExercise;
+
+  /// No description provided for @trainingSkipExercise.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过这个动作'**
+  String get trainingSkipExercise;
+
+  /// No description provided for @trainingSkipExerciseConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过这个动作？'**
+  String get trainingSkipExerciseConfirmTitle;
+
+  /// No description provided for @trainingSkipExerciseConfirmBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'本动作会跳过，不记录完成组，不影响其他动作。'**
+  String get trainingSkipExerciseConfirmBody;
+
+  /// No description provided for @trainingNoAlternativeExercise.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可替换的动作'**
+  String get trainingNoAlternativeExercise;
+
+  /// No description provided for @trainingAddRpeNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录 RPE / 备注'**
+  String get trainingAddRpeNote;
+
+  /// No description provided for @trainingRpeSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'RPE {rpe} · {note}'**
+  String trainingRpeSummary(int rpe, String note);
+
+  /// No description provided for @trainingRpeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次训练感觉如何？'**
+  String get trainingRpeTitle;
+
+  /// No description provided for @trainingRpeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'RPE 1–10：1 很轻松，10 极限'**
+  String get trainingRpeHint;
+
+  /// No description provided for @trainingNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练备注'**
+  String get trainingNoteLabel;
+
+  /// No description provided for @trainingNoteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'写点什么，比如状态、失误或下次注意'**
+  String get trainingNoteHint;
+
+  /// No description provided for @completedShareSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享总结'**
+  String get completedShareSummary;
+
+  /// No description provided for @completedShareSubject.
+  ///
+  /// In zh, this message translates to:
+  /// **'Veloce 训练总结'**
+  String get completedShareSubject;
+
+  /// No description provided for @trainingSavedDuration.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练时长 {duration}'**
+  String trainingSavedDuration(String duration);
+
+  /// No description provided for @exerciseDemoBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'动作示范 · 自动播放'**
+  String get exerciseDemoBadge;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'工具'**
+  String get toolsTitle;
+
+  /// No description provided for @hiitTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'HIIT / Tabata'**
+  String get hiitTitle;
+
+  /// No description provided for @hiitTabata.
+  ///
+  /// In zh, this message translates to:
+  /// **'Tabata'**
+  String get hiitTabata;
+
+  /// No description provided for @hiitCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义 HIIT'**
+  String get hiitCustom;
+
+  /// No description provided for @hiitWork.
+  ///
+  /// In zh, this message translates to:
+  /// **'运动（秒）'**
+  String get hiitWork;
+
+  /// No description provided for @hiitRest.
+  ///
+  /// In zh, this message translates to:
+  /// **'休息（秒）'**
+  String get hiitRest;
+
+  /// No description provided for @hiitRounds.
+  ///
+  /// In zh, this message translates to:
+  /// **'轮数'**
+  String get hiitRounds;
+
+  /// No description provided for @hiitReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'准备开始'**
+  String get hiitReady;
+
+  /// No description provided for @hiitWorkPhase.
+  ///
+  /// In zh, this message translates to:
+  /// **'运动'**
+  String get hiitWorkPhase;
+
+  /// No description provided for @hiitRestPhase.
+  ///
+  /// In zh, this message translates to:
+  /// **'休息'**
+  String get hiitRestPhase;
+
+  /// No description provided for @hiitDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get hiitDone;
+
+  /// No description provided for @hiitStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始'**
+  String get hiitStart;
+
+  /// No description provided for @hiitPause.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂停'**
+  String get hiitPause;
+
+  /// No description provided for @hiitReset.
+  ///
+  /// In zh, this message translates to:
+  /// **'重置'**
+  String get hiitReset;
+
+  /// No description provided for @hiitRoundProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {current} / {total} 轮'**
+  String hiitRoundProgress(int current, int total);
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练报告'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsWeekly.
+  ///
+  /// In zh, this message translates to:
+  /// **'周报'**
+  String get reportsWeekly;
+
+  /// No description provided for @reportsMonthly.
+  ///
+  /// In zh, this message translates to:
+  /// **'月报'**
+  String get reportsMonthly;
+
+  /// No description provided for @reportsYearly.
+  ///
+  /// In zh, this message translates to:
+  /// **'年报'**
+  String get reportsYearly;
+
+  /// No description provided for @reportsStreakDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'连续打卡 {days} 天'**
+  String reportsStreakDays(int days);
+
+  /// No description provided for @reportsSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练次数'**
+  String get reportsSessions;
+
+  /// No description provided for @reportsDuration.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练时长'**
+  String get reportsDuration;
+
+  /// No description provided for @reportsTotalSets.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成组数'**
+  String get reportsTotalSets;
+
+  /// No description provided for @reportsVolume.
+  ///
+  /// In zh, this message translates to:
+  /// **'训练容量'**
+  String get reportsVolume;
 }
 
 class _AppLocalizationsDelegate

@@ -16,6 +16,7 @@ class CompletedMedalDisplay extends StatefulWidget {
   final AppThemeData theme;
   final double size;
   final int setsCount;
+  final VoidCallback? onShare;
 
   const CompletedMedalDisplay({
     super.key,
@@ -23,6 +24,7 @@ class CompletedMedalDisplay extends StatefulWidget {
     required this.theme,
     required this.size,
     this.setsCount = 0,
+    this.onShare,
   });
 
   @override
@@ -176,6 +178,21 @@ class _CompletedMedalDisplayState extends State<CompletedMedalDisplay>
                   style: context.labelLarge.copyWith(
                     color: theme.textColor.withValues(alpha: 0.86),
                     fontSize: 13,
+                  ),
+                ),
+              ),
+            ],
+            if (widget.onShare != null) ...[
+              const SizedBox(height: 8),
+              TextButton.icon(
+                key: const Key('completed-share-button'),
+                onPressed: widget.onShare,
+                icon: Icon(Icons.ios_share, size: 16, color: theme.accentColor),
+                label: Text(
+                  l10n.completedShareSummary,
+                  style: context.labelLarge.copyWith(
+                    color: theme.accentColor,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

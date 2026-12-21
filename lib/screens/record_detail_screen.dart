@@ -424,11 +424,11 @@ class _RecordDetailScreenState extends State<RecordDetailScreen> {
               ),
               Expanded(
                 child: _buildStatItem(
-                  widget.record.trainedMuscles.isEmpty
+                  widget.record.effectiveTrainedMuscles.isEmpty
                       ? l10n.recDetailNone
                       : localizedMuscleList(
                           context,
-                          widget.record.trainedMuscles,
+                          widget.record.effectiveTrainedMuscles,
                         ),
                   l10n.recDetailStatMuscles,
                   Icons.accessibility_new,

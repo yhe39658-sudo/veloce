@@ -3734,4 +3734,251 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caloriesNeedWeight => 'Add your weight to estimate';
+
+  @override
+  String planDetailSetsSeconds(int sets, int seconds) {
+    return '$sets sets × ${seconds}s per set';
+  }
+
+  @override
+  String widgetProgressSummaryHold(
+    String name,
+    int current,
+    int total,
+    int seconds,
+  ) {
+    return '$name $current/$total sets · ${seconds}s/set';
+  }
+
+  @override
+  String get pfTargetSecondsLabel => 'Seconds per set';
+
+  @override
+  String aiHoldTarget(int seconds) {
+    return '${seconds}s/set';
+  }
+
+  @override
+  String get pfScheduleWeeklyDaysLabel =>
+      'Choose weekdays to repeat (multiple allowed)';
+
+  @override
+  String get pfScheduleSelectWeekdayRequired => 'Pick at least one day';
+
+  @override
+  String get aiEditWeekdays => 'Edit weekdays';
+
+  @override
+  String get trainingRestEnded => 'Rest finished';
+
+  @override
+  String get trainingRestEndedHint => 'Hold for 1 second to start the next set';
+
+  @override
+  String get trainingPrepareCountdown => 'Get ready';
+
+  @override
+  String get settingsFeedback => 'Feedback';
+
+  @override
+  String get settingsFeedbackSubtitle => 'Email us or open a GitHub issue';
+
+  @override
+  String get feedbackMailSubject => 'Feedback';
+
+  @override
+  String get feedbackIntro => 'Found a problem or have an idea? Let Leo know.';
+
+  @override
+  String get feedbackEmailTitle => 'Email feedback';
+
+  @override
+  String get feedbackEmailSubtitle =>
+      'The app version is added to the subject automatically';
+
+  @override
+  String get feedbackIssueTitle => 'Open a GitHub issue';
+
+  @override
+  String get feedbackIssueSubtitle => 'Best for bugs and feature requests';
+
+  @override
+  String get feedbackCopyEmail => 'Copy email';
+
+  @override
+  String get statsBodyData => 'Body data';
+
+  @override
+  String get statsBodyDataSubtitle => 'Track weight, body fat and waist';
+
+  @override
+  String get bodyDataWeight => 'Weight (kg)';
+
+  @override
+  String get bodyDataBodyFat => 'Body fat (%)';
+
+  @override
+  String get bodyDataWaist => 'Waist (cm)';
+
+  @override
+  String get bodyDataAdd => 'Add entry';
+
+  @override
+  String get bodyDataEmpty => 'No body data yet — add your first entry';
+
+  @override
+  String get bodyDataAtLeastOne => 'Fill in at least one field';
+
+  @override
+  String get bodyDataInvalid => 'Enter a valid number';
+
+  @override
+  String get bodyDataDelete => 'Delete entry';
+
+  @override
+  String get bodyDataNoTrend => 'Add at least two entries to see the trend';
+
+  @override
+  String trainingLastBest(String weight, int reps) {
+    return 'Last: ${weight}kg × $reps reps';
+  }
+
+  @override
+  String trainingLastBodyweight(int reps) {
+    return 'Last: bodyweight × $reps reps';
+  }
+
+  @override
+  String get trainingIncreaseHint =>
+      'You hit the target last time — try adding weight';
+
+  @override
+  String get trainingExerciseMenu => 'Exercise options';
+
+  @override
+  String get trainingReplaceExercise => 'Replace exercise';
+
+  @override
+  String get trainingSkipExercise => 'Skip this exercise';
+
+  @override
+  String get trainingSkipExerciseConfirmTitle => 'Skip this exercise?';
+
+  @override
+  String get trainingSkipExerciseConfirmBody =>
+      'This exercise will be skipped and not recorded. Other exercises are unaffected.';
+
+  @override
+  String get trainingNoAlternativeExercise =>
+      'No replacement exercises available';
+
+  @override
+  String get trainingAddRpeNote => 'Add RPE / notes';
+
+  @override
+  String trainingRpeSummary(int rpe, String note) {
+    return 'RPE $rpe · $note';
+  }
+
+  @override
+  String get trainingRpeTitle => 'How did this workout feel?';
+
+  @override
+  String get trainingRpeHint => 'RPE 1–10: 1 = very easy, 10 = maximal effort';
+
+  @override
+  String get trainingNoteLabel => 'Workout note';
+
+  @override
+  String get trainingNoteHint => 'How you felt, or what to improve next time';
+
+  @override
+  String get completedShareSummary => 'Share summary';
+
+  @override
+  String get completedShareSubject => 'Veloce workout summary';
+
+  @override
+  String trainingSavedDuration(String duration) {
+    return 'Duration $duration';
+  }
+
+  @override
+  String get exerciseDemoBadge => 'Movement demo · auto play';
+
+  @override
+  String get toolsTitle => 'Tools';
+
+  @override
+  String get hiitTitle => 'HIIT / Tabata';
+
+  @override
+  String get hiitTabata => 'Tabata';
+
+  @override
+  String get hiitCustom => 'Custom HIIT';
+
+  @override
+  String get hiitWork => 'Work (seconds)';
+
+  @override
+  String get hiitRest => 'Rest (seconds)';
+
+  @override
+  String get hiitRounds => 'Rounds';
+
+  @override
+  String get hiitReady => 'Ready';
+
+  @override
+  String get hiitWorkPhase => 'Work';
+
+  @override
+  String get hiitRestPhase => 'Rest';
+
+  @override
+  String get hiitDone => 'Done';
+
+  @override
+  String get hiitStart => 'Start';
+
+  @override
+  String get hiitPause => 'Pause';
+
+  @override
+  String get hiitReset => 'Reset';
+
+  @override
+  String hiitRoundProgress(int current, int total) {
+    return 'Round $current / $total';
+  }
+
+  @override
+  String get reportsTitle => 'Training reports';
+
+  @override
+  String get reportsWeekly => 'Weekly';
+
+  @override
+  String get reportsMonthly => 'Monthly';
+
+  @override
+  String get reportsYearly => 'Yearly';
+
+  @override
+  String reportsStreakDays(int days) {
+    return '$days-day check-in streak';
+  }
+
+  @override
+  String get reportsSessions => 'Workouts';
+
+  @override
+  String get reportsDuration => 'Time';
+
+  @override
+  String get reportsTotalSets => 'Sets';
+
+  @override
+  String get reportsVolume => 'Volume';
 }

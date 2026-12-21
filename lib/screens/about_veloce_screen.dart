@@ -14,6 +14,7 @@ import '../utils/dimensions.dart';
 import '../widgets/liquid_glass.dart';
 import '../widgets/privacy_consent_dialog.dart';
 import 'privacy_policy_screen.dart';
+import 'feedback_screen.dart';
 
 /// 关于 Veloce：合并版本、检查更新、GitHub、隐私政策、开源许可、致谢、
 /// 开发者和联系邮箱，设置页只保留一个「关于 Veloce」入口。
@@ -239,6 +240,32 @@ class _AboutVeloceScreenState extends State<AboutVeloceScreen> {
                   style: TextStyle(color: theme.textColor),
                 ),
                 onTap: _checking ? null : _checkForUpdates,
+              ),
+              _divider(theme),
+              ListTile(
+                key: const Key('about-feedback-tile'),
+                leading: Icon(
+                  Icons.chat_bubble_outline,
+                  color: theme.accentColor,
+                ),
+                title: Text(
+                  l10n.settingsFeedback,
+                  style: TextStyle(color: theme.textColor),
+                ),
+                subtitle: Text(
+                  l10n.settingsFeedbackSubtitle,
+                  style: context.bodySmall,
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: theme.secondaryTextColor,
+                ),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => FeedbackScreen(version: _version),
+                  ),
+                ),
               ),
             ]),
             const SizedBox(height: 14),

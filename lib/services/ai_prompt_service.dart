@@ -84,6 +84,7 @@ ${l10n.aiPromptOutputInstructions(profile.weeklyFrequency, formattedGoal, format
 8. HARD CONSTRAINTS: output exactly ONE week — at most 7 items in `days`; `dayOfWeek` must be an integer 1-7; never output multi-week or monthly structures
 9. Cardio exercises (running, brisk walking, swimming, cycling, jump rope, rowing, etc.) MUST NOT use `targetSets` or `targetReps` (never ask "how many sets"). Use either `targetDistanceMeters` (integer meters, e.g. 3000 = 3 km) for distance cardio, or `targetDurationMinutes` (integer minutes, e.g. 30) for duration cardio.
 10. Preferred cardio names: "Outdoor Running", "Running, Treadmill", "Brisk Walking", "Swimming", "Outdoor Cycling", "Jump Rope", "Rowing, Stationary", "Stair Climbing", "Elliptical Trainer".
+11. Timed holds / isometrics (e.g. Plank, Side Bridge, stretches) MUST use `targetSets` + `targetSecondsPerSet` (seconds per set, e.g. 60) instead of `targetReps`.
 
 ${l10n.aiPromptClosing(profile.weeklyFrequency)}''';
   }

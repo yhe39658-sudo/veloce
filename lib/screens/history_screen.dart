@@ -899,9 +899,12 @@ class _RecordCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     // 训练部位
-                    if (record.trainedMuscles.isNotEmpty)
+                    if (record.effectiveTrainedMuscles.isNotEmpty)
                       Text(
-                        localizedMuscleList(context, record.trainedMuscles),
+                        localizedMuscleList(
+                          context,
+                          record.effectiveTrainedMuscles,
+                        ),
                         style: context.bodyMedium.copyWith(
                           fontWeight: FontWeight.w600,
                         ),

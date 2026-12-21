@@ -160,6 +160,7 @@ class PlanProgressCompact extends StatelessWidget {
   final int totalSets;
   final int? reps; // 每组计划次数；null 时不显示
   final String? summary; // 有氧等非组次动作的自定义摘要；null 走组次摘要
+  final Widget? trailing;
   final double totalProgress; // 0.0 - 1.0
 
   const PlanProgressCompact({
@@ -169,6 +170,7 @@ class PlanProgressCompact extends StatelessWidget {
     required this.totalSets,
     this.reps,
     this.summary,
+    this.trailing,
     required this.totalProgress,
   });
 
@@ -212,6 +214,7 @@ class PlanProgressCompact extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
+          if (trailing != null) ...[trailing!, const SizedBox(width: 2)],
           // 进度条
           SizedBox(
             width: 80,

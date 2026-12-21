@@ -40,7 +40,7 @@ Free · Open source · No ads · No subscription · All data stays on your phone
 - **Daily check-in**: tap manually, or it counts automatically when you start a workout
 - **History & stats**: weight × reps per set, volume, estimated 1RM, muscle distribution, recovery, habit heatmap
 
-### 📚 Exercise library (100 curated exercises · 8 categories)
+### 📚 Exercise library (150 curated exercises · 8 categories)
 Chest · Back · Shoulders · Arms · Legs & Glutes · Core · Cardio · Other
 
 - Filter by difficulty (beginner / intermediate / advanced), equipment (bodyweight / dumbbell / barbell / machine / cable) and movement pattern (push / pull / squat / hinge / core)

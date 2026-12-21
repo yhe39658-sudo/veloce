@@ -908,6 +908,8 @@ class _ExerciseSelectionScreenState extends State<ExerciseSelectionScreen> {
             exerciseId: exercise.id,
             exercise: exercise,
             targetSets: exercise.recommendation.recommendedSets,
+            targetReps: exercise.isTimeBased ? 1 : 12,
+            targetSecondsPerSet: exercise.isTimeBased ? 60 : null,
             order: _selectedExercises.length,
           ),
         );

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 import '../models/workout_plan.dart';
@@ -259,8 +261,9 @@ class PlanRepository {
     return createdIds;
   }
 
-  /// 给带 repeat_weekday 的周循环计划补齐未来 repeatWeeks 周的日历排期。
+  /// 给带周循环规则的计划补齐未来 repeatWeeks 周的日历排期。
   ///
+  /// 支持 `repeat_weekdays` 多选星期（JSON 数组；旧计划回退到 repeat_weekday）。
   /// 只在每个计划已有的最晚一次排期之后继续往后补，因此用户手动删掉某一天的
   /// 排期不会被重新塞回来（同一天的其他周照旧）。返回新增条数。
   Future<int> ensureRecurringOccurrences({int weeksAhead = 12}) async {
@@ -271,49 +274,58 @@ class PlanRepository {
     final horizonEnd = today.add(Duration(days: weeksAhead * 7));
     final plans = await database.query(
       DatabaseHelper.tableWorkoutPlans,
-      columns: ['id', 'repeat_weekday'],
+      columns: ['id', 'repeat_weekday', 'repeat_weekdays'],
       where: 'repeat_weekday IS NOT NULL',
     );
     var inserted = 0;
     for (final row in plans) {
       final planId = row['id'] as String;
-      final weekday = row['repeat_weekday'] as int?;
-      if (weekday == null || weekday < 1 || weekday > 7) continue;
+      final weekdays = <int>{};
+      final rawList = row['repeat_weekdays'] as String?;
+      if (rawList != null && rawList.isNotEmpty) {
+        try {
+          final decoded = jsonDecode(rawList);
+          if (decoded is List) {
+            weekdays.addAll(decoded.whereType<num>().map((e) => e.toInt()));
+          }
+        } catch (_) {}
+      }
+      final singleWeekday = row['repeat_weekday'] as int?;
+      if (weekdays.isEmpty && singleWeekday != null) {
+        weekdays.add(singleWeekday);
+      }
+      weekdays.removeWhere((d) => d < 1 || d > 7);
+      if (weekdays.isEmpty) continue;
 
       final maxRows = await database.rawQuery(
         'SELECT MAX(date) AS max_date FROM ${DatabaseHelper.tableCalendarPlans} WHERE plan_id = ?',
         [planId],
       );
       final maxDateStr = maxRows.first['max_date'] as String?;
-      DateTime cursor;
-      if (maxDateStr == null) {
-        final delta = (weekday - today.weekday + 7) % 7;
-        final firstOnOrAfterToday = today.add(Duration(days: delta));
-        cursor = firstOnOrAfterToday.subtract(const Duration(days: 7));
-      } else {
-        cursor = DateTime.parse(maxDateStr);
-      }
-
-      var next = cursor.add(const Duration(days: 7));
-      while (!next.isAfter(horizonEnd)) {
-        final nextStr = next.toIso8601String();
-        final existing = await database.query(
-          DatabaseHelper.tableCalendarPlans,
-          columns: ['id'],
-          where: 'plan_id = ? AND date = ?',
-          whereArgs: [planId, nextStr],
-          limit: 1,
-        );
-        if (existing.isEmpty) {
-          await database.insert(DatabaseHelper.tableCalendarPlans, {
-            'id': _uuid.v4(),
-            'date': nextStr,
-            'plan_id': planId,
-            'created_at': DateTime.now().toIso8601String(),
-          });
-          inserted++;
+      var cursor = maxDateStr == null
+          ? today
+          : DateTime.parse(maxDateStr).add(const Duration(days: 1));
+      while (!cursor.isAfter(horizonEnd)) {
+        if (weekdays.contains(cursor.weekday)) {
+          final nextStr = cursor.toIso8601String();
+          final existing = await database.query(
+            DatabaseHelper.tableCalendarPlans,
+            columns: ['id'],
+            where: 'plan_id = ? AND date = ?',
+            whereArgs: [planId, nextStr],
+            limit: 1,
+          );
+          if (existing.isEmpty) {
+            await database.insert(DatabaseHelper.tableCalendarPlans, {
+              'id': _uuid.v4(),
+              'date': nextStr,
+              'plan_id': planId,
+              'created_at': DateTime.now().toIso8601String(),
+            });
+            inserted++;
+          }
         }
-        next = next.add(const Duration(days: 7));
+        cursor = cursor.add(const Duration(days: 1));
       }
     }
     if (inserted > 0) {

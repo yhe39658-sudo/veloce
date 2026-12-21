@@ -19,12 +19,33 @@ List<int?> _parseTransitionRestString(dynamic raw) {
   }
 }
 
+List<int> _parseRepeatWeekdays(dynamic raw) {
+  if (raw is! List) return const [];
+  return raw
+      .whereType<num>()
+      .map((e) => e.toInt())
+      .where((d) => d >= 1 && d <= 7)
+      .toSet()
+      .toList()
+    ..sort();
+}
+
+List<int> _parseRepeatWeekdaysString(dynamic raw) {
+  if (raw is! String || raw.isEmpty) return const [];
+  try {
+    return _parseRepeatWeekdays(jsonDecode(raw));
+  } catch (_) {
+    return const [];
+  }
+}
+
 /// 计划中的动作配置
 class PlanExercise {
   final String exerciseId;
   final Exercise? exercise; // 加载时填充
   final int targetSets;
   final int targetReps; // 每组计划次数（训练时按计划显示并自动记下）
+  final int? targetSecondsPerSet; // 等长动作每组秒数（如平板支撑 60 秒）；null=按次数
   final int? targetDurationMinutes; // 有氧按时长：目标分钟数（空则默认20分钟）
   final double? targetDistanceMeters; // 有氧按距离：目标米数（空则默认3000米）
   final int? customSets;
@@ -37,6 +58,7 @@ class PlanExercise {
     this.exercise,
     required this.targetSets,
     this.targetReps = 12,
+    this.targetSecondsPerSet,
     this.targetDurationMinutes,
     this.targetDistanceMeters,
     this.customSets,
@@ -82,6 +104,7 @@ class PlanExercise {
           json['target_reps'] as int? ??
           json['reps'] as int? ??
           12,
+      targetSecondsPerSet: (json['targetSecondsPerSet'] as num?)?.toInt(),
       targetDurationMinutes:
           json['targetDurationMinutes'] as int? ??
           json['target_duration_minutes'] as int?,
@@ -103,6 +126,7 @@ class PlanExercise {
       'exerciseId': exerciseId,
       'targetSets': targetSets,
       'targetReps': targetReps,
+      'targetSecondsPerSet': targetSecondsPerSet,
       'targetDurationMinutes': targetDurationMinutes,
       'targetDistanceMeters': targetDistanceMeters,
       'customSets': customSets,
@@ -119,6 +143,7 @@ class PlanExercise {
       exercise: exercise,
       targetSets: map['target_sets'] as int? ?? 3,
       targetReps: map['target_reps'] as int? ?? 12,
+      targetSecondsPerSet: map['target_seconds_per_set'] as int?,
       targetDurationMinutes: map['target_duration_minutes'] as int?,
       targetDistanceMeters: (map['target_distance_meters'] as num?)?.toDouble(),
       customSets: map['custom_sets'] as int?,
@@ -135,6 +160,7 @@ class PlanExercise {
       'exercise_id': exerciseId,
       'target_sets': targetSets,
       'target_reps': targetReps,
+      'target_seconds_per_set': targetSecondsPerSet,
       'target_duration_minutes': targetDurationMinutes,
       'target_distance_meters': targetDistanceMeters,
       'custom_sets': customSets,
@@ -150,6 +176,7 @@ class PlanExercise {
     Exercise? exercise,
     int? targetSets,
     int? targetReps,
+    int? targetSecondsPerSet,
     int? targetDurationMinutes,
     double? targetDistanceMeters,
     int? customSets,
@@ -162,6 +189,7 @@ class PlanExercise {
       exercise: exercise ?? this.exercise,
       targetSets: targetSets ?? this.targetSets,
       targetReps: targetReps ?? this.targetReps,
+      targetSecondsPerSet: targetSecondsPerSet ?? this.targetSecondsPerSet,
       targetDurationMinutes:
           targetDurationMinutes ?? this.targetDurationMinutes,
       targetDistanceMeters: targetDistanceMeters ?? this.targetDistanceMeters,
@@ -181,6 +209,7 @@ class PlanExercise {
         other.exerciseId == exerciseId &&
         other.targetSets == targetSets &&
         other.targetReps == targetReps &&
+        other.targetSecondsPerSet == targetSecondsPerSet &&
         other.targetDurationMinutes == targetDurationMinutes &&
         other.targetDistanceMeters == targetDistanceMeters &&
         other.customSets == customSets &&
@@ -194,6 +223,7 @@ class PlanExercise {
     exerciseId,
     targetSets,
     targetReps,
+    targetSecondsPerSet,
     targetDurationMinutes,
     targetDistanceMeters,
     customSets,
@@ -218,6 +248,9 @@ class WorkoutPlan {
   final int estimatedDuration; // 分钟
   final int defaultRestSeconds; // 计划默认休息秒数（动作未单独设置时沿用）
   final int? repeatWeekday; // 每周循环的星期几（1=周一..7=周日）；null=只按排期日期
+  /// 多选星期同步（如周一、周四都练）；为空时回退到 [repeatWeekday]。
+  final List<int> repeatWeekdays;
+
   /// 动作衔接休息：索引 i 表示动作 i → i+1 的休息秒数；null 用计划默认休息。
   final List<int?> transitionRestSeconds;
 
@@ -231,6 +264,7 @@ class WorkoutPlan {
     this.estimatedDuration = 30,
     this.defaultRestSeconds = 60,
     this.repeatWeekday,
+    this.repeatWeekdays = const [],
     this.transitionRestSeconds = const [],
   });
 
@@ -241,6 +275,26 @@ class WorkoutPlan {
 
   /// 获取动作数量
   int get exerciseCount => exercises.length;
+
+  /// 按计划里实际动作的主部位汇总（忽略用户旧的选择记录）。
+  List<PrimaryMuscleGroup> get effectiveTargetMuscles {
+    final muscles = <PrimaryMuscleGroup>{};
+    for (final exercise in exercises) {
+      final muscle = exercise.exercise?.primaryMuscle;
+      if (muscle != null) muscles.add(muscle);
+    }
+    return muscles.isEmpty ? targetMuscles : muscles.toList();
+  }
+
+  List<int> get effectiveRepeatWeekdays {
+    final single = repeatWeekday;
+    final source = repeatWeekdays.isNotEmpty
+        ? repeatWeekdays
+        : (single == null ? const <int>[] : [single]);
+    final valid = source.where((d) => d >= 1 && d <= 7).toSet().toList()
+      ..sort();
+    return valid;
+  }
 
   /// 某个动作实际使用的休息秒数（动作覆盖优先，否则用计划默认值）
   int restSecondsFor(PlanExercise exercise) =>
@@ -293,6 +347,7 @@ class WorkoutPlan {
           60,
       repeatWeekday:
           json['repeatWeekday'] as int? ?? json['repeat_weekday'] as int?,
+      repeatWeekdays: _parseRepeatWeekdays(json['repeatWeekdays']),
       transitionRestSeconds: _parseTransitionRestList(
         json['transitionRestSeconds'],
       ),
@@ -311,6 +366,7 @@ class WorkoutPlan {
       'estimatedDuration': estimatedDuration,
       'defaultRestSeconds': defaultRestSeconds,
       'repeatWeekday': repeatWeekday,
+      'repeatWeekdays': repeatWeekdays,
       'transitionRestSeconds': transitionRestSeconds,
     };
   }
@@ -344,6 +400,7 @@ class WorkoutPlan {
       estimatedDuration: map['estimated_duration'] as int? ?? 30,
       defaultRestSeconds: map['default_rest_seconds'] as int? ?? 60,
       repeatWeekday: map['repeat_weekday'] as int?,
+      repeatWeekdays: _parseRepeatWeekdaysString(map['repeat_weekdays']),
       transitionRestSeconds: _parseTransitionRestString(
         map['transition_rest_seconds'],
       ),
@@ -359,6 +416,9 @@ class WorkoutPlan {
       'estimated_duration': estimatedDuration,
       'default_rest_seconds': defaultRestSeconds,
       'repeat_weekday': repeatWeekday,
+      'repeat_weekdays': repeatWeekdays.isEmpty
+          ? null
+          : jsonEncode(repeatWeekdays),
       'transition_rest_seconds': jsonEncode(transitionRestSeconds),
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
@@ -376,6 +436,7 @@ class WorkoutPlan {
     int? estimatedDuration,
     int? defaultRestSeconds,
     int? repeatWeekday,
+    List<int>? repeatWeekdays,
     List<int?>? transitionRestSeconds,
   }) {
     return WorkoutPlan(
@@ -388,6 +449,7 @@ class WorkoutPlan {
       estimatedDuration: estimatedDuration ?? this.estimatedDuration,
       defaultRestSeconds: defaultRestSeconds ?? this.defaultRestSeconds,
       repeatWeekday: repeatWeekday ?? this.repeatWeekday,
+      repeatWeekdays: repeatWeekdays ?? this.repeatWeekdays,
       transitionRestSeconds:
           transitionRestSeconds ?? this.transitionRestSeconds,
     );

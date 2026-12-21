@@ -3,7 +3,7 @@ description: "Veloce — 健身训练、有氧记录与跑步 GPS"
 publish_to: 'none'
 license: MIT
 
-version: 1.13.0
+version: 1.14.0
 
 environment:
   sdk: ^3.10.7

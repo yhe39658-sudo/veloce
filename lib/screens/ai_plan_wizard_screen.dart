@@ -58,6 +58,7 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
   bool _isImporting = false;
   final Map<String, int> _editableSets = {};
   bool _syncWeekly = true;
+  final Map<int, int> _weekdayOverrides = {};
 
   // Start-week selection (import flow): null = not chosen, true = this week,
   // false = next week. Drives _startDate at import time.
@@ -587,6 +588,7 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
         _parsedPlan = parsedPlan;
         _matchResults.clear();
         _manualSelections.clear();
+        _weekdayOverrides.clear();
         // Reset start-week choice: re-parsing is a new plan, force user to
         // explicitly pick this/next week again before preview.
         _startFromThisWeek = null;
@@ -807,6 +809,7 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
         _parsedPlan = parsedPlan;
         _matchResults.clear();
         _manualSelections.clear();
+        _weekdayOverrides.clear();
       });
 
       if (_currentStep < 3) {
@@ -947,10 +950,16 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
                   const SizedBox(height: 16),
                 ],
 
-                ...parsedPlan.days.map(
-                  (day) => aiWizardDayCard(
+                ...parsedPlan.days.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final day = entry.value;
+                  return aiWizardDayCard(
                     context,
+                    dayIndex: index,
                     day: day,
+                    displayDayOfWeek: _weekdayOverrides[index] ?? day.dayOfWeek,
+                    onWeekdayChanged: (weekday) =>
+                        setState(() => _weekdayOverrides[index] = weekday),
                     editableSets: _editableSets,
                     matchResults: _matchResults,
                     manualSelections: _manualSelections,
@@ -968,8 +977,8 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
                               theme: candidateTheme,
                             ),
                     theme: theme,
-                  ),
-                ),
+                  );
+                }),
               ],
             ),
           ),
@@ -1070,6 +1079,22 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
     );
   }
 
+  WeeklyPlanImport _applyWeekdayOverrides(WeeklyPlanImport plan) {
+    if (_weekdayOverrides.isEmpty) return plan;
+    return WeeklyPlanImport(
+      name: plan.name,
+      warnings: plan.warnings,
+      days: [
+        for (var i = 0; i < plan.days.length; i++)
+          DailyPlanImport(
+            dayOfWeek: _weekdayOverrides[i] ?? plan.days[i].dayOfWeek,
+            targetMuscles: plan.days[i].targetMuscles,
+            exercises: plan.days[i].exercises,
+          ),
+      ],
+    );
+  }
+
   Future<void> _importPlan() async {
     final parsedPlan = _parsedPlan;
     if (parsedPlan == null) return;
@@ -1077,6 +1102,7 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
     final theme = context.read<ThemeProvider>().currentTheme;
     final l10n = context.l10n;
     final now = DateTime.now();
+    final effectivePlan = _applyWeekdayOverrides(parsedPlan);
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -1111,9 +1137,9 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
 
     try {
       final planProvider = context.read<PlanProvider>();
-      if (_syncWeekly || parsedPlan.days.isEmpty) {
+      if (_syncWeekly || effectivePlan.days.isEmpty) {
         await planProvider.importWeeklyPlanWithMatches(
-          parsedPlan,
+          effectivePlan,
           _startDate,
           _manualSelections,
           repeatWeekly: true,
@@ -1121,17 +1147,17 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
       } else {
         final today = DateTime(now.year, now.month, now.day);
         final todayPlan =
-            parsedPlan.days
+            effectivePlan.days
                 .where((day) => day.dayOfWeek == now.weekday)
                 .firstOrNull ??
-            parsedPlan.days.first;
+            effectivePlan.days.first;
         final singleDay = DailyPlanImport(
           dayOfWeek: 1,
           targetMuscles: todayPlan.targetMuscles,
           exercises: todayPlan.exercises,
         );
         await planProvider.importWeeklyPlanWithMatches(
-          WeeklyPlanImport(name: parsedPlan.name, days: [singleDay]),
+          WeeklyPlanImport(name: effectivePlan.name, days: [singleDay]),
           today,
           _manualSelections,
           repeatWeekly: false,
