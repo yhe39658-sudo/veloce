@@ -98,6 +98,27 @@ class TimerService {
     }
   }
 
+  /// 休息开始/恢复时由系统 AlarmManager 注册精确闹钟：
+  /// 到点在锁屏/后台/息屏也能发高优先级通知 + 响铃/振动。
+  static Future<void> scheduleRestEndAlarm({required int seconds}) async {
+    if (kIsWeb) return;
+    try {
+      await _channel.invokeMethod('scheduleRestEndAlarm', {'seconds': seconds});
+    } catch (e) {
+      debugPrint('Failed to schedule rest-end alarm: $e');
+    }
+  }
+
+  /// 只取消尚未触发的系统闹钟（暂停/恢复时用，不清掉已显示的结束通知）。
+  static Future<void> cancelRestEndAlarmSchedule() async {
+    if (kIsWeb) return;
+    try {
+      await _channel.invokeMethod('cancelRestEndAlarmSchedule');
+    } catch (e) {
+      debugPrint('Failed to cancel rest-end alarm: $e');
+    }
+  }
+
   /// Poll native timer state. Returns {remaining: int, completed: bool, mode: String}.
   static Future<Map<String, dynamic>> getRemainingTime() async {
     if (kIsWeb) return {'remaining': 0, 'completed': false, 'mode': 'none'};

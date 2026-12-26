@@ -147,6 +147,15 @@ class TrainingProvider extends ChangeNotifier {
     }
   }
 
+  /// 休息结束要由系统闹钟在锁屏/后台准时通知，开始训练时一并申请精确闹钟权限。
+  Future<void> requestExactAlarmPermission() async {
+    try {
+      await _notificationService?.requestExactAlarmPermission();
+    } catch (e) {
+      debugPrint('Failed to request exact alarm permission: $e');
+    }
+  }
+
   /// 开始运动
   void startExercise() {
     if (_state != TrainingState.idle && _state != TrainingState.completed) {
@@ -298,6 +307,8 @@ class TrainingProvider extends ChangeNotifier {
 
     if (_canUsePlatformServices) {
       TimerService.startCountdown(duration: _activeRestDuration, mode: 'rest');
+      // 同时注册系统精确闹钟：锁屏/后台/息屏由 AlarmManager 到点通知+响铃。
+      TimerService.scheduleRestEndAlarm(seconds: _activeRestDuration);
     }
 
     notifyListeners();
@@ -374,6 +385,7 @@ class TrainingProvider extends ChangeNotifier {
 
     if (_canUsePlatformServices) {
       TimerService.stopCountdown();
+      TimerService.cancelRestEndAlarmSchedule();
     }
 
     // 保存已休息的时间
@@ -395,6 +407,7 @@ class TrainingProvider extends ChangeNotifier {
 
     if (_canUsePlatformServices) {
       TimerService.stopCountdown();
+      TimerService.cancelRestEndAlarmSchedule();
     }
 
     notifyListeners();
@@ -413,6 +426,7 @@ class TrainingProvider extends ChangeNotifier {
 
     if (_canUsePlatformServices) {
       TimerService.startCountdown(duration: _restRemaining, mode: 'rest');
+      TimerService.scheduleRestEndAlarm(seconds: _restRemaining);
     }
 
     notifyListeners();

@@ -3870,4 +3870,55 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reportsVolume => '训练容量';
+
+  @override
+  String get settingsPrivacyPermInstallPackages =>
+      '• 安装应用（REQUEST_INSTALL_PACKAGES）：仅用于在 App 内下载更新后调起系统安装界面；是否允许安装未知应用由你在系统设置中决定';
+
+  @override
+  String get aboutUpdateNotesTitle => '更新说明';
+
+  @override
+  String get aboutUpdateNow => '立即更新';
+
+  @override
+  String get aboutUpdateLater => '稍后';
+
+  @override
+  String get aboutDownloadStarting => '正在准备下载…';
+
+  @override
+  String get aboutDownloadProgress => '正在下载更新…';
+
+  @override
+  String get aboutDownloadBackground => '后台下载';
+
+  @override
+  String get aboutDownloadCancel => '取消下载';
+
+  @override
+  String get aboutDownloadRetry => '重试';
+
+  @override
+  String aboutDownloadFailedDetail(String error) {
+    return '下载失败：$error';
+  }
+
+  @override
+  String get aboutDownloadSuccess => '下载完成，正在打开系统安装界面…';
+
+  @override
+  String get aboutDownloadPermission => '请在系统设置中允许 Veloce 安装未知应用，返回后继续安装';
+
+  @override
+  String get aboutDownloadInstallFailed => '无法打开系统安装界面，请重试';
+
+  @override
+  String get aboutDownloadChecksum => '安装包校验失败，请重试';
+
+  @override
+  String get aboutDownloadMirror => '直连较慢，已自动切换镜像下载';
+
+  @override
+  String get aboutInstallUpdate => '安装';
 }

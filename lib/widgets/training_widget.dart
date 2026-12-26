@@ -16,6 +16,7 @@ import '../providers/record_provider.dart';
 import '../theme/theme_provider.dart';
 import '../theme/app_theme.dart';
 import '../services/workout_repository.dart';
+import '../services/battery_optimization_service.dart';
 import '../models/workout_plan.dart';
 import '../models/cardio_mode.dart';
 import '../models/run_record.dart';
@@ -299,114 +300,116 @@ class _TrainingWidgetState extends State<TrainingWidget>
     TrainingProgressProvider progressProvider,
     CheckInProvider? checkInProvider,
   ) {
+    final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.only(top: 12, bottom: 12, left: 20, right: 16),
-      child: SizedBox(
-        height: 48,
-        child: Row(
-          children: [
-            // 每日训练签到（手动点；点「开始运动」也会自动签）
-            if (checkInProvider != null) ...[
-              _buildCheckInButton(checkInProvider, theme),
-              const SizedBox(width: 4),
-            ],
-            // 标题占用左右按钮之间的剩余宽度：空间不足时等比缩小，
-            // 绝不再用 Stack 居中导致和右上角「工具 / 选计划」重叠。
-            Expanded(
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'VELOCE',
-                        style: context.labelLarge.copyWith(
-                          fontSize: 9,
-                          height: 1.0,
-                          letterSpacing: 3.2,
-                          fontWeight: FontWeight.w800,
-                          color: theme.accentColor,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        context.l10n.navTimer,
-                        style: context.headlineMedium.copyWith(
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.4,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 4),
-            // 右上角：工具 + 计划入口
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextButton(
-                  key: const Key('training-tools-button'),
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const IntervalTimerScreen(),
-                    ),
-                  ),
-                  style: TextButton.styleFrom(
-                    foregroundColor: theme.accentColor,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    minimumSize: const Size(0, 36),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Text(
-                    context.l10n.toolsTitle,
-                    style: context.labelLarge.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: theme.accentColor,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 2),
-                Badge(
-                  isLabelVisible: !_planSelectorOpened,
-                  backgroundColor: theme.accentColor,
-                  child: TextButton.icon(
-                    onPressed: () => _showPlanSelector(
-                      theme,
-                      planProvider,
-                      progressProvider,
-                    ),
-                    style: TextButton.styleFrom(
-                      backgroundColor: _isPlanMode
-                          ? theme.accentColor.withValues(alpha: 0.15)
-                          : theme.surfaceColorRaised.withValues(alpha: 0.62),
-                      side: BorderSide(
-                        color: theme.accentColor.withValues(alpha: 0.22),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      minimumSize: const Size(0, 36),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    icon: Icon(
-                      Icons.playlist_add_check,
-                      size: 18,
-                      color: theme.accentColor,
-                    ),
-                    label: Text(
-                      context.l10n.trainingPlanAction,
+      padding: const EdgeInsets.only(top: 16, bottom: 10, left: 20, right: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'VELOCE',
                       style: context.labelLarge.copyWith(
-                        fontWeight: FontWeight.w600,
+                        fontSize: 10,
+                        height: 1.0,
+                        letterSpacing: 2.8,
+                        fontWeight: FontWeight.w800,
                         color: theme.accentColor,
                       ),
                     ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l10n.navTimer,
+                      style: context.headlineLarge.copyWith(
+                        fontSize: 28,
+                        height: 1.1,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.6,
+                        color: theme.textColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              _buildHeaderIconButton(
+                key: const Key('training-tools-button'),
+                tooltip: l10n.toolsTitle,
+                icon: Icons.tune_rounded,
+                theme: theme,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const IntervalTimerScreen(),
                   ),
                 ),
-              ],
+              ),
+              const SizedBox(width: 8),
+              Badge(
+                isLabelVisible: !_planSelectorOpened,
+                backgroundColor: theme.accentColor,
+                smallSize: 8,
+                child: _buildHeaderIconButton(
+                  key: const Key('training-plan-button'),
+                  tooltip: l10n.trainingPlanAction,
+                  icon: Icons.playlist_add_check,
+                  theme: theme,
+                  highlighted: _isPlanMode,
+                  onTap: () =>
+                      _showPlanSelector(theme, planProvider, progressProvider),
+                ),
+              ),
+            ],
+          ),
+          // 每日训练签到（手动点；点「开始运动」也会自动签）：
+          // 放到标题下方的小状态条，不再挤占标题行。
+          if (checkInProvider != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: _buildCheckInButton(checkInProvider, theme),
             ),
-          ],
+        ],
+      ),
+    );
+  }
+
+  /// 顶栏图标按钮：工具与计划统一 44×44、同圆角/同描边/同高度基线。
+  Widget _buildHeaderIconButton({
+    required Key key,
+    required String tooltip,
+    required IconData icon,
+    required AppThemeData theme,
+    required VoidCallback onTap,
+    bool highlighted = false,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        key: key,
+        color: highlighted
+            ? theme.accentColor.withValues(alpha: 0.18)
+            : theme.surfaceColorRaised.withValues(alpha: 0.72),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+          side: BorderSide(
+            color: theme.accentColor.withValues(
+              alpha: highlighted ? 0.48 : 0.2,
+            ),
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Icon(icon, size: 22, color: theme.accentColor),
+          ),
         ),
       ),
     );
@@ -1103,10 +1106,13 @@ class _TrainingWidgetState extends State<TrainingWidget>
     TrainingProgressProvider progressProvider,
   ) async {
     await training.requestNotificationPermission();
+    await training.requestExactAlarmPermission();
     // 系统权限弹窗期间页面可能已被销毁。
     if (!context.mounted) return;
 
     training.startExercise();
+    await _maybeRequestBatteryWhitelistOnce();
+    if (!context.mounted) return;
     // 每天点「开始运动」自动完成当天训练签到（失败不阻止训练）。
     final checkIn = _checkInOrNull(context);
     if (checkIn != null) {
@@ -1117,6 +1123,21 @@ class _TrainingWidgetState extends State<TrainingWidget>
         selectedPlan != null &&
         progressProvider.startTime == null) {
       progressProvider.startPlan(selectedPlan);
+    }
+  }
+
+  /// 首次开始训练时顺手引导电池优化白名单；用户拒绝也不阻塞训练。
+  Future<void> _maybeRequestBatteryWhitelistOnce() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('rest_battery_prompt_seen') ?? false) return;
+      final ignored =
+          await BatteryOptimizationService.isIgnoringBatteryOptimizations();
+      if (ignored) return;
+      await prefs.setBool('rest_battery_prompt_seen', true);
+      await BatteryOptimizationService.requestIgnoreBatteryOptimizations();
+    } catch (e) {
+      debugPrint('Battery whitelist prompt skipped: $e');
     }
   }
 

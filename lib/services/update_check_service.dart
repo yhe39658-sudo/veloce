@@ -8,6 +8,8 @@ class UpdateCheckResult {
   final String? latestVersion;
   final String? releaseUrl;
   final String? apkUrl;
+  final String? apkSha256; // GitHub asset digest（去掉 sha256: 前缀）；旧响应可能为空
+  final int? apkSize;
   final String? releaseNotes;
   final String? error;
 
@@ -16,6 +18,8 @@ class UpdateCheckResult {
     this.latestVersion,
     this.releaseUrl,
     this.apkUrl,
+    this.apkSha256,
+    this.apkSize,
     this.releaseNotes,
     this.error,
   });
@@ -80,6 +84,8 @@ class UpdateCheckService {
       final tag = ('${decoded['tag_name'] ?? decoded['name'] ?? ''}').trim();
       final latest = tag.replaceFirst(RegExp(r'^[vV]'), '');
       String? apkUrl;
+      String? apkSha256;
+      int? apkSize;
       final assets = decoded['assets'];
       if (assets is List) {
         for (final asset in assets) {
@@ -87,6 +93,13 @@ class UpdateCheckService {
             final name = '${asset['name'] ?? ''}';
             if (name.toLowerCase().endsWith('.apk')) {
               apkUrl = '${asset['browser_download_url'] ?? ''}';
+              final digest = '${asset['digest'] ?? ''}';
+              if (digest.startsWith('sha256:')) {
+                apkSha256 = digest.substring('sha256:'.length);
+              }
+              apkSize = asset['size'] is num
+                  ? (asset['size'] as num).toInt()
+                  : null;
               break;
             }
           }
@@ -103,6 +116,8 @@ class UpdateCheckService {
         latestVersion: latest,
         releaseUrl: decoded['html_url'] as String?,
         apkUrl: apkUrl,
+        apkSha256: apkSha256,
+        apkSize: apkSize,
         releaseNotes: decoded['body'] as String?,
       );
     } catch (e) {
@@ -125,4 +140,16 @@ class UpdateCheckService {
       client.close(force: true);
     }
   }
+}
+
+/// 下载候选地址：GitHub 直连优先，国内直连不稳时依次尝试公共镜像。
+List<String> buildUpdateDownloadUrls(String apkUrl) {
+  final trimmed = apkUrl.trim();
+  if (trimmed.isEmpty) return const [];
+  final urls = <String>[trimmed];
+  if (trimmed.startsWith('https://github.com/')) {
+    urls.add('https://gh-proxy.com/$trimmed');
+    urls.add('https://ghproxy.net/$trimmed');
+  }
+  return urls.toSet().toList();
 }

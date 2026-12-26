@@ -123,7 +123,6 @@ class TimerService : Service() {
             override fun onFinish() {
                 remainingSeconds = 0
                 isCompleted = true
-                showCompletionNotification()
                 methodChannel?.invokeMethod("onTimerTick", mapOf(
                     "remaining" to 0,
                     "completed" to true,

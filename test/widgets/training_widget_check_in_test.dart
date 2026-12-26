@@ -117,22 +117,30 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('360 宽窄屏：顶部标题与工具/计划按钮不重合，标题不会被裁掉', (tester) async {
+  testWidgets('360 宽窄屏：左对齐大标题、同规格图标按钮、签到移到标题下方', (tester) async {
     await tester.binding.setSurfaceSize(const Size(360, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await pumpTraining(tester);
 
     final title = find.text('训练计时器');
     final tools = find.byKey(const Key('training-tools-button'));
-    final plan = find.text('选计划');
+    final plan = find.byKey(const Key('training-plan-button'));
+    final checkIn = find.byKey(const Key('training-check-in-button'));
     expect(title, findsOneWidget);
     expect(tools, findsOneWidget);
     expect(plan, findsOneWidget);
+    expect(checkIn, findsOneWidget);
     final titleRect = tester.getRect(title);
     final toolsRect = tester.getRect(tools);
     final planRect = tester.getRect(plan);
+    final checkInRect = tester.getRect(checkIn);
     expect(titleRect.overlaps(toolsRect), isFalse);
     expect(titleRect.overlaps(planRect), isFalse);
+    expect(titleRect.left, lessThanOrEqualTo(21));
+    expect(toolsRect.size, const Size(44, 44));
+    expect(planRect.size, const Size(44, 44));
+    expect((toolsRect.center.dy - planRect.center.dy).abs(), lessThan(0.01));
+    expect(checkInRect.top, greaterThan(titleRect.bottom));
     expect(titleRect.width, greaterThan(0));
     expect(tester.takeException(), isNull);
   });

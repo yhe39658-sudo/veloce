@@ -13,4 +13,6 @@
     <string name="notif_channel_timer_desc">用于保持计时器后台运行</string>
     <string name="notif_channel_completion_name">计时完成</string>
     <string name="notif_channel_completion_desc">休息倒计时结束提醒</string>
+    <string name="notif_channel_rest_end_name">休息结束闹铃</string>
+    <string name="notif_channel_rest_end_desc">休息倒计时结束时响铃并振动，直到确认或跳过休息</string>
 </resources>

@@ -29,6 +29,8 @@ void main() {
     'android.permission.RECEIVE_BOOT_COMPLETED': 'settingsPrivacyPermBoot',
     'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS':
         'settingsPrivacyPermBatteryExempt',
+    'android.permission.REQUEST_INSTALL_PACKAGES':
+        'settingsPrivacyPermInstallPackages',
     'android.permission.ACCESS_FINE_LOCATION': 'settingsPrivacyPermLocation',
     'android.permission.ACCESS_COARSE_LOCATION': 'settingsPrivacyPermLocation',
     'android.permission.ACCESS_BACKGROUND_LOCATION':

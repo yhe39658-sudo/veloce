@@ -20,6 +20,9 @@ void main() {
         'assets': [
           {
             'name': 'Veloce-v1.14.0.apk',
+            'size': 75286591,
+            'digest':
+                'sha256:e1742e58a0e1ef2947c4db714e7da060b7b831308b9dfadcbe2755162d240708',
             'browser_download_url':
                 'https://github.com/yhe39658-sudo/veloce/releases/download/v1.14.0/Veloce-v1.14.0.apk',
           },
@@ -31,7 +34,27 @@ void main() {
     expect(result.hasUpdate, isTrue);
     expect(result.latestVersion, '1.14.0');
     expect(result.apkUrl, contains('Veloce-v1.14.0.apk'));
+    expect(
+      result.apkSha256,
+      'e1742e58a0e1ef2947c4db714e7da060b7b831308b9dfadcbe2755162d240708',
+    );
+    expect(result.apkSize, 75286591);
     expect(result.releaseUrl, contains('/releases/tag/v1.14.0'));
+  });
+
+  test('下载候选：GitHub 直连优先，随后镜像兜底，去重且只接受 https', () {
+    final urls = buildUpdateDownloadUrls(
+      'https://github.com/yhe39658-sudo/veloce/releases/download/v1.15.0/Veloce-v1.15.0.apk',
+    );
+    expect(urls, hasLength(3));
+    expect(urls.first, startsWith('https://github.com/'));
+    expect(
+      urls
+          .skip(1)
+          .every((u) => u.startsWith('https://') && u.contains(urls.first)),
+      isTrue,
+    );
+    expect(buildUpdateDownloadUrls(''), isEmpty);
   });
 
   test('当前已是最新版本时 hasUpdate=false', () async {

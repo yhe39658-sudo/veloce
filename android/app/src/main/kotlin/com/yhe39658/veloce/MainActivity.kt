@@ -3,6 +3,8 @@ package com.yhe39658.veloce
 import android.content.ComponentName
 import android.content.Intent
 import android.content.Context
+import android.app.DownloadManager
+import android.database.Cursor
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.MediaPlayer
@@ -12,16 +14,20 @@ import android.os.Build
 import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.os.Environment
 import android.provider.Settings
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.util.Locale
+import java.io.File
+import java.security.MessageDigest
+import org.json.JSONArray
 
 class MainActivity : FlutterActivity() {
 
-    private var restEndAlarmPlayer: MediaPlayer? = null
-    private var restEndVibrator: Vibrator? = null
+    private var updateVerifiedDownloadId: Long = -1L
 
     companion object {
         const val CHANNEL = "com.yhe39658.veloce/timer_service"
@@ -190,32 +196,7 @@ class MainActivity : FlutterActivity() {
                 }
                 "startRestEndAlarm" -> {
                     try {
-                        stopRestEndAlarm()
-                        val audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-                        audio.setStreamVolume(
-                            AudioManager.STREAM_ALARM,
-                            audio.getStreamMaxVolume(AudioManager.STREAM_ALARM),
-                            0
-                        )
-                        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-                            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-                        val player = MediaPlayer()
-                        player.setAudioStreamType(AudioManager.STREAM_ALARM)
-                        player.isLooping = true
-                        player.setDataSource(this, uri)
-                        player.prepare()
-                        player.start()
-                        restEndAlarmPlayer = player
-                        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            vibrator.vibrate(
-                                VibrationEffect.createWaveform(longArrayOf(0, 600, 500), 0)
-                            )
-                        } else {
-                            @Suppress("DEPRECATION")
-                            vibrator.vibrate(longArrayOf(0, 600, 500), 0)
-                        }
-                        restEndVibrator = vibrator
+                        RestEndAlarmAudio.start(this)
                         result.success(true)
                     } catch (e: Exception) {
                         android.util.Log.d("MainActivity", "startRestEndAlarm failed: ${e.message}")
@@ -226,31 +207,285 @@ class MainActivity : FlutterActivity() {
                     stopRestEndAlarm()
                     result.success(true)
                 }
+                "scheduleRestEndAlarm" -> {
+                    val seconds = call.argument<Int>("seconds") ?: 0
+                    result.success(RestAlarmScheduler.schedule(this, seconds))
+                }
+                "cancelRestEndAlarmSchedule" -> {
+                    RestAlarmScheduler.cancel(this)
+                    result.success(true)
+                }
+                "startUpdateDownload" -> {
+                    val urls = call.argument<List<String>>("urls") ?: emptyList()
+                    val fileName = call.argument<String>("fileName") ?: "Veloce-update.apk"
+                    val version = call.argument<String>("version") ?: ""
+                    val sha256 = call.argument<String>("sha256")
+                    result.success(startUpdateDownload(urls, fileName, version, sha256))
+                }
+                "getUpdateDownloadStatus" -> {
+                    result.success(getUpdateDownloadStatus())
+                }
+                "cancelUpdateDownload" -> {
+                    cancelUpdateDownload()
+                    result.success(true)
+                }
+                "installUpdateApk" -> {
+                    val filePath = call.argument<String>("filePath")
+                    result.success(installUpdateApk(filePath))
+                }
                 else -> result.notImplemented()
             }
         }
     }
 
     private fun stopRestEndAlarm() {
-        try {
-            restEndAlarmPlayer?.stop()
-        } catch (_: Exception) {
-        }
-        try {
-            restEndAlarmPlayer?.release()
-        } catch (_: Exception) {
-        }
-        restEndAlarmPlayer = null
-        try {
-            restEndVibrator?.cancel()
-        } catch (_: Exception) {
-        }
-        restEndVibrator = null
+        RestAlarmScheduler.stopAndClear(this)
     }
 
     override fun onDestroy() {
-        stopRestEndAlarm()
+        // Activity 销毁不等于休息结束：只停当前前台音频，不能取消系统已注册的闹钟。
+        RestEndAlarmAudio.stop()
         super.onDestroy()
+    }
+
+    // ---------- App 内更新：DownloadManager 后台下载 + 系统安装 ----------
+
+    private fun updatePrefs() =
+        getSharedPreferences("veloce_update_download", MODE_PRIVATE)
+
+    private fun clearUpdateDownloadState() {
+        updatePrefs().edit().clear().apply()
+        updateVerifiedDownloadId = -1L
+    }
+
+    private fun deleteUpdateFile(fileName: String?) {
+        if (fileName.isNullOrBlank()) return
+        try {
+            val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+            val file = File(dir, fileName)
+            if (file.exists()) file.delete()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun enqueueUpdateDownload(
+        url: String,
+        fileName: String,
+        version: String,
+    ): Long {
+        val manager = getSystemService(DownloadManager::class.java)
+        val request = DownloadManager.Request(Uri.parse(url)).apply {
+            setTitle("Veloce v$version")
+            setDescription("Downloading app update")
+            setMimeType("application/vnd.android.package-archive")
+            setAllowedOverMetered(true)
+            setAllowedOverRoaming(false)
+            setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+            setDestinationInExternalFilesDir(
+                this@MainActivity,
+                Environment.DIRECTORY_DOWNLOADS,
+                fileName
+            )
+        }
+        val id = manager.enqueue(request)
+        updatePrefs().edit()
+            .putLong("id", id)
+            .putString("urls", JSONArray(updatePrefs().getString("urls", "[]")).toString())
+            .apply()
+        return id
+    }
+
+    private fun startUpdateDownload(
+        urls: List<String>,
+        fileName: String,
+        version: String,
+        sha256: String?,
+    ): Map<String, Any?> {
+        val safeUrls = urls.filter { it.startsWith("https://") }
+        if (safeUrls.isEmpty()) {
+            return mapOf("status" to "failed", "error" to "no download url")
+        }
+        val safeName = fileName.replace(Regex("[/\\\\]"), "_")
+        val currentId = updatePrefs().getLong("id", -1L)
+        if (currentId != -1L) {
+            val current = getUpdateDownloadStatus()
+            if (current["status"] == "downloading" || current["status"] == "success") {
+                return current
+            }
+            try {
+                getSystemService(DownloadManager::class.java).remove(currentId)
+            } catch (_: Exception) {
+            }
+            deleteUpdateFile(updatePrefs().getString("fileName", safeName))
+        }
+        updatePrefs().edit()
+            .clear()
+            .putString("urls", JSONArray(safeUrls).toString())
+            .putInt("urlIndex", 0)
+            .putString("fileName", safeName)
+            .putString("version", version)
+            .putString("sha256", sha256 ?: "")
+            .apply()
+        val id = enqueueUpdateDownload(safeUrls[0], safeName, version)
+        updatePrefs().edit().putLong("id", id).apply()
+        updateVerifiedDownloadId = -1L
+        return getUpdateDownloadStatus()
+    }
+
+    private fun getUpdateDownloadStatus(): Map<String, Any?> {
+        val prefs = updatePrefs()
+        val id = prefs.getLong("id", -1L)
+        if (id == -1L) return mapOf("status" to "idle")
+        val version = prefs.getString("version", "")
+        val fileName = prefs.getString("fileName", null)
+        val manager = getSystemService(DownloadManager::class.java)
+        var cursor: Cursor? = null
+        try {
+            cursor = manager.query(DownloadManager.Query().setFilterById(id))
+            if (cursor == null || !cursor.moveToFirst()) {
+                return mapOf("status" to "failed", "error" to "download missing", "version" to version)
+            }
+            val status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+            val downloaded = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
+            var total = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
+            if (total <= 0) total = -1L
+            val progress = if (total > 0) ((downloaded * 100L) / total).toInt().coerceIn(0, 100) else -1
+            if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                val uri = cursor.getString(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_LOCAL_URI))
+                val path = Uri.parse(uri).path
+                val expected = prefs.getString("sha256", "") ?: ""
+                if (updateVerifiedDownloadId != id) {
+                    if (expected.isNotEmpty() && path != null) {
+                        val actual = fileSha256(File(path))
+                        if (actual == null || !actual.equals(expected, ignoreCase = true)) {
+                            deleteUpdateFile(fileName)
+                            manager.remove(id)
+                            clearUpdateDownloadState()
+                            return mapOf("status" to "failed", "error" to "checksum mismatch", "version" to version)
+                        }
+                    }
+                    updateVerifiedDownloadId = id
+                }
+                return mapOf(
+                    "status" to "success",
+                    "progress" to 100,
+                    "downloadedBytes" to downloaded,
+                    "totalBytes" to if (total > 0) total else downloaded,
+                    "filePath" to path,
+                    "version" to version,
+                )
+            }
+            if (status == DownloadManager.STATUS_FAILED) {
+                val urls = parseUrls(prefs.getString("urls", "[]"))
+                val nextIndex = prefs.getInt("urlIndex", 0) + 1
+                if (nextIndex < urls.size) {
+                    deleteUpdateFile(fileName)
+                    try {
+                        manager.remove(id)
+                    } catch (_: Exception) {
+                    }
+                    prefs.edit().putInt("urlIndex", nextIndex).apply()
+                    val nextId = enqueueUpdateDownload(urls[nextIndex], fileName ?: "Veloce-update.apk", version ?: "")
+                    prefs.edit().putLong("id", nextId).apply()
+                    updateVerifiedDownloadId = -1L
+                    return mapOf(
+                        "status" to "downloading",
+                        "progress" to 0,
+                        "downloadedBytes" to 0,
+                        "totalBytes" to -1,
+                        "version" to version,
+                        "mirror" to nextIndex,
+                    )
+                }
+                val reason = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))
+                return mapOf(
+                    "status" to "failed",
+                    "error" to "download failed ($reason)",
+                    "version" to version,
+                )
+            }
+            return mapOf(
+                "status" to if (status == DownloadManager.STATUS_PAUSED || status == DownloadManager.STATUS_RUNNING || status == DownloadManager.STATUS_PENDING) "downloading" else "idle",
+                "progress" to progress,
+                "downloadedBytes" to downloaded,
+                "totalBytes" to if (total > 0) total else -1,
+                "version" to version,
+            )
+        } catch (e: Exception) {
+            return mapOf("status" to "failed", "error" to "${e.message}", "version" to version)
+        } finally {
+            cursor?.close()
+        }
+    }
+
+    private fun parseUrls(raw: String?): List<String> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            (0 until arr.length()).map { arr.getString(it) }.filter { it.startsWith("https://") }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun cancelUpdateDownload() {
+        val id = updatePrefs().getLong("id", -1L)
+        if (id != -1L) {
+            try {
+                getSystemService(DownloadManager::class.java).remove(id)
+            } catch (_: Exception) {
+            }
+        }
+        deleteUpdateFile(updatePrefs().getString("fileName", null))
+        clearUpdateDownloadState()
+    }
+
+    private fun installUpdateApk(filePath: String?): String {
+        if (filePath.isNullOrBlank()) return "failed"
+        val file = File(filePath)
+        if (!file.exists() || file.length() <= 0L) return "failed"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !packageManager.canRequestPackageInstalls()
+        ) {
+            try {
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:$packageName")
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            } catch (_: Exception) {
+            }
+            return "permission_required"
+        }
+        return try {
+            val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(intent)
+            "started"
+        } catch (_: Exception) {
+            "failed"
+        }
+    }
+
+    private fun fileSha256(file: File): String? {
+        if (!file.exists()) return null
+        return try {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read <= 0) break
+                    digest.update(buffer, 0, read)
+                }
+            }
+            digest.digest().joinToString("") { "%02x".format(it) }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun getOemAutoStartIntents(): List<Intent> {

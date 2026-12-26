@@ -6974,6 +6974,102 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'训练容量'**
   String get reportsVolume;
+
+  /// No description provided for @settingsPrivacyPermInstallPackages.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 安装应用（REQUEST_INSTALL_PACKAGES）：仅用于在 App 内下载更新后调起系统安装界面；是否允许安装未知应用由你在系统设置中决定'**
+  String get settingsPrivacyPermInstallPackages;
+
+  /// No description provided for @aboutUpdateNotesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'更新说明'**
+  String get aboutUpdateNotesTitle;
+
+  /// No description provided for @aboutUpdateNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'立即更新'**
+  String get aboutUpdateNow;
+
+  /// No description provided for @aboutUpdateLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'稍后'**
+  String get aboutUpdateLater;
+
+  /// No description provided for @aboutDownloadStarting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备下载…'**
+  String get aboutDownloadStarting;
+
+  /// No description provided for @aboutDownloadProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载更新…'**
+  String get aboutDownloadProgress;
+
+  /// No description provided for @aboutDownloadBackground.
+  ///
+  /// In zh, this message translates to:
+  /// **'后台下载'**
+  String get aboutDownloadBackground;
+
+  /// No description provided for @aboutDownloadCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消下载'**
+  String get aboutDownloadCancel;
+
+  /// No description provided for @aboutDownloadRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get aboutDownloadRetry;
+
+  /// No description provided for @aboutDownloadFailedDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败：{error}'**
+  String aboutDownloadFailedDetail(String error);
+
+  /// No description provided for @aboutDownloadSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载完成，正在打开系统安装界面…'**
+  String get aboutDownloadSuccess;
+
+  /// No description provided for @aboutDownloadPermission.
+  ///
+  /// In zh, this message translates to:
+  /// **'请在系统设置中允许 Veloce 安装未知应用，返回后继续安装'**
+  String get aboutDownloadPermission;
+
+  /// No description provided for @aboutDownloadInstallFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法打开系统安装界面，请重试'**
+  String get aboutDownloadInstallFailed;
+
+  /// No description provided for @aboutDownloadChecksum.
+  ///
+  /// In zh, this message translates to:
+  /// **'安装包校验失败，请重试'**
+  String get aboutDownloadChecksum;
+
+  /// No description provided for @aboutDownloadMirror.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连较慢，已自动切换镜像下载'**
+  String get aboutDownloadMirror;
+
+  /// No description provided for @aboutInstallUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'安装'**
+  String get aboutInstallUpdate;
 }
 
 class _AppLocalizationsDelegate

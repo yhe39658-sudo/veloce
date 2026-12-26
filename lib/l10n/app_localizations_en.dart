@@ -3981,4 +3981,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsVolume => 'Volume';
+
+  @override
+  String get settingsPrivacyPermInstallPackages =>
+      '• Install apps (REQUEST_INSTALL_PACKAGES): used only to open the system installer after an in-app update download; whether to allow unknown apps is decided by you in system settings';
+
+  @override
+  String get aboutUpdateNotesTitle => 'What\'s new';
+
+  @override
+  String get aboutUpdateNow => 'Update now';
+
+  @override
+  String get aboutUpdateLater => 'Later';
+
+  @override
+  String get aboutDownloadStarting => 'Preparing download…';
+
+  @override
+  String get aboutDownloadProgress => 'Downloading update…';
+
+  @override
+  String get aboutDownloadBackground => 'Download in background';
+
+  @override
+  String get aboutDownloadCancel => 'Cancel download';
+
+  @override
+  String get aboutDownloadRetry => 'Retry';
+
+  @override
+  String aboutDownloadFailedDetail(String error) {
+    return 'Download failed: $error';
+  }
+
+  @override
+  String get aboutDownloadSuccess =>
+      'Download complete — opening the system installer…';
+
+  @override
+  String get aboutDownloadPermission =>
+      'Allow Veloce to install unknown apps in system settings, then return to continue';
+
+  @override
+  String get aboutDownloadInstallFailed =>
+      'Couldn\'t open the system installer. Please try again';
+
+  @override
+  String get aboutDownloadChecksum => 'APK checksum mismatch. Please try again';
+
+  @override
+  String get aboutDownloadMirror =>
+      'Direct connection was slow — switched to a mirror';
+
+  @override
+  String get aboutInstallUpdate => 'Install';
 }
