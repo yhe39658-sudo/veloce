@@ -277,13 +277,21 @@ class WorkoutPlan {
   int get exerciseCount => exercises.length;
 
   /// 按计划里实际动作的主部位汇总（忽略用户旧的选择记录）。
+  ///
+  /// 多级兜底：动作主部位 → 动作名/已保存的部位推断 → 计划名推断。
   List<PrimaryMuscleGroup> get effectiveTargetMuscles {
     final muscles = <PrimaryMuscleGroup>{};
     for (final exercise in exercises) {
       final muscle = exercise.exercise?.primaryMuscle;
-      if (muscle != null) muscles.add(muscle);
+      if (muscle != null) {
+        muscles.add(muscle);
+      } else {
+        muscles.addAll(inferPrimaryMusclesFromText(exercise.name));
+      }
     }
-    return muscles.isEmpty ? targetMuscles : muscles.toList();
+    if (muscles.isEmpty) muscles.addAll(targetMuscles);
+    if (muscles.isEmpty) muscles.addAll(inferPrimaryMusclesFromText(name));
+    return muscles.toList();
   }
 
   List<int> get effectiveRepeatWeekdays {

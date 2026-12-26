@@ -10,6 +10,41 @@ import '../services/exercise_matcher_service.dart';
 import '../services/exercise_service.dart';
 import '../services/plan_repository.dart';
 
+class PlanRematchOutcome {
+  final WorkoutPlan plan;
+  final int matchedCount;
+
+  const PlanRematchOutcome({required this.plan, required this.matchedCount});
+
+  int get remainingUnmatched =>
+      plan.exercises.where((exercise) => !exercise.hasDetails).length;
+}
+
+/// 目标部位多级兜底：动作主部位 → 动作名/已保存推断 → 计划名推断。
+List<PrimaryMuscleGroup> resolvePlanTargetMuscles(
+  List<PlanExercise> exercises,
+  List<String> inferredMuscles,
+  String planName,
+) {
+  final result = <PrimaryMuscleGroup>{};
+  for (final exercise in exercises) {
+    final primary = exercise.exercise?.primaryMuscle;
+    if (primary != null) {
+      result.add(primary);
+    } else {
+      result.addAll(inferPrimaryMusclesFromText(exercise.name));
+    }
+  }
+  for (final raw in inferredMuscles) {
+    final muscle = PrimaryMuscleGroupExtension.fromString(raw);
+    if (muscle != null) result.add(muscle);
+  }
+  if (result.isEmpty) {
+    result.addAll(inferPrimaryMusclesFromText(planName));
+  }
+  return result.toList();
+}
+
 /// 训练计划状态管理
 class PlanProvider extends ChangeNotifier {
   /// 周循环导入时一次铺开的周数；之后每次 loadPlans 会继续向后补齐。
@@ -122,6 +157,12 @@ class PlanProvider extends ChangeNotifier {
       final index = _plans.indexWhere((p) => p.id == plan.id);
       if (index != -1) {
         _plans[index] = plan;
+      }
+      // 日历排期里缓存的是同一个计划的引用；重新匹配/编辑后同步替换，
+      // 否则「今日计划」/训练页仍会拿旧的 unmatched 计划对象。
+      for (final dayPlans in _calendarPlans.values) {
+        final dayIndex = dayPlans.indexWhere((p) => p.id == plan.id);
+        if (dayIndex != -1) dayPlans[dayIndex] = plan;
       }
 
       notifyListeners();
@@ -248,6 +289,18 @@ class PlanProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      // 真机导入不能依赖 provider 早期的快照：确保用当前已加载的完整精选库，
+      // 否则可能拿空列表/旧列表重新匹配，把确认页已匹配的动作全部降级成无详情。
+      if (!ExerciseService.isLoaded) {
+        try {
+          await ExerciseService.loadExercises();
+        } catch (e) {
+          debugPrint('Exercise library load failed during import: $e');
+        }
+      }
+      if (ExerciseService.exercises.isNotEmpty) {
+        _exercises = ExerciseService.exercises;
+      }
       final matcher = ExerciseMatcherService(exercises: _exercises);
       final List<WorkoutPlan> plans = [];
       final List<DateTime> dates = [];
@@ -346,14 +399,15 @@ class PlanProvider extends ChangeNotifier {
         }
 
         final planId = const Uuid().v4();
-        final targetMuscles = matchedExercises
-            .map((e) => e.exercise?.primaryMuscle)
-            .whereType<PrimaryMuscleGroup>()
-            .toSet()
-            .toList();
+        final planName = '${weeklyPlan.name} - 第${dayPlan.dayOfWeek}天';
+        final targetMuscles = resolvePlanTargetMuscles(
+          matchedExercises,
+          dayPlan.targetMuscles,
+          planName,
+        );
         final plan = WorkoutPlan(
           id: planId,
-          name: '${weeklyPlan.name} - 第${dayPlan.dayOfWeek}天',
+          name: planName,
           targetMuscles: targetMuscles,
           exercises: matchedExercises,
           createdAt: DateTime.now(),
@@ -400,6 +454,77 @@ class PlanProvider extends ChangeNotifier {
       notifyListeners();
       rethrow;
     }
+  }
+
+  /// 对已经导入的计划重新匹配所有「无详情」动作：补 exerciseId/详情/主部位，
+  /// 并按多级兜底重算目标部位；原计划的训练参数、排期、循环星期保持不变。
+  Future<PlanRematchOutcome?> rematchUnmatchedExercises(String planId) async {
+    final index = _plans.indexWhere((plan) => plan.id == planId);
+    if (index == -1) return null;
+    final plan = _plans[index];
+    if (!ExerciseService.isLoaded) {
+      try {
+        await ExerciseService.loadExercises();
+      } catch (e) {
+        debugPrint('Exercise library load failed during rematch: $e');
+      }
+    }
+    if (ExerciseService.exercises.isNotEmpty) {
+      _exercises = ExerciseService.exercises;
+    }
+    final matcher = ExerciseMatcherService(exercises: _exercises);
+    var matchedCount = 0;
+    final updatedExercises = <PlanExercise>[];
+    for (final old in plan.exercises) {
+      if (old.hasDetails) {
+        updatedExercises.add(old);
+        continue;
+      }
+      final name = old.unmatchedName ?? old.name;
+      final result = await matcher.matchExercise(name);
+      final matched = result.exercise;
+      if (matched == null || !result.isSuccess) {
+        updatedExercises.add(old);
+        continue;
+      }
+      matchedCount++;
+      updatedExercises.add(
+        PlanExercise(
+          exerciseId: matched.id,
+          exercise: matched,
+          targetSets: old.targetSets,
+          targetReps: matched.isCardio
+              ? old.targetReps
+              : (matched.isTimeBased && old.targetSecondsPerSet == null
+                    ? 1
+                    : old.targetReps),
+          targetSecondsPerSet: matched.isCardio
+              ? null
+              : (old.targetSecondsPerSet ?? (matched.isTimeBased ? 60 : null)),
+          customSets: old.customSets,
+          customRestSeconds: old.customRestSeconds,
+          targetDurationMinutes: matched.isCardio
+              ? old.targetDurationMinutes
+              : null,
+          targetDistanceMeters: matched.isCardio
+              ? old.targetDistanceMeters
+              : null,
+          order: old.order,
+        ),
+      );
+    }
+    final targetMuscles = resolvePlanTargetMuscles(
+      updatedExercises,
+      plan.targetMuscles.map((muscle) => muscle.name).toList(),
+      plan.name,
+    );
+    final updated = plan.copyWith(
+      exercises: updatedExercises,
+      targetMuscles: targetMuscles,
+      updatedAt: DateTime.now(),
+    );
+    await updatePlan(updated);
+    return PlanRematchOutcome(plan: updated, matchedCount: matchedCount);
   }
 
   /// 最近创建的计划（创建流程头插 + createdAt 兜底）。

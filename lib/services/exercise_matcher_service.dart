@@ -110,6 +110,13 @@ class ExerciseMatcherService {
     // 中文常见「标准 X」叫法（老大文字计划里使用）
     '标准俯卧撑': 'pushups',
     '标准深蹲': 'bodyweightsquat',
+    '自重深蹲': 'bodyweightsquat',
+    '徒手深蹲': 'bodyweightsquat',
+    '俯卧撑': 'pushups',
+    '保加利亚分腿蹲': 'bulgariansplitsquat',
+    '保加利亚蹲': 'bulgariansplitsquat',
+    '单腿臀桥': 'singlelegglutebridge',
+    '行进箭步蹲': 'bodyweightwalkinglunge',
   };
 
   ExerciseMatcherService({required List<Exercise> exercises})
@@ -173,34 +180,34 @@ class ExerciseMatcherService {
       return MatchResult.failure(error: 'Exercise name cannot be empty');
     }
 
-    final normalizedInput = _normalize(inputName);
+    final variants = _normalizedInputVariants(inputName);
+    for (final normalizedInput in variants) {
+      // Step 1: Exact match on nameEn
+      final exactEn = _nameEnMap[normalizedInput];
+      if (exactEn != null) {
+        return MatchResult.success(exercise: exactEn);
+      }
 
-    // Step 1: Exact match on nameEn
-    final exactEn = _nameEnMap[normalizedInput];
-    if (exactEn != null) {
-      return MatchResult.success(exercise: exactEn);
-    }
+      // Step 2: Exact match on nameZh
+      final exactZh = _nameZhMap[normalizedInput];
+      if (exactZh != null) {
+        return MatchResult.success(exercise: exactZh);
+      }
 
-    // Step 2: Exact match on nameZh
-    final exactZh = _nameZhMap[normalizedInput];
-    if (exactZh != null) {
-      return MatchResult.success(exercise: exactZh);
-    }
+      // Step 3: Check synonym mapping
+      final synonymMatch = _checkSynonyms(normalizedInput);
+      final synonymTarget = synonymMatch == null
+          ? null
+          : _nameEnMap[synonymMatch];
+      if (synonymTarget != null) {
+        return MatchResult.success(exercise: synonymTarget);
+      }
 
-    // Step 3: Check synonym mapping
-    final synonymMatch = _checkSynonyms(normalizedInput);
-    final synonymTarget = synonymMatch == null
-        ? null
-        : _nameEnMap[synonymMatch];
-    if (synonymTarget != null) {
-      return MatchResult.success(exercise: synonymTarget);
-    }
-
-    // Step 4: Check sorted word order match (handles "Dumbbell Incline Press" vs "Incline Dumbbell Press")
-    final sortedInput = _normalizeAndSort(inputName);
-    final sortedHit = _normalizedIndex[sortedInput];
-    if (sortedHit != null) {
-      return MatchResult.success(exercise: sortedHit);
+      // Step 4: Check sorted word order match (handles "Dumbbell Incline Press" vs "Incline Dumbbell Press")
+      final sortedHit = _normalizedIndex[_normalizeAndSort(normalizedInput)];
+      if (sortedHit != null) {
+        return MatchResult.success(exercise: sortedHit);
+      }
     }
 
     // Step 5: Fuzzy search using fuzzy package (index built once in
@@ -312,8 +319,43 @@ class ExerciseMatcherService {
   }
 
   /// Normalize a string by removing hyphens, underscores, spaces, and lowercasing
-  String _normalize(String s) =>
-      s.toLowerCase().replaceAll(RegExp(r'[-_/\s]'), '').trim();
+  List<String> _normalizedInputVariants(String input) {
+    final trimmed = input.trim();
+    final variants = <String>[_normalize(trimmed)];
+    // AI 常带「（自重）」「(徒手)」等括注；先整体匹配，再退回去掉括注的主名。
+    var withoutNotes = trimmed;
+    for (var i = 0; i < 2; i++) {
+      final next = withoutNotes
+          .replaceAll(
+            RegExp(r'\s*[（(\[【［「『][^（()）\[\]【】［］「」『』]*[）)\]】］」』]\s*'),
+            '',
+          )
+          .trim();
+      if (next.isNotEmpty && next != withoutNotes) {
+        variants.add(_normalize(next));
+        withoutNotes = next;
+      } else {
+        break;
+      }
+    }
+    return variants.toSet().where((v) => v.isNotEmpty).toList();
+  }
+
+  /// 全半角、大小写、空白、中英文标点统一后再比对；AI 输出带括注也能落到同一主名。
+  String _normalize(String s) {
+    final buffer = StringBuffer();
+    final ignored = RegExp(
+      r'''[\s\-_/\\()\[\]{}（）【】［］《》〈〉「」『』,，.。:：;；、·•`~!！?？+＋"“”'‘’]''',
+    );
+    for (final rune in s.toLowerCase().runes) {
+      var code = rune;
+      if (code >= 0xFF01 && code <= 0xFF5E) code -= 0xFEE0;
+      if (code == 0x3000) code = 0x20;
+      final ch = String.fromCharCode(code);
+      if (!ignored.hasMatch(ch)) buffer.write(ch);
+    }
+    return buffer.toString().trim();
+  }
 
   /// Batch match multiple exercise names in parallel
   Future<List<MatchResult>> matchAll(List<String> exerciseNames) async {

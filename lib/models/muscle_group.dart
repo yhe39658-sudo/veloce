@@ -15,6 +15,46 @@ enum PrimaryMuscleGroup {
   other, // 其他（颈部等）
 }
 
+/// 从计划名、训练日标题或动作名里做部位推断（未匹配动作的多级兜底用）。
+///
+/// 顺序保持胸→背→肩→手臂→腿臀→核心→有氧，方便稳定显示。
+List<PrimaryMuscleGroup> inferPrimaryMusclesFromText(String text) {
+  final lower = text.toLowerCase();
+  final result = <PrimaryMuscleGroup>[];
+  void add(PrimaryMuscleGroup muscle, String pattern) {
+    if (RegExp(pattern).hasMatch(lower) && !result.contains(muscle)) {
+      result.add(muscle);
+    }
+  }
+
+  add(
+    PrimaryMuscleGroup.chest,
+    r'胸|chest|pec|俯卧撑|卧推|飞鸟|夹胸|push.?up|bench press|fly',
+  );
+  add(
+    PrimaryMuscleGroup.back,
+    r'背|背肌|back|lat|引体|划船|下拉|硬拉|pull.?up|row|deadlift',
+  );
+  add(
+    PrimaryMuscleGroup.shoulders,
+    r'肩|shoulder|三角肌|推举|侧平举|overhead press|lateral raise',
+  );
+  add(PrimaryMuscleGroup.arms, r'手臂|二头|三头|肱|臂|arms?|bicep|tricep|弯举|臂屈伸|curl');
+  add(
+    PrimaryMuscleGroup.legs,
+    r'臀腿|下肢|臀|腿|股|深蹲|弓步|髋|小腿|大腿|legs?|glute|quad|hamstring|calf|lunge|squat|bridge|hip thrust|calf raise',
+  );
+  add(
+    PrimaryMuscleGroup.core,
+    r'核心|腹肌|腹部|腹|平板支撑|死虫|卷腹|核心肌群|core|abs?|plank|crunch|dead bug',
+  );
+  add(
+    PrimaryMuscleGroup.cardio,
+    r'有氧|心肺|跑步|慢跑|稳跑|快走|游泳|骑行|跳绳|cardio|outdoor running|jog|cycling|swim',
+  );
+  return result;
+}
+
 /// 力量训练剂量统计只覆盖六个力量肌群（有氧/其他不参与 MEV/MRV）。
 const List<PrimaryMuscleGroup> strengthMuscleGroups = [
   PrimaryMuscleGroup.chest,

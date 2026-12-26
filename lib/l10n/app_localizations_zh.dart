@@ -3933,4 +3933,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get runningRecenter => '回到当前位置';
+
+  @override
+  String aiImportConfirmUnmatched(int count) {
+    return '有 $count 个动作未匹配，将保留为「无详情」，导入后可在计划详情里点「重新匹配动作」。';
+  }
+
+  @override
+  String get planRematchAction => '重新匹配动作';
+
+  @override
+  String get planRematching => '正在重新匹配…';
+
+  @override
+  String planRematchSuccess(int count) {
+    return '已补全 $count 个动作的详情和部位';
+  }
+
+  @override
+  String get planRematchNone => '当前库仍匹配不到这些动作';
+
+  @override
+  String get planRematchFailed => '重新匹配失败，请重试';
 }

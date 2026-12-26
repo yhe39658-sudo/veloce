@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workout_timer/core/service_locator.dart';
 import 'package:workout_timer/models/weekly_plan_import.dart';
 import 'package:workout_timer/models/exercise.dart';
+import 'package:workout_timer/models/muscle_group.dart';
 import 'package:workout_timer/models/workout_plan.dart';
 import 'package:workout_timer/providers/plan_provider.dart';
 import 'package:workout_timer/services/exercise_matcher_service.dart';
@@ -49,6 +50,8 @@ void main() {
     final matcher = ExerciseMatcherService(
       exercises: ExerciseService.exercises,
     );
+    // 真机保存流程里自动匹配的 _matchResults 不会进 _manualSelections；
+    // 这里必须传空手动选择，才能覆盖「保存时用当前库重新匹配」的真实路径。
     final manual = <String, Exercise>{};
     final matchedIds = <String, List<String>>{};
     for (final day in parsed.days) {
@@ -60,7 +63,6 @@ void main() {
         if (exercise == null) {
           fail('没匹配到 ${entry.exerciseName}');
         }
-        manual['day${day.dayOfWeek}-${entry.exerciseName}'] = exercise;
         ids.add(exercise.id);
       }
       matchedIds['${day.dayOfWeek}'] = ids;
@@ -123,6 +125,7 @@ void main() {
     expect(wed[3].customRestSeconds, 60);
 
     final thu = repo.plans[2].exercises;
+    expect(thu.every((e) => e.exercise != null), isTrue);
     expect(thu[0].targetReps, 20);
     expect(thu[0].customRestSeconds, 60);
     expect(thu[1].targetReps, 12);
@@ -133,6 +136,11 @@ void main() {
     expect(sat.exercise?.isCardio, isTrue);
     expect(sat.targetDistanceMeters, 3000);
     expect(sat.isDistanceCardio, isTrue);
+    expect(
+      repo.plans[0].targetMuscles,
+      containsAll([PrimaryMuscleGroup.chest, PrimaryMuscleGroup.core]),
+    );
+    expect(repo.plans[2].targetMuscles, [PrimaryMuscleGroup.legs]);
 
     // 日历排期：周一、周三、周四、周六各一份，不是全压在周一。
     expect(provider.getPlansForDate(DateTime(2026, 12, 21)), hasLength(1));
@@ -154,11 +162,120 @@ void main() {
     // 下一周也按各自星期重复。
     expect(provider.getPlansForDate(DateTime(2026, 12, 30)), hasLength(1));
   });
+
+  test('AI 常见写法：全角符号/空白/括注仍能匹配，部位推断补下肢和臀腿', () async {
+    final matcher = ExerciseMatcherService(
+      exercises: ExerciseService.exercises,
+    );
+    const cases = {
+      '标准俯卧撑（自重）': 'Pushups',
+      '　标准深蹲　': 'Bodyweight_Squat',
+      '保加利亚分腿蹲(自重)': 'bulgarian_split_squat',
+      '单腿臀桥（徒手）': 'Single_Leg_Glute_Bridge',
+      '行进弓步［自重］': 'Bodyweight_Walking_Lunge',
+    };
+    for (final entry in cases.entries) {
+      final result = await matcher.matchExercise(entry.key);
+      expect(result.isSuccess, isTrue, reason: entry.key);
+      expect(result.exercise!.id, entry.value, reason: entry.key);
+    }
+    expect(inferPrimaryMusclesFromText('周四：下肢训练日'), [PrimaryMuscleGroup.legs]);
+    expect(inferPrimaryMusclesFromText('臀腿日'), [PrimaryMuscleGroup.legs]);
+    final parsed = WeeklyPlanImport.fromJson(parsePlanInputToJson(_ownerText)!);
+    final thu = parsed.days.firstWhere((d) => d.dayOfWeek == 4);
+    expect(thu.targetMuscles, contains('legs'));
+  });
+
+  test('已导入老计划重新匹配无详情动作：补详情/主部位并持久化，原组次数不变', () async {
+    final broken = WorkoutPlan(
+      id: 'broken-plan',
+      name: 'AI 训练计划 - 第4天',
+      targetMuscles: const [],
+      createdAt: DateTime(2026, 12, 21),
+      exercises: const [
+        PlanExercise(
+          exerciseId: 'unmatched_1',
+          unmatchedName: '标准深蹲',
+          targetSets: 4,
+          targetReps: 20,
+          order: 0,
+        ),
+        PlanExercise(
+          exerciseId: 'unmatched_2',
+          unmatchedName: '保加利亚分腿蹲',
+          targetSets: 3,
+          targetReps: 24,
+          order: 1,
+        ),
+        PlanExercise(
+          exerciseId: 'unmatched_3',
+          unmatchedName: '单腿臀桥',
+          targetSets: 3,
+          targetReps: 30,
+          order: 2,
+        ),
+        PlanExercise(
+          exerciseId: 'unmatched_4',
+          unmatchedName: '行进弓步',
+          targetSets: 3,
+          targetReps: 24,
+          order: 3,
+        ),
+      ],
+    );
+    // 修复前老数据：部位和动作详情都空，但动作名本身仍可推断出下肢。
+    expect(broken.effectiveTargetMuscles, [PrimaryMuscleGroup.legs]);
+    final repo = _CapturingRepository()..existing = [broken];
+    final provider = PlanProvider(repository: repo);
+    await provider.loadPlans();
+    final outcome = await provider.rematchUnmatchedExercises('broken-plan');
+    expect(outcome, isNotNull);
+    expect(outcome!.matchedCount, 4);
+    expect(outcome.remainingUnmatched, 0);
+    final updated = outcome.plan;
+    expect(updated.targetMuscles, [PrimaryMuscleGroup.legs]);
+    expect(updated.exercises.map((e) => e.exerciseId), [
+      'Bodyweight_Squat',
+      'bulgarian_split_squat',
+      'Single_Leg_Glute_Bridge',
+      'Bodyweight_Walking_Lunge',
+    ]);
+    expect(
+      updated.exercises.every(
+        (e) => e.exercise?.primaryMuscle == PrimaryMuscleGroup.legs,
+      ),
+      isTrue,
+    );
+    expect(updated.exercises.map((e) => e.targetReps), [20, 24, 30, 24]);
+    expect(
+      updated.exercises.map((e) => e.exercise?.imageUrl),
+      everyElement(isNotEmpty),
+    );
+    expect(repo.updated.single.exercises.first.exercise, isNotNull);
+  });
 }
 
 class _CapturingRepository extends PlanRepository {
   List<WorkoutPlan> plans = [];
   List<DateTime> dates = [];
+  List<WorkoutPlan> existing = [];
+  List<WorkoutPlan> updated = [];
+
+  @override
+  Future<int> ensureRecurringOccurrences({int weeksAhead = 12}) async => 0;
+
+  @override
+  Future<Map<DateTime, List<String>>> getPlansForMonth(DateTime month) async =>
+      {};
+
+  @override
+  Future<List<WorkoutPlan>> getAllPlans({List<Exercise>? exercises}) async =>
+      List.of(existing);
+
+  @override
+  Future<void> updatePlan(WorkoutPlan plan) async {
+    updated.add(plan);
+  }
 
   @override
   Future<List<String>> batchCreatePlansWithCalendar(

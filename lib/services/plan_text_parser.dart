@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../models/muscle_group.dart';
 
 /// 训练计划导入的统一入口：优先当 JSON 解析（纯 JSON / 代码块 / 文字里夹 JSON），
 /// 不是 JSON 时把「按天写的文字计划」转成 WeeklyPlanImport 需要的 JSON 结构。
@@ -362,22 +363,7 @@ Map<String, dynamic>? _parseExerciseLine(String line) {
 }
 
 List<String> _inferMuscles(String text) {
-  final muscles = <String>[];
-  final lower = text.toLowerCase();
-  void add(String canonical, String pattern) {
-    if (RegExp(pattern).hasMatch(lower) && !muscles.contains(canonical)) {
-      muscles.add(canonical);
-    }
-  }
-
-  add('chest', r'胸|chest|pec');
-  add('back', r'背|背肌|back|lat');
-  add('shoulders', r'肩|shoulder|三角肌');
-  add('arms', r'手臂|二头|三头|肱|臂|arms?|bicep|tricep');
-  add('legs', r'腿|臀|股|legs?|glute|quad|hamstring|calf|小腿|大腿');
-  add('core', r'核心|腹肌|腹部|核心肌群|core|abs?');
-  add('cardio', r'有氧|心肺|跑步|慢跑|稳跑|快走|游泳|骑行|跳绳|cardio');
-  return muscles;
+  return inferPrimaryMusclesFromText(text).map((m) => m.name).toList();
 }
 
 /// 把「周一：胸\n卧推 4组×10次\n…」这种文字计划转成 WeeklyPlanImport 的 JSON 形状。

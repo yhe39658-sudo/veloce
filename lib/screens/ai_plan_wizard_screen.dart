@@ -1103,12 +1103,34 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
     final l10n = context.l10n;
     final now = DateTime.now();
     final effectivePlan = _applyWeekdayOverrides(parsedPlan);
+    final selectionsForImport = _resolvedSelectionsForImport(
+      parsedPlan,
+      effectivePlan,
+    );
+    final unmatchedCount = _countUnmatched(parsedPlan);
 
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.aiImportConfirmTitle),
-        content: Text(l10n.aiImportConfirmBody),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.aiImportConfirmBody),
+            if (unmatchedCount > 0) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.aiImportConfirmUnmatched(unmatchedCount),
+                key: const Key('ai-import-unmatched-warning'),
+                style: context.bodySmall.copyWith(
+                  color: theme.warningColor,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ],
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -1141,7 +1163,7 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
         await planProvider.importWeeklyPlanWithMatches(
           effectivePlan,
           _startDate,
-          _manualSelections,
+          selectionsForImport,
           repeatWeekly: true,
         );
       } else {
@@ -1159,7 +1181,12 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
         await planProvider.importWeeklyPlanWithMatches(
           WeeklyPlanImport(name: effectivePlan.name, days: [singleDay]),
           today,
-          _manualSelections,
+          _resolvedSelectionsForImport(
+            parsedPlan,
+            effectivePlan,
+            onlyOriginalIndex: effectivePlan.days.indexOf(todayPlan),
+            forcedWeekday: 1,
+          ),
           repeatWeekly: false,
         );
       }
@@ -1187,6 +1214,50 @@ class _AIPlanWizardScreenState extends State<AIPlanWizardScreen> {
         setState(() => _isImporting = false);
       }
     }
+  }
+
+  /// 确认页看到的自动匹配结果/手动选择必须原样送入保存流程；
+  /// 旧实现只传 _manualSelections，自动成功的结果被丢掉后保存时重匹配可能变 unmatched。
+  Map<String, Exercise> _resolvedSelectionsForImport(
+    WeeklyPlanImport original,
+    WeeklyPlanImport effective, {
+    int? onlyOriginalIndex,
+    int? forcedWeekday,
+  }) {
+    final resolved = <String, Exercise>{};
+    for (var i = 0; i < original.days.length; i++) {
+      final originalDay = original.days[i];
+      if (onlyOriginalIndex != null && i != onlyOriginalIndex) continue;
+      final effectiveWeekday =
+          forcedWeekday ??
+          (i < effective.days.length
+              ? effective.days[i].dayOfWeek
+              : originalDay.dayOfWeek);
+      for (final entry in originalDay.exercises) {
+        final originalKey = 'day${originalDay.dayOfWeek}-${entry.exerciseName}';
+        final choice =
+            _manualSelections[originalKey] ??
+            _matchResults[originalKey]?.exercise;
+        if (choice != null) {
+          resolved['day$effectiveWeekday-${entry.exerciseName}'] = choice;
+        }
+      }
+    }
+    return resolved;
+  }
+
+  int _countUnmatched(WeeklyPlanImport plan) {
+    var count = 0;
+    for (final day in plan.days) {
+      for (final entry in day.exercises) {
+        final key = 'day${day.dayOfWeek}-${entry.exerciseName}';
+        final resolved =
+            _manualSelections.containsKey(key) ||
+            (_matchResults[key]?.isSuccess ?? false);
+        if (!resolved) count++;
+      }
+    }
+    return count;
   }
 
   // ==================== 底部按钮 ====================

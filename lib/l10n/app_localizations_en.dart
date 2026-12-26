@@ -4049,4 +4049,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runningRecenter => 'Recenter';
+
+  @override
+  String aiImportConfirmUnmatched(int count) {
+    return '$count exercises are unmatched and will be kept as \"no details\". You can rematch them later in the plan details.';
+  }
+
+  @override
+  String get planRematchAction => 'Rematch exercises';
+
+  @override
+  String get planRematching => 'Rematching…';
+
+  @override
+  String planRematchSuccess(int count) {
+    return 'Filled in details and muscles for $count exercises';
+  }
+
+  @override
+  String get planRematchNone =>
+      'These exercises still don\'t match the current library';
+
+  @override
+  String get planRematchFailed => 'Rematch failed. Please try again';
 }

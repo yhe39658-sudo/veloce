@@ -7094,6 +7094,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'回到当前位置'**
   String get runningRecenter;
+
+  /// No description provided for @aiImportConfirmUnmatched.
+  ///
+  /// In zh, this message translates to:
+  /// **'有 {count} 个动作未匹配，将保留为「无详情」，导入后可在计划详情里点「重新匹配动作」。'**
+  String aiImportConfirmUnmatched(int count);
+
+  /// No description provided for @planRematchAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新匹配动作'**
+  String get planRematchAction;
+
+  /// No description provided for @planRematching.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在重新匹配…'**
+  String get planRematching;
+
+  /// No description provided for @planRematchSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'已补全 {count} 个动作的详情和部位'**
+  String planRematchSuccess(int count);
+
+  /// No description provided for @planRematchNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前库仍匹配不到这些动作'**
+  String get planRematchNone;
+
+  /// No description provided for @planRematchFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新匹配失败，请重试'**
+  String get planRematchFailed;
 }
 
 class _AppLocalizationsDelegate

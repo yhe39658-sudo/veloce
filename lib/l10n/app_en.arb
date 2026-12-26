@@ -1381,5 +1381,11 @@
   "runningGpsLocatingMap": "Locating…",
   "runningGpsWeak": "Weak signal — move to an open area",
   "runningGpsReady": "GPS is ready — you can start",
-  "runningRecenter": "Recenter"
+  "runningRecenter": "Recenter",
+  "aiImportConfirmUnmatched": "{count} exercises are unmatched and will be kept as \"no details\". You can rematch them later in the plan details.",
+  "planRematchAction": "Rematch exercises",
+  "planRematching": "Rematching…",
+  "planRematchSuccess": "Filled in details and muscles for {count} exercises",
+  "planRematchNone": "These exercises still don't match the current library",
+  "planRematchFailed": "Rematch failed. Please try again"
 }

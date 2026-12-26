@@ -9,6 +9,7 @@ import '../utils/dimensions.dart';
 import '../utils/cardio_format.dart';
 import '../providers/training_progress_provider.dart';
 import '../providers/training_provider.dart';
+import '../providers/plan_provider.dart';
 import '../models/workout_plan.dart';
 import '../models/cardio_mode.dart';
 import '../models/muscle_group.dart';
@@ -19,7 +20,7 @@ import '../theme/app_theme.dart';
 import '../theme/build_context_text_styles.dart';
 import '../main.dart';
 
-class PlanDetailSheet extends StatelessWidget {
+class PlanDetailSheet extends StatefulWidget {
   final WorkoutPlan plan;
   final VoidCallback onAddToDate;
   final VoidCallback? onDelete;
@@ -30,6 +31,50 @@ class PlanDetailSheet extends StatelessWidget {
     required this.onAddToDate,
     this.onDelete,
   });
+
+  @override
+  State<PlanDetailSheet> createState() => _PlanDetailSheetState();
+}
+
+class _PlanDetailSheetState extends State<PlanDetailSheet> {
+  late WorkoutPlan plan;
+  bool _rematching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    plan = widget.plan;
+  }
+
+  Future<void> _rematchExercises() async {
+    final l10n = context.l10n;
+    final provider = context.read<PlanProvider>();
+    setState(() => _rematching = true);
+    try {
+      final outcome = await provider.rematchUnmatchedExercises(plan.id);
+      if (!mounted) return;
+      if (outcome != null) {
+        setState(() => plan = outcome.plan);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              outcome.matchedCount > 0
+                  ? l10n.planRematchSuccess(outcome.matchedCount)
+                  : l10n.planRematchNone,
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.planRematchFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _rematching = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,13 +118,13 @@ class PlanDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             // 右上角删除按钮
-            if (onDelete != null)
+            if (widget.onDelete != null)
               Align(
                 alignment: Alignment.centerRight,
                 child: IconButton(
                   onPressed: () {
                     Navigator.pop(context);
-                    onDelete!();
+                    widget.onDelete!();
                   },
                   icon: Icon(Icons.delete_outline, color: theme.errorColor),
                   tooltip: l10n.planDeleteTitle,
@@ -96,6 +141,23 @@ class PlanDetailSheet extends StatelessWidget {
                 color: theme.secondaryTextColor,
               ),
             ),
+            if (plan.exercises.any((exercise) => !exercise.hasDetails)) ...[
+              const SizedBox(height: 6),
+              OutlinedButton.icon(
+                key: const Key('plan-rematch-button'),
+                onPressed: _rematching ? null : _rematchExercises,
+                icon: _rematching
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.refresh_rounded, size: 18),
+                label: Text(
+                  _rematching ? l10n.planRematching : l10n.planRematchAction,
+                ),
+              ),
+            ],
             const SizedBox(height: 8),
 
             if (repeatWeekdays.isNotEmpty) ...[
@@ -365,7 +427,7 @@ class PlanDetailSheet extends StatelessWidget {
                     onPressed: () {
                       // 添加后关闭弹窗：既明确动作完成，也避免连点重复排期。
                       Navigator.pop(context);
-                      onAddToDate();
+                      widget.onAddToDate();
                     },
                     icon: Icon(Icons.calendar_today, color: theme.accentColor),
                     label: Text(

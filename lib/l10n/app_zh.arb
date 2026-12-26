@@ -3598,5 +3598,17 @@
   "runningGpsReady": "GPS 信号良好，可以开跑",
   "@runningGpsReady": {},
   "runningRecenter": "回到当前位置",
-  "@runningRecenter": {}
+  "@runningRecenter": {},
+  "aiImportConfirmUnmatched": "有 {count} 个动作未匹配，将保留为「无详情」，导入后可在计划详情里点「重新匹配动作」。",
+  "@aiImportConfirmUnmatched": { "placeholders": { "count": { "type": "int" } } },
+  "planRematchAction": "重新匹配动作",
+  "@planRematchAction": {},
+  "planRematching": "正在重新匹配…",
+  "@planRematching": {},
+  "planRematchSuccess": "已补全 {count} 个动作的详情和部位",
+  "@planRematchSuccess": { "placeholders": { "count": { "type": "int" } } },
+  "planRematchNone": "当前库仍匹配不到这些动作",
+  "@planRematchNone": {},
+  "planRematchFailed": "重新匹配失败，请重试",
+  "@planRematchFailed": {}
 }
