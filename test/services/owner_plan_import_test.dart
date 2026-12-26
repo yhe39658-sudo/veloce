@@ -173,6 +173,21 @@ void main() {
       '保加利亚分腿蹲(自重)': 'bulgarian_split_squat',
       '单腿臀桥（徒手）': 'Single_Leg_Glute_Bridge',
       '行进弓步［自重］': 'Bodyweight_Walking_Lunge',
+      '标准深蹲（自重深蹲）': 'Bodyweight_Squat',
+      '标准深蹲 - 自重': 'Bodyweight_Squat',
+      '标准深蹲—自重深蹲': 'Bodyweight_Squat',
+      '标准深蹲 / 自重深蹲': 'Bodyweight_Squat',
+      '徒手标准深蹲': 'Bodyweight_Squat',
+      '标准自重深蹲': 'Bodyweight_Squat',
+      '**标准深蹲**': 'Bodyweight_Squat',
+      '深蹲（标准）': 'Bodyweight_Squat',
+      '标准\u200B深蹲': 'Bodyweight_Squat',
+      '标准俯卧撑（普通）': 'Pushups',
+      '普通俯卧撑': 'Pushups',
+      '基础俯卧撑': 'Pushups',
+      '标准俯卧撑/俯卧撑': 'Pushups',
+      '标准俯卧撑 - 自重': 'Pushups',
+      '**标准俯卧撑**': 'Pushups',
     };
     for (final entry in cases.entries) {
       final result = await matcher.matchExercise(entry.key);

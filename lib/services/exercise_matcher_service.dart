@@ -112,6 +112,7 @@ class ExerciseMatcherService {
     '标准深蹲': 'bodyweightsquat',
     '自重深蹲': 'bodyweightsquat',
     '徒手深蹲': 'bodyweightsquat',
+    '深蹲': 'bodyweightsquat',
     '俯卧撑': 'pushups',
     '保加利亚分腿蹲': 'bulgariansplitsquat',
     '保加利亚蹲': 'bulgariansplitsquat',
@@ -320,32 +321,60 @@ class ExerciseMatcherService {
 
   /// Normalize a string by removing hyphens, underscores, spaces, and lowercasing
   List<String> _normalizedInputVariants(String input) {
-    final trimmed = input.trim();
-    final variants = <String>[_normalize(trimmed)];
+    final trimmed = input
+        .replaceAll(RegExp(r'[\u200B-\u200D\uFEFF]'), '')
+        .trim();
+    final raw = <String>{trimmed};
     // AI 常带「（自重）」「(徒手)」等括注；先整体匹配，再退回去掉括注的主名。
-    var withoutNotes = trimmed;
-    for (var i = 0; i < 2; i++) {
-      final next = withoutNotes
-          .replaceAll(
-            RegExp(r'\s*[（(\[【［「『][^（()）\[\]【】［］「」『』]*[）)\]】］」』]\s*'),
-            '',
-          )
-          .trim();
-      if (next.isNotEmpty && next != withoutNotes) {
-        variants.add(_normalize(next));
-        withoutNotes = next;
-      } else {
-        break;
+    final noNotes = trimmed
+        .replaceAll(RegExp(r'[（(\[【［「『][^（()）\[\]【】［］「」『』]*[）)\]】］」』]'), '')
+        .trim();
+    if (noNotes.isNotEmpty) raw.add(noNotes);
+    // 「标准深蹲 / 自重深蹲」这类并列表述，每一段都作为候选主名。
+    for (final item in raw.toList()) {
+      for (final part in item.split(RegExp(r'[/｜|—–：:]|\s+-\s+|或者|或'))) {
+        if (part.trim().isNotEmpty) raw.add(part.trim());
       }
     }
-    return variants.toSet().where((v) => v.isNotEmpty).toList();
+    // 真实 AI 文本常在名称前后加限定词（标准/自重/徒手/基础/普通…）。
+    // 逐个去掉限定词后再查精确/同义词表；不直接做模糊吞并，避免认错别的动作。
+    const modifiers = [
+      '标准动作',
+      '基础动作',
+      '自重训练',
+      '徒手训练',
+      '标准',
+      '自重',
+      '徒手',
+      '无器械',
+      '不用器械',
+      '基础',
+      '入门',
+      '新手',
+      '初级',
+      '常规',
+      '普通',
+      'bodyweight',
+      'body weight',
+    ];
+    for (final item in raw.toList()) {
+      var allRemoved = item.toLowerCase();
+      for (final modifier in modifiers) {
+        final lower = item.toLowerCase();
+        final removed = lower.replaceAll(modifier, '').trim();
+        if (removed.isNotEmpty && removed != lower) raw.add(removed);
+        allRemoved = allRemoved.replaceAll(modifier, '');
+      }
+      if (allRemoved.trim().isNotEmpty) raw.add(allRemoved.trim());
+    }
+    return raw.map(_normalize).where((v) => v.isNotEmpty).toSet().toList();
   }
 
   /// 全半角、大小写、空白、中英文标点统一后再比对；AI 输出带括注也能落到同一主名。
   String _normalize(String s) {
     final buffer = StringBuffer();
     final ignored = RegExp(
-      r'''[\s\-_/\\()\[\]{}（）【】［］《》〈〉「」『』,，.。:：;；、·•`~!！?？+＋"“”'‘’]''',
+      r'''[\s\-_/\\()\[\]{}（）【】［］《》〈〉「」『』,，.。:：;；、·•`~!！?？+＋*#=<>=_"“”'‘’]''',
     );
     for (final rune in s.toLowerCase().runes) {
       var code = rune;
