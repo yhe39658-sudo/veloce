@@ -253,6 +253,36 @@ void main() {
     );
     expect(repo.updated.single.exercises.first.exercise, isNotNull);
   });
+
+  test('弹层持有的计划不在 provider 列表时，fallbackPlan 仍能重新匹配并同步列表', () async {
+    final stale = WorkoutPlan(
+      id: 'stale-plan',
+      name: '上肢计划',
+      targetMuscles: const [],
+      createdAt: DateTime(2026, 12, 21),
+      exercises: const [
+        PlanExercise(
+          exerciseId: 'unmatched_push',
+          unmatchedName: '标准俯卧撑',
+          targetSets: 4,
+          targetReps: 20,
+          order: 0,
+        ),
+      ],
+    );
+    final repo = _CapturingRepository();
+    final provider = PlanProvider(repository: repo);
+    final outcome = await provider.rematchUnmatchedExercises(
+      'stale-plan',
+      fallbackPlan: stale,
+    );
+    expect(outcome, isNotNull);
+    expect(outcome!.matchedCount, 1);
+    expect(outcome.plan.exercises.single.exerciseId, 'Pushups');
+    expect(outcome.plan.targetMuscles, [PrimaryMuscleGroup.chest]);
+    expect(provider.plans.single.exercises.single.exercise, isNotNull);
+    expect(repo.updated.single.targetMuscles, [PrimaryMuscleGroup.chest]);
+  });
 }
 
 class _CapturingRepository extends PlanRepository {

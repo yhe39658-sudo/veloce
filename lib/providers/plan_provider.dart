@@ -458,10 +458,16 @@ class PlanProvider extends ChangeNotifier {
 
   /// 对已经导入的计划重新匹配所有「无详情」动作：补 exerciseId/详情/主部位，
   /// 并按多级兜底重算目标部位；原计划的训练参数、排期、循环星期保持不变。
-  Future<PlanRematchOutcome?> rematchUnmatchedExercises(String planId) async {
+  Future<PlanRematchOutcome?> rematchUnmatchedExercises(
+    String planId, {
+    WorkoutPlan? fallbackPlan,
+  }) async {
     final index = _plans.indexWhere((plan) => plan.id == planId);
-    if (index == -1) return null;
-    final plan = _plans[index];
+    final WorkoutPlan? plan = index != -1
+        ? _plans[index]
+        : (fallbackPlan?.id == planId ? fallbackPlan : null);
+    // 弹层可能拿着计划库刷新前的 plan 对象；有 fallback 就仍能修复，不静默返回。
+    if (plan == null) return null;
     if (!ExerciseService.isLoaded) {
       try {
         await ExerciseService.loadExercises();
@@ -524,6 +530,14 @@ class PlanProvider extends ChangeNotifier {
       updatedAt: DateTime.now(),
     );
     await updatePlan(updated);
+    if (index == -1) {
+      _plans.insert(0, updated);
+      for (final dayPlans in _calendarPlans.values) {
+        final dayIndex = dayPlans.indexWhere((p) => p.id == planId);
+        if (dayIndex != -1) dayPlans[dayIndex] = updated;
+      }
+      notifyListeners();
+    }
     return PlanRematchOutcome(plan: updated, matchedCount: matchedCount);
   }
 

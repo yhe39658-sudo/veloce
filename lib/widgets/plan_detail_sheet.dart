@@ -39,6 +39,8 @@ class PlanDetailSheet extends StatefulWidget {
 class _PlanDetailSheetState extends State<PlanDetailSheet> {
   late WorkoutPlan plan;
   bool _rematching = false;
+  String? _rematchFeedback;
+  bool _rematchFailed = false;
 
   @override
   void initState() {
@@ -47,29 +49,46 @@ class _PlanDetailSheetState extends State<PlanDetailSheet> {
   }
 
   Future<void> _rematchExercises() async {
+    if (_rematching) return;
     final l10n = context.l10n;
     final provider = context.read<PlanProvider>();
-    setState(() => _rematching = true);
+    final fallbackPlan = plan;
+    setState(() {
+      _rematching = true;
+      _rematchFeedback = null;
+      _rematchFailed = false;
+    });
+    // 先让转圈/「正在重新匹配…」绘制出来，再做匹配和落库；
+    // 否则很快完成或同步抛错时，界面一帧都不会显示处理中状态。
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
     try {
-      final outcome = await provider.rematchUnmatchedExercises(plan.id);
+      final outcome = await provider.rematchUnmatchedExercises(
+        fallbackPlan.id,
+        fallbackPlan: fallbackPlan,
+      );
       if (!mounted) return;
-      if (outcome != null) {
-        setState(() => plan = outcome.plan);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              outcome.matchedCount > 0
-                  ? l10n.planRematchSuccess(outcome.matchedCount)
-                  : l10n.planRematchNone,
-            ),
-          ),
-        );
+      if (outcome == null) {
+        setState(() {
+          _rematchFailed = true;
+          _rematchFeedback = l10n.planRematchFailed;
+        });
+        return;
       }
-    } catch (_) {
+      setState(() {
+        plan = outcome.plan;
+        _rematchFailed = outcome.matchedCount == 0;
+        _rematchFeedback = outcome.matchedCount > 0
+            ? l10n.planRematchSuccess(outcome.matchedCount)
+            : l10n.planRematchNone;
+      });
+    } catch (e) {
+      debugPrint('Rematch exercises failed: $e');
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.planRematchFailed)));
+        setState(() {
+          _rematchFailed = true;
+          _rematchFeedback = l10n.planRematchFailed;
+        });
       }
     } finally {
       if (mounted) setState(() => _rematching = false);
@@ -148,6 +167,7 @@ class _PlanDetailSheetState extends State<PlanDetailSheet> {
                 onPressed: _rematching ? null : _rematchExercises,
                 icon: _rematching
                     ? const SizedBox(
+                        key: Key('plan-rematch-progress'),
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2),
@@ -155,6 +175,52 @@ class _PlanDetailSheetState extends State<PlanDetailSheet> {
                     : const Icon(Icons.refresh_rounded, size: 18),
                 label: Text(
                   _rematching ? l10n.planRematching : l10n.planRematchAction,
+                ),
+              ),
+            ],
+            if (_rematchFeedback != null) ...[
+              const SizedBox(height: 8),
+              Container(
+                key: const Key('plan-rematch-feedback'),
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: (_rematchFailed ? theme.errorColor : theme.accentColor)
+                      .withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+                  border: Border.all(
+                    color:
+                        (_rematchFailed ? theme.errorColor : theme.accentColor)
+                            .withValues(alpha: 0.35),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _rematchFailed
+                          ? Icons.error_outline_rounded
+                          : Icons.check_circle_outline_rounded,
+                      size: 18,
+                      color: _rematchFailed
+                          ? theme.errorColor
+                          : theme.accentColor,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _rematchFeedback!,
+                        style: context.bodySmall.copyWith(
+                          color: _rematchFailed
+                              ? theme.errorColor
+                              : theme.accentColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
