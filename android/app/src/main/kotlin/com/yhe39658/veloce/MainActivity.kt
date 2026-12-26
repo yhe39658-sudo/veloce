@@ -3,9 +3,14 @@ package com.yhe39658.veloce
 import android.content.ComponentName
 import android.content.Intent
 import android.content.Context
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Bundle
+import android.os.Looper
 import android.app.DownloadManager
 import android.database.Cursor
-import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
@@ -28,6 +33,7 @@ import org.json.JSONArray
 class MainActivity : FlutterActivity() {
 
     private var updateVerifiedDownloadId: Long = -1L
+    private var hybridLocationListener: LocationListener? = null
 
     companion object {
         const val CHANNEL = "com.yhe39658.veloce/timer_service"
@@ -232,6 +238,17 @@ class MainActivity : FlutterActivity() {
                 "installUpdateApk" -> {
                     val filePath = call.argument<String>("filePath")
                     result.success(installUpdateApk(filePath))
+                }
+                "getLastKnownLocation" -> {
+                    result.success(getBestLastKnownLocation())
+                }
+                "startHybridLocationUpdates" -> {
+                    startHybridLocationUpdates()
+                    result.success(true)
+                }
+                "stopHybridLocationUpdates" -> {
+                    stopHybridLocationUpdates()
+                    result.success(true)
                 }
                 else -> result.notImplemented()
             }
@@ -485,6 +502,98 @@ class MainActivity : FlutterActivity() {
             digest.digest().joinToString("") { "%02x".format(it) }
         } catch (_: Exception) {
             null
+        }
+    }
+
+    // ---------- 无 GMS 设备的系统融合定位兜底：Wi-Fi/基站 + GPS + 最后已知位置 ----------
+
+    private fun locationToMap(location: Location): Map<String, Any?> = mapOf(
+        "latitude" to location.latitude,
+        "longitude" to location.longitude,
+        "accuracy" to if (location.hasAccuracy()) location.accuracy.toDouble() else null,
+        "timestamp" to location.time,
+        "speed" to if (location.hasSpeed()) location.speed.toDouble() else null,
+        "heading" to if (location.hasBearing()) location.bearing.toDouble() else null,
+    )
+
+    private fun getBestLastKnownLocation(): Map<String, Any?>? {
+        return try {
+            val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            var best: Location? = null
+            for (provider in manager.allProviders) {
+                try {
+                    val loc = manager.getLastKnownLocation(provider) ?: continue
+                    if (loc.latitude == 0.0 && loc.longitude == 0.0) continue
+                    val bestLoc = best
+                    val locAcc = if (loc.hasAccuracy()) loc.accuracy else 9999f
+                    val bestAcc = if (bestLoc == null || !bestLoc.hasAccuracy()) 9999f else bestLoc.accuracy
+                    // 10 分钟内的点优先；同等新鲜度下取精度更好的。
+                    val freshBoostLoc = if (System.currentTimeMillis() - loc.time < 600_000L) 0 else 5000
+                    val freshBoostBest = if (bestLoc != null && System.currentTimeMillis() - bestLoc.time < 600_000L) 0 else 5000
+                    if (best == null || (locAcc + freshBoostLoc) < (bestAcc + freshBoostBest)) {
+                        best = loc
+                    }
+                } catch (_: SecurityException) {
+                } catch (_: Exception) {
+                }
+            }
+            best?.let { locationToMap(it) }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun startHybridLocationUpdates() {
+        if (hybridLocationListener != null) return
+        try {
+            val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            val listener = object : LocationListener {
+                override fun onLocationChanged(location: Location) {
+                    TimerService.methodChannel?.invokeMethod(
+                        "onHybridLocation",
+                        locationToMap(location)
+                    )
+                }
+
+                override fun onProviderEnabled(provider: String) {}
+                override fun onProviderDisabled(provider: String) {}
+
+                @Deprecated("Deprecated in Java")
+                override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+            }
+            for (provider in listOf(
+                LocationManager.GPS_PROVIDER,
+                LocationManager.NETWORK_PROVIDER
+            )) {
+                try {
+                    if (manager.isProviderEnabled(provider)) {
+                        manager.requestLocationUpdates(
+                            provider,
+                            1000L,
+                            0f,
+                            listener,
+                            Looper.getMainLooper()
+                        )
+                    }
+                } catch (_: Exception) {
+                }
+            }
+            hybridLocationListener = listener
+            // 立即发一次网络/GPS 最后已知位置，室内也能先出大致位置。
+            getBestLastKnownLocation()?.let {
+                TimerService.methodChannel?.invokeMethod("onHybridLocation", it)
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun stopHybridLocationUpdates() {
+        val listener = hybridLocationListener ?: return
+        hybridLocationListener = null
+        try {
+            val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            manager.removeUpdates(listener)
+        } catch (_: Exception) {
         }
     }
 

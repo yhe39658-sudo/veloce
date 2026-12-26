@@ -5779,7 +5779,7 @@ abstract class AppLocalizations {
   /// No description provided for @runningMapAttribution.
   ///
   /// In zh, this message translates to:
-  /// **'地图数据 © OpenStreetMap 贡献者'**
+  /// **'地图数据 © OpenStreetMap 贡献者 · © CARTO'**
   String get runningMapAttribution;
 
   /// No description provided for @runningSetupTitle.
@@ -7070,6 +7070,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'安装'**
   String get aboutInstallUpdate;
+
+  /// No description provided for @runningGpsLocatingMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在定位…'**
+  String get runningGpsLocatingMap;
+
+  /// No description provided for @runningGpsWeak.
+  ///
+  /// In zh, this message translates to:
+  /// **'信号弱，去开阔处'**
+  String get runningGpsWeak;
+
+  /// No description provided for @runningGpsReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'GPS 信号良好，可以开跑'**
+  String get runningGpsReady;
+
+  /// No description provided for @runningRecenter.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到当前位置'**
+  String get runningRecenter;
 }
 
 class _AppLocalizationsDelegate

@@ -209,12 +209,12 @@ void main() {
     expect(provider.route, isEmpty);
   });
 
-  test('Android 真机定位强制走系统 LocationManager（无 Google 服务也能出点）', () {
+  test('Android 定位设置优先 fused，保留 1 秒回调供无 GMS 时切换混合流', () {
     final settings = buildAndroidRunningSettings(
       notificationTitle: 't',
       notificationText: 'b',
     );
-    expect(settings.forceLocationManager, isTrue);
+    expect(settings.forceLocationManager, isFalse);
     expect(settings.distanceFilter, 0);
     expect(settings.intervalDuration, const Duration(seconds: 1));
     expect(settings.accuracy, LocationAccuracy.high);
@@ -245,7 +245,7 @@ void main() {
     expect(provider.gpsStreamError, isFalse);
   });
 
-  test('粗糙首点跳 500 米外：新点更准则换锚点继续累计，不被坏点永久锁死', () async {
+  test('超过30米的网络粗点不入轨迹；真 GPS 更准后从新锚点开始', () async {
     expect(await provider.start(), isTrue);
     location.add(
       RunPoint(
@@ -256,7 +256,8 @@ void main() {
       ),
     );
     await pumpEventQueue();
-    expect(provider.route, hasLength(1));
+    expect(provider.route, isEmpty);
+    expect(provider.hasGpsFix, isFalse);
 
     // 室内网络定位的坏首点 → 真 GPS 点差 >2km，但精度更好，必须换锚。
     location.add(
@@ -270,6 +271,7 @@ void main() {
     await pumpEventQueue();
     expect(provider.route, hasLength(1));
     expect(provider.route.last.latitude, 39.92);
+    expect(provider.hasGpsFix, isTrue);
     expect(provider.distanceMeters, 0);
 
     location.add(
@@ -365,6 +367,9 @@ class _FakeLocation implements RunningLocationSource {
 
   @override
   Future<bool> openLocationSettings() async => true;
+
+  @override
+  Future<RunPoint?> getLastKnownPosition() async => null;
 }
 
 class _FakeRunRepository extends RunRepository {

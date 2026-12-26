@@ -19,6 +19,12 @@ enum RunningStartError {
 
 /// 跑步模式状态机：计时、GPS 轨迹、距离/配速、保存与历史。
 class RunningProvider extends ChangeNotifier {
+  /// 达到这个精度才认为 GPS 可用于开跑（≤20 米）。
+  static const double goodGpsAccuracyMeters = 20.0;
+
+  /// 超过这个精度的点不允许计入轨迹/距离（滤波防瞬移）。
+  static const double maxGpsAccuracyForDistance = 30.0;
+
   final RunRepository _repository;
   final RunningLocationSource _location;
   final Uuid _uuid = const Uuid();
@@ -37,6 +43,8 @@ class RunningProvider extends ChangeNotifier {
   bool _isPreparing = false;
   double? _gpsAccuracyMeters;
   bool _gpsStreamError = false;
+  bool _isPrewarming = false;
+  RunPoint? _latestPoint;
   bool _permissionChecked = false;
   LocationPermission? _permission;
   Timer? _ticker;
@@ -58,6 +66,7 @@ class RunningProvider extends ChangeNotifier {
   bool get isPaused => _status == RunningStatus.paused;
   bool get isStopped => _status == RunningStatus.stopped;
   bool get isPreparing => _isPreparing;
+  bool get isPrewarming => _isPrewarming;
   bool get isActive =>
       _status == RunningStatus.running || _status == RunningStatus.paused;
   DateTime? get startedAt => _startedAt;
@@ -66,6 +75,11 @@ class RunningProvider extends ChangeNotifier {
   double get distanceMeters => _distanceMeters;
   List<RunPoint> get route => List.unmodifiable(_route);
   RunPoint? get lastPoint => _route.isEmpty ? null : _route.last;
+  RunPoint? get latestPoint => _latestPoint ?? lastPoint;
+  double? get speedMetersPerSecond => _speedMps;
+  double? get headingDegrees => _headingDegrees;
+  double? _speedMps;
+  double? _headingDegrees;
   List<RunRecord> get history => List.unmodifiable(_history);
   RunRecord? get lastRecord => _lastRecord;
   RunningStartError? get startError => _startError;
@@ -78,7 +92,15 @@ class RunningProvider extends ChangeNotifier {
   /// 最近一次收到的原始定位精度（米）；还没收到过点为 null。
   double? get gpsAccuracyMeters => _gpsAccuracyMeters;
   bool get gpsStreamError => _gpsStreamError;
-  bool get hasGpsFix => _route.isNotEmpty;
+  bool get hasGpsFix {
+    if (_route.isEmpty) return false;
+    final acc = _gpsAccuracyMeters;
+    return acc == null || acc <= goodGpsAccuracyMeters;
+  }
+
+  /// 收到了点但精度还不够开跑：UI 显示「信号弱，去开阔处」。
+  bool get gpsSignalWeak =>
+      _gpsAccuracyMeters != null && _gpsAccuracyMeters! > goodGpsAccuracyMeters;
 
   int? get averagePaceSecondsPerKm {
     if (_distanceMeters < 1) return null;
@@ -154,12 +176,50 @@ class RunningProvider extends ChangeNotifier {
     );
   }
 
+  /// 进入跑步页就预热定位（不开始计时）：先展示 lastKnown 粗位置，再收融合流；
+  /// 只有拿到精度 ≤20m 的首次 fix 才允许开始。
+  Future<void> prewarmLocation() async {
+    if (!_mode.usesGps || isActive || _isPreparing || _isPrewarming) return;
+    try {
+      final serviceEnabled = await _location.isLocationServiceEnabled();
+      if (!serviceEnabled) return;
+      final permission = await _location.checkPermission();
+      _permission = permission;
+      _permissionChecked = true;
+      if (permission != LocationPermission.always &&
+          permission != LocationPermission.whileInUse) {
+        notifyListeners();
+        return;
+      }
+      _isPrewarming = true;
+      _subscribeLocation();
+      notifyListeners();
+      final lastKnown = await _location.getLastKnownPosition();
+      if (lastKnown != null && _isPrewarming) {
+        _onPoint(lastKnown);
+      }
+    } catch (e) {
+      debugPrint('Location prewarm failed: $e');
+    }
+  }
+
   void _onPoint(RunPoint point) {
-    if (_status != RunningStatus.running && !_isPreparing) return;
+    if (_status != RunningStatus.running && !_isPreparing && !_isPrewarming) {
+      return;
+    }
     _gpsAccuracyMeters = point.accuracy;
     _gpsStreamError = false;
-    // 精度太差的点不当作有效定位（但精度值要显示给用户看）。
-    if (point.accuracy != null && point.accuracy! > 100) {
+    _latestPoint = point;
+    _speedMps = point.speedMps;
+    _headingDegrees = point.headingDegrees;
+    // 精度差的点只用于大致位置预览，不计距离、不算已定位。
+    if (point.accuracy != null && point.accuracy! > maxGpsAccuracyForDistance) {
+      notifyListeners();
+      return;
+    }
+    if (_status != RunningStatus.running) {
+      // 预热/倒计时期间只保留最新锚点，不计距离。
+      _route = [point];
       notifyListeners();
       return;
     }
@@ -255,8 +315,8 @@ class RunningProvider extends ChangeNotifier {
     _endedAt = null;
     _elapsedSeconds = 0;
     _distanceMeters = 0;
-    _route = [];
     _lastRecord = null;
+    _isPrewarming = false;
     _isPreparing = true;
     _subscribeLocation();
     notifyListeners();
@@ -267,6 +327,8 @@ class RunningProvider extends ChangeNotifier {
   void beginRunAfterCountdown() {
     if (!_isPreparing) return;
     _isPreparing = false;
+    _isPrewarming = false;
+    _isPrewarming = false;
     _startedAt = DateTime.now();
     _endedAt = null;
     _elapsedSeconds = 0;
@@ -286,6 +348,9 @@ class RunningProvider extends ChangeNotifier {
     _elapsedSeconds = 0;
     _gpsAccuracyMeters = null;
     _gpsStreamError = false;
+    _latestPoint = null;
+    _speedMps = null;
+    _headingDegrees = null;
     _status = RunningStatus.idle;
     notifyListeners();
   }
@@ -355,11 +420,16 @@ class RunningProvider extends ChangeNotifier {
     _positionSubscription = null;
     _status = RunningStatus.idle;
     _isPreparing = false;
+    _isPrewarming = false;
+    _isPrewarming = false;
     _startedAt = null;
     _endedAt = null;
     _elapsedSeconds = 0;
     _distanceMeters = 0;
     _route = [];
+    _latestPoint = null;
+    _speedMps = null;
+    _headingDegrees = null;
     _gpsAccuracyMeters = null;
     _gpsStreamError = false;
     _lastRecord = null;
@@ -373,11 +443,15 @@ class RunningProvider extends ChangeNotifier {
     if (isActive) return;
     _status = RunningStatus.idle;
     _isPreparing = false;
+    _isPrewarming = false;
     _startedAt = null;
     _endedAt = null;
     _elapsedSeconds = 0;
     _distanceMeters = 0;
     _route = [];
+    _latestPoint = null;
+    _speedMps = null;
+    _headingDegrees = null;
     _gpsAccuracyMeters = null;
     _gpsStreamError = false;
     _lastRecord = null;

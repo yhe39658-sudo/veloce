@@ -3221,7 +3221,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get runningGpsWaiting => '正在等待 GPS 信号…';
 
   @override
-  String get runningMapAttribution => '地图数据 © OpenStreetMap 贡献者';
+  String get runningMapAttribution => '地图数据 © OpenStreetMap 贡献者 · © CARTO';
 
   @override
   String get runningSetupTitle => '开跑前设置';
@@ -3921,4 +3921,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutInstallUpdate => '安装';
+
+  @override
+  String get runningGpsLocatingMap => '正在定位…';
+
+  @override
+  String get runningGpsWeak => '信号弱，去开阔处';
+
+  @override
+  String get runningGpsReady => 'GPS 信号良好，可以开跑';
+
+  @override
+  String get runningRecenter => '回到当前位置';
 }

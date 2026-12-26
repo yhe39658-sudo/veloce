@@ -3108,7 +3108,7 @@
   },
   "runningGpsWaiting": "正在等待 GPS 信号…",
   "@runningGpsWaiting": {},
-  "runningMapAttribution": "地图数据 © OpenStreetMap 贡献者",
+  "runningMapAttribution": "地图数据 © OpenStreetMap 贡献者 · © CARTO",
   "@runningMapAttribution": {},
   "runningSetupTitle": "开跑前设置",
   "@runningSetupTitle": {},
@@ -3590,5 +3590,13 @@
   "aboutDownloadMirror": "直连较慢，已自动切换镜像下载",
   "@aboutDownloadMirror": {},
   "aboutInstallUpdate": "安装",
-  "@aboutInstallUpdate": {}
+  "@aboutInstallUpdate": {},
+  "runningGpsLocatingMap": "正在定位…",
+  "@runningGpsLocatingMap": {},
+  "runningGpsWeak": "信号弱，去开阔处",
+  "@runningGpsWeak": {},
+  "runningGpsReady": "GPS 信号良好，可以开跑",
+  "@runningGpsReady": {},
+  "runningRecenter": "回到当前位置",
+  "@runningRecenter": {}
 }

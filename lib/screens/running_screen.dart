@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -55,6 +57,7 @@ class _RunningScreenState extends State<RunningScreen>
   bool _busy = false;
   int? _countdownValue; // 3/2/1/0(GO)/null
   int _countdownGeneration = 0;
+  double _mapZoom = 16;
 
   @override
   void initState() {
@@ -64,7 +67,10 @@ class _RunningScreenState extends State<RunningScreen>
     _provider = widget.provider ?? RunningProvider(mode: widget.mode);
     _provider.addListener(_onProviderUpdate);
     _provider.loadHistory();
-    if (_provider.usesGps) _provider.refreshPermission();
+    if (_provider.usesGps) {
+      _provider.refreshPermission();
+      _provider.prewarmLocation();
+    }
     if (widget.autoStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _maybeAutoStart());
     }
@@ -87,7 +93,7 @@ class _RunningScreenState extends State<RunningScreen>
 
   void _onProviderUpdate() {
     if (!mounted) return;
-    final point = _provider.lastPoint;
+    final point = _provider.latestPoint;
     if (_mapReady && point != null && !identical(point, _lastCenteredPoint)) {
       _lastCenteredPoint = point;
       _mapController.move(
@@ -102,6 +108,9 @@ class _RunningScreenState extends State<RunningScreen>
     // 从系统设置页授完「精确位置 / 始终允许」回来，立即刷新引导卡状态。
     if (state == AppLifecycleState.resumed && _provider.usesGps) {
       _provider.refreshPermission();
+      if (!_provider.isActive && !_provider.isPreparing) {
+        _provider.prewarmLocation();
+      }
     }
   }
 
@@ -233,6 +242,21 @@ class _RunningScreenState extends State<RunningScreen>
     setState(() => _busy = true);
     final prepared = await _provider.prepareRun();
     if (!mounted) return;
+    if (prepared && _provider.usesGps && !_provider.hasGpsFix) {
+      // 倒计时必须等首个精度 ≤20m 的 fix；期间维持「正在定位/信号弱」状态。
+      final deadline = DateTime.now().add(const Duration(seconds: 25));
+      while (mounted &&
+          _provider.isPreparing &&
+          !_provider.hasGpsFix &&
+          DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+      }
+    }
+    if (!mounted) return;
+    if (prepared && _provider.usesGps && !_provider.hasGpsFix) {
+      setState(() => _busy = false);
+      return;
+    }
     setState(() => _busy = false);
     if (!prepared) return;
     final generation = ++_countdownGeneration;
@@ -439,6 +463,9 @@ class _RunningScreenState extends State<RunningScreen>
     if (_provider.isStopped && _provider.lastRecord != null) {
       return _buildStopped(context, theme, _provider.lastRecord!);
     }
+    if (_provider.usesGps) {
+      return _buildGpsExperience(context, theme);
+    }
     if (_provider.isActive) {
       return _buildActive(context, theme);
     }
@@ -589,10 +616,408 @@ class _RunningScreenState extends State<RunningScreen>
       width: double.infinity,
       child: ElevatedButton.icon(
         key: const Key('run-start-button'),
-        onPressed: _busy ? null : _start,
+        onPressed:
+            _busy ||
+                (_provider.usesGps &&
+                    !_provider.hasGpsFix &&
+                    !_provider.isActive)
+            ? null
+            : _start,
         style: glassPrimaryButtonStyle(theme, height: 58),
         icon: Icon(_modeIcon(), size: 24),
         label: Text(_startLabel(l10n)),
+      ),
+    );
+  }
+
+  void _recenterMap() {
+    final point = _provider.latestPoint;
+    if (point == null) {
+      _provider.prewarmLocation();
+      return;
+    }
+    if (_mapReady) {
+      final target = LatLng(point.latitude, point.longitude);
+      _lastCenteredPoint = point;
+      _mapController.move(target, 17);
+      setState(() => _mapZoom = 17);
+    }
+  }
+
+  Widget _buildGpsExperience(BuildContext context, AppThemeData theme) {
+    final l10n = context.l10n;
+    final active = _provider.isActive;
+    final startErrorText = _startErrorMessage(_provider.startError, l10n);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        _buildMap(context, theme, fill: true, bare: true),
+        // 地图全屏铺底；上方仅浮数据条与定位状态，底部只放当前主操作。
+        Positioned(
+          left: 12,
+          right: 12,
+          top: 10,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildFloatingStatsBar(context, theme),
+              const SizedBox(height: 8),
+              Center(child: _buildGpsStatusPill(context, theme, l10n)),
+              if (!active && _provider.gpsSignalWeak) ...[
+                const SizedBox(height: 20),
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xD90B0D0F),
+                      borderRadius: BorderRadius.circular(
+                        AppDimensions.radiusChip,
+                      ),
+                      border: Border.all(
+                        color: theme.warningColor.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.runningGpsWeak,
+                      key: const Key('run-gps-weak-hint'),
+                      style: context.labelLarge.copyWith(
+                        color: theme.warningColor,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (active) ...[
+          Positioned(
+            right: 12,
+            bottom: bottomInset + 100,
+            child: Column(
+              children: [
+                _buildMapControlButton(
+                  key: const Key('run-recenter-button'),
+                  tooltip: l10n.runningRecenter,
+                  icon: Icons.my_location_rounded,
+                  theme: theme,
+                  onTap: _recenterMap,
+                ),
+                const SizedBox(height: 8),
+                _buildScaleBar(theme),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: bottomInset + 12,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (_provider.saveError) ...[
+                  Text(
+                    l10n.runningSaveError,
+                    style: context.bodySmall.copyWith(color: theme.errorColor),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (_provider.isPaused) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xD90B0D0F),
+                      borderRadius: BorderRadius.circular(
+                        AppDimensions.radiusChip,
+                      ),
+                    ),
+                    child: Text(
+                      l10n.runningPause,
+                      style: context.labelLarge.copyWith(
+                        color: theme.accentColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                _buildActiveActionBar(context, theme),
+              ],
+            ),
+          ),
+        ] else ...[
+          Positioned(
+            right: 12,
+            bottom: MediaQuery.sizeOf(context).height * 0.40,
+            child: Column(
+              children: [
+                _buildMapControlButton(
+                  key: const Key('run-recenter-button'),
+                  tooltip: l10n.runningRecenter,
+                  icon: Icons.my_location_rounded,
+                  theme: theme,
+                  onTap: _recenterMap,
+                ),
+                const SizedBox(height: 8),
+                _buildScaleBar(theme),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: bottomInset + 12,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (startErrorText != null)
+                  _buildErrorBox(
+                    context,
+                    theme,
+                    startErrorText,
+                    _provider.startError,
+                  ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.sizeOf(context).height * 0.34,
+                  ),
+                  child: SingleChildScrollView(
+                    child: _buildSetupCard(context, theme, l10n),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _buildStartButton(context, theme, l10n),
+              ],
+            ),
+          ),
+        ],
+        if (!active && _provider.usesGps)
+          Positioned(
+            left: 14,
+            bottom: active
+                ? bottomInset + 110
+                : MediaQuery.sizeOf(context).height * 0.34 + 34,
+            child: Text(
+              l10n.runningMapAttribution,
+              style: context.bodySmall.copyWith(
+                fontSize: 10,
+                color: theme.textColor.withValues(alpha: 0.82),
+                backgroundColor: const Color(0x990B0D0F),
+              ),
+            ),
+          )
+        else if (active)
+          Positioned(
+            left: 14,
+            bottom: bottomInset + 94,
+            child: Text(
+              l10n.runningMapAttribution,
+              style: context.bodySmall.copyWith(
+                fontSize: 10,
+                color: theme.textColor.withValues(alpha: 0.82),
+                backgroundColor: const Color(0x990B0D0F),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildFloatingStatsBar(BuildContext context, AppThemeData theme) {
+    final l10n = context.l10n;
+    final distance = _provider.distanceMeters;
+    final pace = _provider.averagePaceSecondsPerKm;
+    final paceText = pace == null
+        ? '--'
+        : l10n.runningPaceUnit('${pace ~/ 60}:${_pad(pace % 60)}');
+    Widget label(String text) => Text(
+      text,
+      style: context.bodySmall.copyWith(
+        color: VeloceBrand.highlightWhite.withValues(alpha: 0.72),
+        fontSize: 11,
+      ),
+    );
+    return Container(
+      key: const Key('run-floating-stats'),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xD90B0D0F),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusSheet),
+        border: Border.all(
+          color: VeloceBrand.highlightWhite.withValues(alpha: 0.10),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: VeloceBrand.shadowBlack.withValues(alpha: 0.30),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            flex: 5,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                label(l10n.runningDistance),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    _formatDistance(distance),
+                    key: const Key('run-distance-value'),
+                    style: context.titleLarge.copyWith(
+                      fontFamily: 'Rajdhani',
+                      fontSize: 40,
+                      height: 1.0,
+                      fontWeight: FontWeight.w700,
+                      color: theme.accentColor,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                label(l10n.runningDuration),
+                Text(
+                  _formatDuration(_provider.elapsedSeconds),
+                  key: const Key('run-duration-value'),
+                  style: context.titleLarge.copyWith(
+                    fontFamily: 'Rajdhani',
+                    fontSize: 23,
+                    height: 1.1,
+                    fontWeight: FontWeight.w700,
+                    color: VeloceBrand.highlightWhite,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                label(l10n.runningPace),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    paceText,
+                    key: const Key('run-pace-value'),
+                    style: context.titleLarge.copyWith(
+                      fontFamily: 'Rajdhani',
+                      fontSize: 23,
+                      height: 1.1,
+                      fontWeight: FontWeight.w700,
+                      color: VeloceBrand.highlightWhite,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMapControlButton({
+    required Key key,
+    required String tooltip,
+    required IconData icon,
+    required AppThemeData theme,
+    required VoidCallback onTap,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        key: key,
+        color: const Color(0xE60B0D0F),
+        shape: CircleBorder(
+          side: BorderSide(
+            color: VeloceBrand.highlightWhite.withValues(alpha: 0.16),
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Icon(icon, size: 21, color: const Color(0xFFFFFFFF)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildScaleBar(AppThemeData theme) {
+    final zoom = _mapZoom;
+    final lat = _provider.latestPoint?.latitude ?? 39.9;
+    final mpp =
+        156543.03392 *
+        math.cos(lat * math.pi / 180) /
+        math.pow(2, zoom.clamp(3, 21));
+    const nice = <double>[5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+    double picked = nice.first;
+    for (final value in nice) {
+      if (value / mpp <= 84) picked = value;
+    }
+    final width = (picked / mpp).clamp(30.0, 90.0);
+    final text = picked >= 1000
+        ? '${(picked / 1000).toStringAsFixed(picked % 1000 == 0 ? 0 : 1)} km'
+        : '${picked.round()} m';
+    return Container(
+      key: const Key('run-scale-bar'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: const Color(0xCC0B0D0F),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            text,
+            style: context.bodySmall.copyWith(
+              color: VeloceBrand.highlightWhite,
+              fontSize: 10,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Container(
+            width: width,
+            height: 3,
+            decoration: BoxDecoration(
+              color: VeloceBrand.highlightWhite,
+              border: Border.all(
+                color: VeloceBrand.highlightWhite.withValues(alpha: 0.7),
+                width: 0.5,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1043,30 +1468,43 @@ class _RunningScreenState extends State<RunningScreen>
   Widget _buildActiveActionBar(BuildContext context, AppThemeData theme) {
     final l10n = context.l10n;
     return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Expanded(
-          child: OutlinedButton.icon(
-            key: const Key('run-pause-button'),
-            onPressed: _provider.isRunning ? _provider.pause : _provider.resume,
-            icon: Icon(
-              _provider.isRunning
-                  ? Icons.pause_rounded
-                  : Icons.play_arrow_rounded,
-              size: 22,
+        Tooltip(
+          message: _provider.isRunning ? l10n.runningPause : l10n.runningResume,
+          child: Material(
+            color: const Color(0xD90B0D0F),
+            shape: CircleBorder(
+              side: BorderSide(
+                color: theme.accentColor.withValues(alpha: 0.75),
+                width: 2,
+              ),
             ),
-            label: Text(
-              _provider.isRunning ? l10n.runningPause : l10n.runningResume,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              key: const Key('run-pause-button'),
+              customBorder: const CircleBorder(),
+              onTap: _provider.isRunning ? _provider.pause : _provider.resume,
+              child: SizedBox(
+                width: 68,
+                height: 68,
+                child: Icon(
+                  _provider.isRunning
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                  size: 34,
+                  color: theme.accentColor,
+                ),
+              ),
             ),
-            style: glassSecondaryButtonStyle(theme, height: 54),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 16),
         Expanded(
-          flex: 2,
           child: ElevatedButton.icon(
             key: const Key('run-finish-button'),
             onPressed: _finish,
-            style: glassPrimaryButtonStyle(theme, height: 54),
+            style: glassPrimaryButtonStyle(theme, height: 58),
             icon: const Icon(Icons.flag_rounded, size: 22),
             label: Text(l10n.runningFinish),
           ),
@@ -1292,16 +1730,20 @@ class _RunningScreenState extends State<RunningScreen>
     AppThemeData theme, {
     RunRecord? record,
     bool fill = false,
+    bool bare = false,
   }) {
     final l10n = context.l10n;
     final route = record?.route ?? _provider.route;
     final points = route
         .map((point) => LatLng(point.latitude, point.longitude))
         .toList();
-    final last = points.isEmpty ? null : points.last;
+    final latest = record?.route.isNotEmpty == true
+        ? record!.route.last
+        : _provider.latestPoint;
+    final last = latest == null
+        ? null
+        : LatLng(latest.latitude, latest.longitude);
     final initialCenter = last ?? const LatLng(39.9087, 116.3975);
-    final markerColor = theme.accentColor;
-
     final mapStack = Stack(
       children: [
         FlutterMap(
@@ -1309,17 +1751,20 @@ class _RunningScreenState extends State<RunningScreen>
           options: MapOptions(
             initialCenter: initialCenter,
             initialZoom: 16,
-            // 深色底图 + 深色占位网格；没有网络时不再露出刺眼的亮白底。
+            // 高对比暗色路网（CARTO dark，基于 OSM 数据），保留路名与路网对比。
             backgroundColor: const Color(0xFF0E1012),
+            onPositionChanged: (camera, hasGesture) {
+              if (hasGesture && mounted) {
+                setState(() => _mapZoom = camera.zoom);
+              }
+            },
             onMapReady: () {
               _mapReady = true;
-              if (_provider.lastPoint != null && record == null) {
-                _lastCenteredPoint = _provider.lastPoint;
+              final point = _provider.latestPoint;
+              if (point != null && record == null) {
+                _lastCenteredPoint = point;
                 _mapController.move(
-                  LatLng(
-                    _provider.lastPoint!.latitude,
-                    _provider.lastPoint!.longitude,
-                  ),
+                  LatLng(point.latitude, point.longitude),
                   16,
                 );
               }
@@ -1327,22 +1772,28 @@ class _RunningScreenState extends State<RunningScreen>
           ),
           children: [
             TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+              urlTemplate:
+                  'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
               userAgentPackageName: 'com.yhe39658.veloce',
-              maxZoom: 19,
-              tileBuilder: darkModeTileBuilder,
+              maxZoom: 20,
+              maxNativeZoom: 20,
             ),
             if (points.length >= 2)
               PolylineLayer(
                 polylines: [
                   Polyline(
                     points: points,
-                    strokeWidth: 11,
-                    color: theme.accentColor.withValues(alpha: 0.18),
+                    strokeWidth: 14,
+                    color: theme.accentColor.withValues(alpha: 0.16),
                   ),
                   Polyline(
                     points: points,
-                    strokeWidth: 4,
+                    strokeWidth: 9,
+                    color: theme.accentColor.withValues(alpha: 0.35),
+                  ),
+                  Polyline(
+                    points: points,
+                    strokeWidth: 5,
                     color: theme.accentColor,
                   ),
                 ],
@@ -1352,43 +1803,39 @@ class _RunningScreenState extends State<RunningScreen>
                 markers: [
                   Marker(
                     point: last,
-                    width: 24,
-                    height: 24,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: markerColor,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: theme.surfaceColor, width: 3),
-                      ),
-                    ),
+                    width: 52,
+                    height: 52,
+                    child: _buildRunnerMarker(latest, theme),
                   ),
                 ],
               ),
           ],
         ),
-        if (record == null && _provider.usesGps)
+        if (record == null && _provider.usesGps && !bare)
           Positioned(
             top: 10,
             left: 12,
             right: 12,
             child: Center(child: _buildGpsStatusPill(context, theme, l10n)),
           ),
-        Positioned(
-          left: 8,
-          right: 8,
-          bottom: 4,
-          child: Text(
-            l10n.runningMapAttribution,
-            textAlign: TextAlign.center,
-            style: context.bodySmall.copyWith(
-              fontSize: 10,
-              color: theme.textColor,
-              backgroundColor: theme.surfaceColor.withValues(alpha: 0.75),
+        if (!bare)
+          Positioned(
+            left: 8,
+            right: 8,
+            bottom: 4,
+            child: Text(
+              l10n.runningMapAttribution,
+              textAlign: TextAlign.center,
+              style: context.bodySmall.copyWith(
+                fontSize: 10,
+                color: theme.textColor,
+                backgroundColor: theme.surfaceColor.withValues(alpha: 0.75),
+              ),
             ),
           ),
-        ),
       ],
     );
+    if (bare) return ClipRect(child: mapStack);
     return LiquidGlassCard(
       padding: const EdgeInsets.all(6),
       borderRadius: AppDimensions.radiusSheet,
@@ -1401,6 +1848,60 @@ class _RunningScreenState extends State<RunningScreen>
     );
   }
 
+  Widget _buildRunnerMarker(RunPoint? latest, AppThemeData theme) {
+    final heading = ((latest?.headingDegrees ?? 0) % 360) * math.pi / 180;
+    return Transform.rotate(
+      angle: heading,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.accentColor.withValues(alpha: 0.18),
+              border: Border.all(
+                color: theme.accentColor.withValues(alpha: 0.24),
+                width: 1.5,
+              ),
+            ),
+          ),
+          Positioned(
+            top: 1,
+            child: Icon(
+              Icons.navigation_rounded,
+              size: 15,
+              color: VeloceBrand.highlightWhite,
+            ),
+          ),
+          Container(
+            width: 29,
+            height: 29,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: VeloceBrand.highlightWhite,
+              boxShadow: [
+                BoxShadow(
+                  color: theme.accentColor.withValues(alpha: 0.55),
+                  blurRadius: 9,
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 19,
+            height: 19,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.accentColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildGpsStatusPill(
     BuildContext context,
     AppThemeData theme,
@@ -1409,20 +1910,27 @@ class _RunningScreenState extends State<RunningScreen>
     final hasFix = _provider.hasGpsFix;
     final hasError = _provider.gpsStreamError;
     final accuracy = _provider.gpsAccuracyMeters;
+    final weak = _provider.gpsSignalWeak;
     final title = hasError
         ? l10n.runningGpsUnavailable
         : hasFix
         ? l10n.runningGpsLocked
-        : l10n.runningGpsSearching;
+        : weak
+        ? l10n.runningGpsWeak
+        : l10n.runningGpsLocatingMap;
     final icon = hasError
         ? Icons.gps_off_rounded
         : hasFix
         ? Icons.gps_fixed_rounded
+        : weak
+        ? Icons.signal_cellular_alt_2_bar_rounded
         : Icons.gps_not_fixed_rounded;
     final titleColor = hasError
         ? theme.errorColor
         : hasFix
         ? theme.accentColor
+        : weak
+        ? theme.warningColor
         : theme.textColor;
     return Container(
       key: const Key('run-gps-status'),
@@ -1454,7 +1962,7 @@ class _RunningScreenState extends State<RunningScreen>
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                if (accuracy != null)
+                if (hasFix && accuracy != null)
                   Text(
                     l10n.runningGpsAccuracy(accuracy.round()),
                     key: const Key('run-gps-accuracy-text'),

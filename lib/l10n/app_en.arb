@@ -1163,7 +1163,7 @@
   "runningPace": "Avg pace",
   "runningPaceUnit": "{pace} /km",
   "runningGpsWaiting": "Waiting for GPS signal…",
-  "runningMapAttribution": "Map data © OpenStreetMap contributors",
+  "runningMapAttribution": "Map data © OpenStreetMap contributors · © CARTO",
   "runningSetupTitle": "Before you run",
   "runningSetupHint": "Allow location as \"Always\", and add Veloce to the battery optimization allowlist so tracking keeps running with the screen off or the app in the background.",
   "runningRequestPermission": "Allow location",
@@ -1377,5 +1377,9 @@
   "aboutDownloadInstallFailed": "Couldn't open the system installer. Please try again",
   "aboutDownloadChecksum": "APK checksum mismatch. Please try again",
   "aboutDownloadMirror": "Direct connection was slow — switched to a mirror",
-  "aboutInstallUpdate": "Install"
+  "aboutInstallUpdate": "Install",
+  "runningGpsLocatingMap": "Locating…",
+  "runningGpsWeak": "Weak signal — move to an open area",
+  "runningGpsReady": "GPS is ready — you can start",
+  "runningRecenter": "Recenter"
 }

@@ -9,12 +9,16 @@ class RunPoint {
   final double longitude;
   final DateTime timestamp;
   final double? accuracy;
+  final double? speedMps;
+  final double? headingDegrees;
 
   const RunPoint({
     required this.latitude,
     required this.longitude,
     required this.timestamp,
     this.accuracy,
+    this.speedMps,
+    this.headingDegrees,
   });
 
   Map<String, dynamic> toJson() => {
@@ -22,6 +26,8 @@ class RunPoint {
     'lng': longitude,
     't': timestamp.toIso8601String(),
     if (accuracy != null) 'acc': accuracy,
+    if (speedMps != null) 'speed': speedMps,
+    if (headingDegrees != null) 'heading': headingDegrees,
   };
 
   factory RunPoint.fromJson(Map<String, dynamic> json) => RunPoint(
@@ -31,6 +37,8 @@ class RunPoint {
         DateTime.tryParse(json['t'] as String? ?? '') ??
         DateTime.fromMillisecondsSinceEpoch(0),
     accuracy: (json['acc'] as num?)?.toDouble(),
+    speedMps: (json['speed'] as num?)?.toDouble(),
+    headingDegrees: (json['heading'] as num?)?.toDouble(),
   );
 }
 

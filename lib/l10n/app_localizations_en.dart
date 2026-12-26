@@ -3309,7 +3309,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get runningGpsWaiting => 'Waiting for GPS signal…';
 
   @override
-  String get runningMapAttribution => 'Map data © OpenStreetMap contributors';
+  String get runningMapAttribution =>
+      'Map data © OpenStreetMap contributors · © CARTO';
 
   @override
   String get runningSetupTitle => 'Before you run';
@@ -4036,4 +4037,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutInstallUpdate => 'Install';
+
+  @override
+  String get runningGpsLocatingMap => 'Locating…';
+
+  @override
+  String get runningGpsWeak => 'Weak signal — move to an open area';
+
+  @override
+  String get runningGpsReady => 'GPS is ready — you can start';
+
+  @override
+  String get runningRecenter => 'Recenter';
 }

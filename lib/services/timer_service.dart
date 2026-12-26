@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 
@@ -6,6 +7,8 @@ class TimerService {
 
   /// Callback for native timer tick events (called from Kotlin side)
   static void Function(Map<String, dynamic>)? onNativeTick;
+  static final StreamController<Map<String, dynamic>> hybridLocationController =
+      StreamController<Map<String, dynamic>>.broadcast();
 
   /// Initialize the MethodChannel to receive native → Flutter events.
   /// Call once at app startup (e.g., in main.dart).
@@ -16,6 +19,12 @@ class TimerService {
           if (call.arguments is Map) {
             final data = Map<String, dynamic>.from(call.arguments as Map);
             onNativeTick?.call(data);
+          }
+        case 'onHybridLocation':
+          if (call.arguments is Map) {
+            hybridLocationController.add(
+              Map<String, dynamic>.from(call.arguments as Map),
+            );
           }
       }
     });
@@ -131,6 +140,36 @@ class TimerService {
     } on PlatformException catch (e) {
       debugPrint('Failed to get remaining time: $e');
       return {'remaining': 0, 'completed': false, 'mode': 'none'};
+    }
+  }
+
+  static Future<Map<String, dynamic>?> getLastKnownLocation() async {
+    if (kIsWeb) return null;
+    try {
+      final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
+        'getLastKnownLocation',
+      );
+      return result == null ? null : Map<String, dynamic>.from(result);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> startHybridLocationUpdates() async {
+    if (kIsWeb) return;
+    try {
+      await _channel.invokeMethod('startHybridLocationUpdates');
+    } catch (e) {
+      debugPrint('Failed to start hybrid location: $e');
+    }
+  }
+
+  static Future<void> stopHybridLocationUpdates() async {
+    if (kIsWeb) return;
+    try {
+      await _channel.invokeMethod('stopHybridLocationUpdates');
+    } catch (e) {
+      debugPrint('Failed to stop hybrid location: $e');
     }
   }
 }

@@ -53,6 +53,17 @@ void main() {
     expect(find.textContaining('始终允许'), findsWidgets);
     expect(find.textContaining('电池优化白名单'), findsWidgets);
     expect(tester.takeException(), isNull);
+    // 预热收到首个 ≤20m 的 fix 后才允许开跑。
+    location.add(
+      RunPoint(
+        latitude: 39.9,
+        longitude: 116.4,
+        timestamp: DateTime(2026, 12, 19, 7, 59),
+        accuracy: 8,
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(provider.hasGpsFix, isTrue);
     final startRect = tester.getRect(find.byKey(const Key('run-start-button')));
     expect(startRect.width, greaterThan(350), reason: '开始按钮是整行胶囊，不是被裁的小圆');
 
@@ -163,9 +174,20 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
-    expect(find.byKey(const Key('run-countdown-3')), findsOneWidget);
     expect(provider.isPreparing, isTrue);
     expect(provider.isRunning, isFalse);
+    // 倒计时等待首个 ≤20m 的 fix。
+    location.add(
+      RunPoint(
+        latitude: 39.9,
+        longitude: 116.4,
+        timestamp: DateTime(2026, 12, 19, 8),
+        accuracy: 8,
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.byKey(const Key('run-countdown-3')), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
     await tester.pump();
     expect(provider.isPreparing, isFalse);
@@ -205,7 +227,7 @@ void main() {
     expect(provider.isRunning, isFalse);
   });
 
-  testWidgets('GPS 状态：无有效点显示正在搜索/定位中，有点后显示精度±xx米', (tester) async {
+  testWidgets('GPS 状态：≤20m 才可开跑；弱信号不显示已定位，也不计入距离', (tester) async {
     await tester.binding.setSurfaceSize(const Size(430, 1100));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final location = _FakeLocation();
@@ -228,16 +250,18 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 200));
-    await tester.tap(find.byKey(const Key('run-start-button')));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text('正在搜索 GPS…'), findsOneWidget);
-    expect(find.text('定位中…'), findsNWidgets(2));
-    expect(find.text('0 m'), findsNothing);
+    expect(find.text('正在定位…'), findsOneWidget);
+    expect(find.text('0 m'), findsOneWidget);
+    expect(find.text('--'), findsOneWidget);
     expect(find.textContaining('当前精度'), findsNothing);
+    expect(
+      tester
+          .widget<ElevatedButton>(find.byKey(const Key('run-start-button')))
+          .onPressed,
+      isNull,
+    );
 
-    // 收到一个精度差的点：还是「正在搜索」，但显示当前精度（不是 0.00/空白）。
+    // 收到一个精度差的点：只作地图大致预览，显示「信号弱」，不显示已定位/精度数字。
     location.add(
       RunPoint(
         latitude: 39.9,
@@ -247,10 +271,12 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('正在搜索 GPS…'), findsOneWidget);
-    expect(find.text('当前精度 ±180 米'), findsOneWidget);
-    expect(find.text('定位中…'), findsNWidgets(2));
+    expect(find.text('信号弱，去开阔处'), findsWidgets);
+    expect(find.textContaining('当前精度'), findsNothing);
+    expect(provider.route, isEmpty);
+    expect(provider.hasGpsFix, isFalse);
 
+    // 28m 仍不够开跑阈值，不显示已定位。
     location.add(
       RunPoint(
         latitude: 39.9002,
@@ -260,9 +286,9 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('GPS 已定位'), findsOneWidget);
-    expect(find.text('当前精度 ±28 米'), findsOneWidget);
-    expect(find.text('0 m'), findsOneWidget);
+    expect(find.text('GPS 已定位'), findsNothing);
+    expect(find.text('信号弱，去开阔处'), findsWidgets);
+    expect(provider.hasGpsFix, isFalse);
 
     location.add(
       RunPoint(
@@ -274,7 +300,15 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('当前精度 ±12 米'), findsOneWidget);
-    expect(find.textContaining('111 m'), findsWidgets);
+    expect(find.text('GPS 已定位'), findsOneWidget);
+    expect(find.text('当前精度 ±12 米'), findsOneWidget);
+    expect(find.text('0 m'), findsOneWidget);
+    expect(
+      tester
+          .widget<ElevatedButton>(find.byKey(const Key('run-start-button')))
+          .onPressed,
+      isNotNull,
+    );
 
     await provider.discardRun();
     await tester.pumpWidget(const SizedBox.shrink());
@@ -373,6 +407,9 @@ class _FakeLocation implements RunningLocationSource {
 
   @override
   Future<bool> openLocationSettings() async => true;
+
+  @override
+  Future<RunPoint?> getLastKnownPosition() async => null;
 }
 
 class _FakeRepo extends RunRepository {
